@@ -15,8 +15,6 @@
   [...document.styleSheets].forEach(s => { try { freeze(s); } catch (e) {} });
   const v = q(".hero video"); if (v) { v.pause(); v.removeAttribute("src"); v.load(); v.remove(); }
 
-  // 일정 패널은 둘째 날을 펼친 상태로 고정한다.
-  const dayBtn = qa("#days button")[1]; if (dayBtn) dayBtn.click();
   qa("#cview details").forEach(d => d.open = true);
 
   const style = document.createElement("style");
@@ -210,6 +208,10 @@ html.paged *,html.paged *::before,html.paged *::after{transition:none!important;
 .pg .test-grid+.test-reading,.pg .test-grid+*+.test-reading{margin:18px 0 0;padding:14px 0 0;border-bottom:0}
 .pg .test-reading h3{margin-bottom:8px}
 .pg .test-reading p{line-height:1.7}
+.pg .tablist .tph,.pg .roles3 em{display:none}
+.pg .ph-bg+.ph-impl,.pg .ph-impl+.ph-result,.pg .ph-bg+.ph-result{margin-top:24px}
+.pg .ph-bg+.ph-bg,.pg .ph-impl+.ph-impl,.pg .ph-result+.ph-result{margin-top:12px}
+.pg .ph.ph-result{padding:14px 18px 16px}
 `;
   document.head.appendChild(style);
 
@@ -219,20 +221,25 @@ html.paged *,html.paged *::before,html.paged *::after{transition:none!important;
   const wrap = (tag, cls, kids) => { const d = document.createElement(tag); if (cls) d.className = cls; kids.filter(Boolean).forEach(k => d.appendChild(k)); return d; };
   const kick = (text) => { const p = document.createElement("p"); p.className = "kicker"; p.textContent = text; return p; };
 
-  // 1 표지
+  // 표지
   const hero = q(".hero .w");
   pages.push({ cover: true, nodes: [clone(q("h1", hero)), clone($("tagline")), clone($("facts"))] });
-  // 2 게임 개요와 기획 의도
+  const HEAVY = ".rf,.tk,.ly,.sh,.cap,.sf", BOX = ".ev,.voices,blockquote";
+  // 챕터마다 쪽을 만드는 함수를 두고, content.js의 chapters 순서대로 부른다.
+  const build = {};
+  build.about = () => {
+  // 게임 개요와 기획 의도
   const about = q("#about .w");
   page([clone(q(".kicker", about)), clone(q("h2", about)), clone($("summary")), clone(q(".intent", about))]);
   // 3 공연과 일정
   page([kick(q(".kicker", about) ? q(".kicker", about).textContent : "게임 개요"), clone($("loop")), clone(q("#about .scale:not(.intent .scale)")) || kick("전체 일정"), clone($("daywrap")), clone($("dayNote")), clone($("dayFoot"))]);
-  // 4 AI 활용 개요
+  };
+  build.ai = () => {
+  // AI 활용 개요
   const aiW = q("#ai .w");
   page([clone(q(".kicker", aiW)), clone($("aiHead")), clone($("aiLead")), clone($("tablist"))], "ai");
   // 탭마다 배경, 구현, 결과를 쪽에 나눈다. 쪽 수가 내용 길이에 따라 흔들리지 않도록 구조로만 정한다.
   // 도식이 있는 단계는 이미 도식이 있는 쪽에 합치지 않고, 규칙 전후 흐름도(.sh)는 쪽을 혼자 쓴다.
-  const HEAVY = ".rf,.tk,.ly,.sh,.cap,.sf", BOX = ".ev,.voices,blockquote";
   const tabNames = qa("#tview .tp-in").map(t => (q(".tp-k b", t) || {}).textContent || "");
   // AI 활용 쪽 상단: 탭 네 개 중 지금 탭을 강조해 탭이 넘어가는 지점을 보이게 한다.
   const tabTop = ti => {
@@ -282,6 +289,8 @@ html.paged *,html.paged *::before,html.paged *::after{transition:none!important;
       page([tabTop(ti), stWrap([clone(head), ...g.list.map(split)])], "ai");
     }
   });
+  };
+  build.systems = () => {
   // 기획 가치관과 시스템: 비교 장면 쪽과 설명 쪽을 분리하고 수치는 해당 문맥에만 둔다.
   const sws = qa("#systems > .w");
   // 핵심 재미와 핵심 플레이 루프, 루프가 끊긴 세 곳
@@ -348,6 +357,8 @@ html.paged *,html.paged *::before,html.paged *::after{transition:none!important;
     stepPage(caseTitle(), 2, "sr sr-two", resBody(sections.slice(sections.indexOf(design) + 1).map(clone), scene(".ba-a")));
   });
   page([kick("시스템 기획"), ...[...sws[sws.length - 1].children].map(clone)]);
+  };
+  build.tests = () => {
   // 동선 로그는 한 쪽, 설문 화면은 두 장씩 분리하고 기획 판단을 이어 싣는다.
   const testW = q("#tests .w"), shots = qa("#testEvidence .test-shot", testW);
   // 제목과 동선 로그를 한 쪽(맵은 자르지 않고 전체), 설문 네 장과 해석을 다음 한 쪽에 싣는다.
@@ -355,8 +366,13 @@ html.paged *,html.paged *::before,html.paged *::after{transition:none!important;
   if (logShot) logShot.classList.add("test-one");
   page([kick("테스트 결과를 통한 피드백"), clone($("testHead")), log]);
   page([kick("테스트 결과를 통한 피드백"), wrap("div", "test-grid", shots.map(clone)), clone(q(".test-source", testW)), clone($("testReading"))]);
-  // 마지막 담당 범위
+  };
+  build.scope = () => {
+  // 담당 범위
   page([...q("#scope .w").children].map(clone));
+  };
+  const order = (window.CC && Array.isArray(window.CC.chapters)) ? window.CC.chapters : ["about", "ai", "systems", "tests", "scope"];
+  order.forEach(id => { if (build[id]) build[id](); });
 
   const total = pages.length;
   const holder = document.createElement("div");
@@ -371,7 +387,7 @@ html.paged *,html.paged *::before,html.paged *::after{transition:none!important;
     qa("[id]", z).forEach(e => e.removeAttribute("id"));
     a.appendChild(wrap("div", "pg-in", [z]));
     const f = document.createElement("footer");
-    f.innerHTML = `<span>CURTAINCALL · 모호성 게임 기획 포트폴리오</span><a href="https://mohodu.github.io/curtaincall/">mohodu.github.io/curtaincall</a><b>${String(i + 1).padStart(2, "0")} / ${total}</b>`;
+    f.innerHTML = `<span>CURTAINCALL | 모호성 게임 기획 포트폴리오</span><a href="https://mohodu.github.io/curtaincall/">mohodu.github.io/curtaincall</a><b>${String(i + 1).padStart(2, "0")} / ${total}</b>`;
     a.appendChild(f);
     holder.appendChild(a);
   });
