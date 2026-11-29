@@ -15,8 +15,6 @@
   [...document.styleSheets].forEach(s => { try { freeze(s); } catch (e) {} });
   const v = q(".hero video"); if (v) { v.pause(); v.removeAttribute("src"); v.load(); v.remove(); }
 
-  // 스테이지 흐름 패널은 웨이브 2를 펼친 상태로 고정한다.
-  const dayBtn = qa("#days button")[1]; if (dayBtn) dayBtn.click();
   qa("#cview details").forEach(d => d.open = true);
 
   const style = document.createElement("style");
@@ -29,7 +27,7 @@ html.paged *,html.paged *::before,html.paged *::after{transition:none!important;
 .pg-in{position:absolute;left:${PAD_X}px;right:${PAD_X}px;top:${PAD_TOP}px;height:${H - PAD_TOP - FOOT - 8}px;overflow:visible}
 .pg-z{width:${W - PAD_X * 2}px}
 .pg>footer{all:unset;box-sizing:border-box;position:absolute;left:${PAD_X}px;right:${PAD_X}px;bottom:14px;height:24px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:6px}
-.pg.ai>footer{color:#A9A8C8;border-color:#302F52}
+.pg.ai>footer{color:#BDB8B3;border-color:#45403C}
 .pg footer a{color:inherit}
 .pg .w{max-width:none;padding:0;margin:0}
 .pg h2{margin-top:0}
@@ -37,7 +35,7 @@ html.paged *,html.paged *::before,html.paged *::after{transition:none!important;
 .pg .tl-wrap,.pg .tk-path,.pg .car{overflow:visible!important}
 .pg .st{opacity:1!important;display:block;min-height:0;padding:0;border:0}
 .pg .tablist{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
-.pg .tablist button{opacity:1;background:#26254A;border-color:#3A3962}
+.pg .tablist button{opacity:1;background:#3B3834;border-color:#534E48}
 .pg .tablist .tbar{display:none}
 .pg .ph-cols{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:start}
 .pg .ph-l>:first-child,.pg .ph-r>:first-child{margin-top:0}
@@ -115,19 +113,20 @@ html.paged *,html.paged *::before,html.paged *::after{transition:none!important;
 .pg .loop{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 .pg .loop .lp-m{aspect-ratio:16/9!important}
 .pg .loop .lp-m img{object-fit:contain!important}
-.pg .test-grid .test-shot button{height:220px;display:flex;align-items:center;justify-content:center;background:#fff}
-.pg .test-grid .test-shot img{width:auto!important;max-width:100%;max-height:100%;height:auto}
+.pg .test-grid .test-shot button{height:auto;display:block;background:none}
+.pg .test-grid .test-shot img{width:100%!important;height:auto}
+.pg .test-lead{margin:6px 0 18px;font-size:17px;line-height:1.8;max-width:none}
 /* AI 탭 진행 표시 */
-.pg .ai-top{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid #302F52}
+.pg .ai-top{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid #45403C}
 .pg .ai-top .kicker{margin:0}
 .pg .tabbar{list-style:none;margin:0;padding:0;display:flex;gap:6px}
-.pg .tabbar li{display:flex;align-items:center;gap:6px;padding:4px 11px 4px 5px;border-radius:999px;font-size:12px;font-weight:700;color:#8F8EB5;background:#26254A;white-space:nowrap}
-.pg .tabbar li i{font-style:normal;font-size:10.5px;padding:1px 6px;border-radius:999px;background:#35345C;color:#C9C8E6}
-.pg .tabbar li.on{background:var(--spot);color:#1B1A33}
-.pg .tabbar li.on i{background:#1B1A33;color:#fff}
+.pg .tabbar li{display:flex;align-items:center;gap:6px;padding:4px 11px 4px 5px;border-radius:999px;font-size:12px;font-weight:700;color:#A8A29B;background:#3B3834;white-space:nowrap}
+.pg .tabbar li i{font-style:normal;font-size:10.5px;padding:1px 6px;border-radius:999px;background:#4D4843;color:#DAD7D4}
+.pg .tabbar li.on{background:var(--spot);color:#292724}
+.pg .tabbar li.on i{background:#292724;color:#fff}
 .pg .tab-first>.tp-k{margin-bottom:22px}
 .pg .tab-first>.tp-k b{font-size:28px;line-height:1.3}
-.pg .tab-no{font-family:"Hahmlet",serif;font-weight:800;font-size:28px;line-height:1.3;color:#5B5A86;margin-right:4px}
+.pg .tab-no{font-family:"Hahmlet",serif;font-weight:800;font-size:28px;line-height:1.3;color:#787068;margin-right:4px}
 /* 사례 단계 쪽: 위쪽 제목·단계 표시, 아래 본문 */
 .pg .step-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:26px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .pg .step-tt .case-k{margin:0 0 8px}
@@ -150,6 +149,7 @@ html.paged *,html.paged *::before,html.paged *::after{transition:none!important;
 .pg .sp-fig figure{margin:0}
 .pg .sp-fig img{width:100%}
 .pg .sd{grid-template-columns:minmax(0,.7fr) minmax(0,1.5fr);gap:40px}
+.pg .sd.sd-one{grid-template-columns:minmax(0,1fr)}
 .pg .sd-text p{font-size:17px;line-height:1.85;max-width:none}
 .pg .sd-text p+p{margin-top:14px}
 .pg .sd-text .prob-fig{margin:18px 0 0;max-width:none}
@@ -215,6 +215,11 @@ html.paged *,html.paged *::before,html.paged *::after{transition:none!important;
 .pg .test-grid+.test-reading,.pg .test-grid+*+.test-reading{margin:18px 0 0;padding:14px 0 0;border-bottom:0}
 .pg .test-reading h3{margin-bottom:8px}
 .pg .test-reading p{line-height:1.7}
+.pg .tablist .tph,.pg .roles3 em,.pg .oth-cmp video{display:none}
+.pg .oth-cmp img.oth-cmp-poster[hidden]{display:block}
+.pg .ph-bg+.ph-impl,.pg .ph-impl+.ph-result,.pg .ph-bg+.ph-result{margin-top:24px}
+.pg .ph-bg+.ph-bg,.pg .ph-impl+.ph-impl,.pg .ph-result+.ph-result{margin-top:12px}
+.pg .ph.ph-result{padding:14px 18px 16px}
 `;
   document.head.appendChild(style);
 
@@ -224,20 +229,25 @@ html.paged *,html.paged *::before,html.paged *::after{transition:none!important;
   const wrap = (tag, cls, kids) => { const d = document.createElement(tag); if (cls) d.className = cls; kids.filter(Boolean).forEach(k => d.appendChild(k)); return d; };
   const kick = (text) => { const p = document.createElement("p"); p.className = "kicker"; p.textContent = text; return p; };
 
-  // 1 표지
+  // 표지
   const hero = q(".hero .w");
   pages.push({ cover: true, nodes: [clone(q("h1", hero)), clone($("tagline")), clone($("facts"))] });
-  // 2 게임 개요와 기획 의도
+  const HEAVY = ".rf,.tk,.bgr,.ly,.sh,.cap,.sf,.ck", BOX = ".ev,.voices,blockquote";
+  // 챕터마다 쪽을 만드는 함수를 두고, content.js의 chapters 순서대로 부른다.
+  const build = {};
+  build.about = () => {
+  // 게임 개요와 기획 의도
   const about = q("#about .w");
   page([clone(q(".kicker", about)), clone(q("h2", about)), clone($("summary")), clone(q(".intent", about))]);
   // 3 공연과 일정
   page([kick(q(".kicker", about) ? q(".kicker", about).textContent : "게임 개요"), clone($("loop")), clone(q("#about .scale:not(.intent .scale)")) || kick("스테이지 1의 흐름"), clone($("daywrap")), clone($("dayNote")), clone($("dayFoot"))]);
-  // 4 AI 활용 개요
+  };
+  build.ai = () => {
+  // AI 활용 개요
   const aiW = q("#ai .w");
   page([clone(q(".kicker", aiW)), clone($("aiHead")), clone($("aiLead")), clone($("tablist"))], "ai");
   // 탭마다 배경, 구현, 결과를 쪽에 나눈다. 쪽 수가 내용 길이에 따라 흔들리지 않도록 구조로만 정한다.
   // 도식이 있는 단계는 이미 도식이 있는 쪽에 합치지 않고, 규칙 전후 흐름도(.sh)는 쪽을 혼자 쓴다.
-  const HEAVY = ".rf,.tk,.ly,.sh,.cap,.sf,.ck", BOX = ".ev,.voices,blockquote";
   const tabNames = qa("#tview .tp-in").map(t => (q(".tp-k b", t) || {}).textContent || "");
   // AI 활용 쪽 상단: 탭 네 개 중 지금 탭을 강조해 탭이 넘어가는 지점을 보이게 한다.
   const tabTop = ti => {
@@ -259,7 +269,7 @@ html.paged *,html.paged *::before,html.paged *::after{transition:none!important;
     const weight = ph => 0.5 + qa(HEAVY, ph).length * 2 + qa(".ev", ph).filter(e => !q(HEAVY, e)).length;
     qa(".ph", tin).forEach(ph => {
       const w = weight(ph), solo = !!q(".sh", ph);
-      if (!cur || solo || cur.solo || cur.w + w > 4.5) { cur = { list: [], w: 0, solo: false }; groups.push(cur); }
+      if (!cur || solo || cur.solo || ph.classList.contains("ph-pb") || cur.w + w > 4.5) { cur = { list: [], w: 0, solo: false }; groups.push(cur); }
       cur.list.push(ph); cur.w += w; cur.solo = cur.solo || solo;
     });
     // 쪽 안에서는 단계마다 글을 왼쪽, 도식과 근거 상자를 오른쪽에 둔다.
@@ -287,6 +297,8 @@ html.paged *,html.paged *::before,html.paged *::after{transition:none!important;
       page([tabTop(ti), stWrap([clone(head), ...g.list.map(split)])], "ai");
     }
   });
+  };
+  build.systems = () => {
   // 기획 가치관과 시스템: 비교 장면 쪽과 설명 쪽을 분리하고 수치는 해당 문맥에만 둔다.
   const sws = qa("#systems > .w");
   // 핵심 재미와 핵심 플레이 루프, 루프가 끊긴 세 곳
@@ -316,8 +328,10 @@ html.paged *,html.paged *::before,html.paged *::after{transition:none!important;
     // 문제 쪽에는 Before, 결과 쪽에는 After 장면을 근거로 붙인다(글만 있는 쪽이 비지 않게).
     const scene = sel => { const f = q(".ba " + sel, w); return f ? wrap("div", "ba ba-one", [clone(f)]) : null; };
     const isFig = n => n.matches(".df, .connection-scenes");
+    const printText = n => { const c = n.cloneNode(true); c.querySelectorAll(".web-only").forEach(x => x.remove()); return c.textContent.trim(); };
     const designBody = (tagN, nodes) => {
-      const L = nodes.filter(n => !isFig(n)), R = nodes.filter(isFig);
+      const L = nodes.filter(n => !isFig(n) && printText(n)), R = nodes.filter(isFig);
+      if (!tagN && !L.length) return [wrap("div", "sd-fig", R)];
       return [wrap("div", "sd-text", [tagN, ...L].filter(Boolean)), R.length ? wrap("div", "sd-fig", R) : null];
     };
     if (q(".cf-beats", w)) {
@@ -349,15 +363,23 @@ html.paged *,html.paged *::before,html.paged *::after{transition:none!important;
       const tail = chunks.pop();
       if (tail.length) chunks[chunks.length - 1].push(...tail);
     } else chunks[0].push(...kids);
-    chunks.forEach((c, k) => stepPage(caseTitle(), 1, "sd", designBody(k ? null : clone(tag), c.map(clone))));
-    stepPage(caseTitle(), 2, "sr sr-two", resBody(sections.slice(sections.indexOf(design) + 1).map(clone), scene(".ba-a")));
+    chunks.forEach((c, k) => { const body = designBody(k ? null : clone(tag), c.map(clone)); stepPage(caseTitle(), 1, body.length === 1 ? "sd sd-one" : "sd", body); });
+    const after = sections.slice(sections.indexOf(design) + 1).map(clone);
+    after.forEach(sec => qa(":scope > .df", sec).forEach(f => { f.remove(); stepPage(caseTitle(), 2, "sd sd-one", [wrap("div", "sd-fig", [f])]); }));
+    stepPage(caseTitle(), 2, "sr sr-two", resBody(after, scene(".ba-a")));
   });
   page([kick("시스템 기획"), ...[...sws[sws.length - 1].children].map(clone)]);
-  // 검증: 제목과 자동 검사·직접 플레이·판단 카드, 실제 장면을 한 쪽에 싣는다.
-  const testW = q("#tests .w");
-  page([kick("검증"), clone($("testHead")), clone($("fb")), wrap("div", "test-grid", qa("#testEvidence .test-shot", testW).map(clone))]);
-  // 마지막 담당 범위
+  };
+  build.tests = () => {
+  // 검증: 제목, 판단 본문, 자동 검사와 직접 플레이 표를 한 쪽에 싣는다.
+  page([kick("검증"), clone($("testHead")), clone($("testBody")), clone($("fb"))]);
+  };
+  build.scope = () => {
+  // 담당 범위
   page([...q("#scope .w").children].map(clone));
+  };
+  const order = (window.CC && Array.isArray(window.CC.chapters)) ? window.CC.chapters : ["about", "ai", "systems", "tests", "scope"];
+  order.forEach(id => { if (build[id]) build[id](); });
 
   const total = pages.length;
   const holder = document.createElement("div");
@@ -372,7 +394,7 @@ html.paged *,html.paged *::before,html.paged *::after{transition:none!important;
     qa("[id]", z).forEach(e => e.removeAttribute("id"));
     a.appendChild(wrap("div", "pg-in", [z]));
     const f = document.createElement("footer");
-    f.innerHTML = `<span>Doll·Eye Pinball · 모호성 게임 기획 포트폴리오</span><a href="https://mohodu.github.io/dolleye/">mohodu.github.io/dolleye</a><b>${String(i + 1).padStart(2, "0")} / ${total}</b>`;
+    f.innerHTML = `<span>Doll·Eye Pinball | 모호성 게임 기획 포트폴리오</span><a href="https://mohodu.github.io/dolleye/">mohodu.github.io/dolleye</a><b>${String(i + 1).padStart(2, "0")} / ${total}</b>`;
     a.appendChild(f);
     holder.appendChild(a);
   });
