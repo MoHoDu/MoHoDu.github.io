@@ -474,6 +474,10 @@ section.ai{padding-bottom:56px}
 .tlv time{grid-row:span 2;color:var(--spot);font-weight:700;font-size:12.5px}
 .tlv b{color:#fff;font-size:14px}
 .tlv span{color:#BDB8B3}
+/* 낮은 화면에서는 탭 카드가 무대 높이를 넘지 않게 고르지 않은 카드의 문제, 해결 줄을 접는다 */
+@media (min-width:901px) and (max-height:1000px){html:not(.flat) .tablist button:not(.on) .tq{display:none}html:not(.flat) .tablist{gap:8px;padding-top:12px}}
+@media (min-width:901px) and (max-height:800px){html:not(.flat) .tablist button:not(.on) .tph{display:none}}
+.cf-s u{text-decoration-color:var(--spot);text-decoration-thickness:2px;text-underline-offset:3px}
 @media (max-width:900px){
   .tabs-stage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:8px;top:60px;height:calc(100svh - 72px)}
   .tablist{flex-direction:row;overflow-x:auto;align-self:start;scrollbar-width:none;padding:2px}
@@ -1068,6 +1072,47 @@ html:not(.paged) .rs-static,html:not(.paged) .cs-static{display:none}
 .crit-go:hover{text-decoration:underline}
 .crit-go:focus-visible{outline:2px solid var(--spot);outline-offset:2px;border-radius:4px}
 @media (max-width:760px){.crit{grid-template-columns:minmax(0,1fr)}}
+.df-choice{max-width:none}
+.choice{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.choice>li{display:grid;gap:10px;padding:14px 16px;border-radius:10px;background:var(--bg);border-top:3px solid var(--spot)}
+.choice>li.no{border-top-color:var(--line)}
+.ch-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.ch-h i{font-style:normal;font-size:12px;font-weight:700;color:var(--spot)}
+.choice>li.no .ch-h i{color:var(--muted)}
+.ch-h b{font-size:15px}
+.ch-h span{flex-basis:100%;font-size:13.5px;line-height:1.55;color:var(--muted)}
+.ch-seen{margin:0;font-size:13.5px;line-height:1.55}
+.ch-seen em{font-style:normal;font-weight:700;color:var(--muted);margin-right:8px}
+@media (max-width:760px){.choice .rs-shots{grid-template-columns:minmax(0,1fr)}}
+.dur-shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 18px;max-width:620px}
+.dur-shots figure{margin:0}
+.dur-shots video,.dur-shots img{display:block;width:100%;aspect-ratio:16/9;border-radius:10px;background:#000}
+.dur-shots figcaption{margin-top:6px;font-size:12.5px;line-height:1.45;color:var(--muted)}
+.dur-shots figcaption b{display:block;color:var(--ink);font-size:13px}
+.dur-shots figcaption span{display:block;font-size:11.5px}
+@media (max-width:760px){.dur-shots{grid-template-columns:minmax(0,1fr)}}
+.df-win{max-width:none}
+.wf-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.wf-c{padding:12px 14px 8px;border-radius:10px;background:var(--bg)}
+.wf-t{margin:0 0 4px;font-size:13.5px;font-weight:700;line-height:1.4}
+.wf-c svg{display:block;width:100%;height:auto;overflow:visible}
+.wf-band{fill:color-mix(in srgb,var(--spot) 14%,transparent)}
+.wf-grid{stroke:var(--line);stroke-width:1}
+.wf-tick{font-size:12px;fill:var(--muted)}
+.wf-tick.on{fill:var(--ink);font-weight:700}
+.wf-line{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round}
+.wf-pt{fill:var(--accent);stroke:var(--bg);stroke-width:2}
+.wf-pt.on{fill:var(--spot)}
+.wf-val{font-size:13px;font-weight:700;fill:var(--ink)}
+.wf-ref{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:5 4}
+.wf-reft{font-size:11.5px;fill:var(--muted)}
+.wf-tab{width:100%;border-collapse:separate;border-spacing:2px;font-size:13px}
+.wf-tab caption{caption-side:top;text-align:left;font-weight:700;font-size:13.5px;padding:0 0 6px}
+.wf-tab th{font-weight:600;text-align:left;color:var(--muted);padding:6px 8px}
+.wf-tab thead th{text-align:center}
+.wf-tab thead th.on{color:var(--ink)}
+.wf-tab td{text-align:center;padding:6px 8px;border-radius:6px;font-variant-numeric:tabular-nums;color:var(--ink);background:color-mix(in srgb,var(--accent) calc((var(--v) - 40) * 1%),var(--bg))}
+@media (max-width:760px){.wf-row{grid-template-columns:minmax(0,1fr)}}
 .cs{display:grid;grid-template-columns:242px minmax(0,1fr);gap:14px;align-items:start}
 .cs-board svg{display:block;width:100%;height:auto;border-radius:12px}
 .cs-side{display:grid;gap:10px;min-width:0}
@@ -1110,6 +1155,7 @@ html:not(.paged) .rs-static,html:not(.paged) .cs-static{display:none}
 .roles3 a:hover,.roles3 a:focus-visible{border-color:var(--accent)}
 .roles3 b{font-family:"Hahmlet",serif;font-size:20px;font-weight:700}
 .roles3 span{font-size:15px;line-height:1.6;color:var(--muted)}
+.roles3 ul{margin:6px 0 0;padding-left:1.1em;display:grid;gap:5px;font-size:15px;line-height:1.55;color:var(--ink);word-break:keep-all}
 .roles3 em{margin-top:auto;padding-top:8px;font-style:normal;font-size:13px;font-weight:700;color:var(--accent)}
 .scope li+li{margin-top:4px}
 /* 스테이지 흐름: 한 웨이브의 진행 한 줄 + 웨이브 4개의 학습 의도(CURTAINCALL 시간표와 같은 칸 모양) */
@@ -1247,11 +1293,6 @@ html.flat .tbar{display:none}
       <p class="kicker">담당 범위</p>
       <h2>담당 작업 범위</h2>
       <div class="roles3" id="roles3"></div>
-      <div class="scope">
-        <div class="card"><h3>담당한 작업</h3><ul id="mine"></ul></div>
-        <div class="card"><h3>다른 팀원의 작업</h3><ul id="others"></ul></div>
-      </div>
-      <p class="small" id="scopeNote" style="margin-top:16px;word-break:keep-all"></p>
     </div>
   </section>
 </main>
@@ -1298,7 +1339,7 @@ html.flat .tbar{display:none}
 
   $("heroPlay").href = C.play;
   $("tagline").innerHTML = esc(C.tagline).replace(/,\s*/, ",<br>");
-  $("facts").innerHTML = [C.facts[0], C.facts[2], C.facts[3], ["맡은 일", C.roles.map(r => r.name).join(", ")]].map(([k,v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
+  $("facts").innerHTML = C.facts.map(([k, v]) => [k, k === "맡은 일" && !v ? C.roles.map(r => r.name).join(", ") : v]).map(([k,v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
   $("summary").innerHTML = C.summary;
   // 개요 세 칸: 마우스를 올리거나(모바일은 탭) 포커스하면 그 칸이 커지고 짧은 플레이 영상이 반복 재생된다.
   const loopEl = $("loop");
@@ -1869,11 +1910,51 @@ html.flat .tbar{display:none}
     </figure>`;
   };
   // 가치관에 맞는지 판단한 기준. 시뮬레이션의 어느 장면에서 확인하는지 함께 적는다.
+  // 두 방법 비교 장면: 같은 상황(복구 순간 공이 범퍼 자리에 있음)을 각 방법으로 처리한 3컷. 그림은 rsSVG와 같은 화면 규칙.
+  const chSVG = (k, label) => {
+    const B = { x: RS.bx, y: RS.by }, s0 = { x: 150, y: 250 }, at = { x: 455, y: 259 }, slope = 30 / 900, py = x => s0.y + (x - s0.x) * slope;
+    const planks = [180, 270, 360].map(y => `<line x1="0" y1="${y}" x2="960" y2="${y}" stroke="#262E3F" stroke-width="2"/>`).join("");
+    const ballAt = (x, y, ghost) => ghost ? `<circle cx="${x}" cy="${y}" r="${RS.ballR}" fill="none" stroke="#F3E3B0" stroke-opacity=".55" stroke-width="3" stroke-dasharray="7 6"/>` : `<circle cx="${x}" cy="${y}" r="${RS.ballR}" fill="#F3E3B0" stroke="#E2C27A" stroke-width="3"/><circle cx="${x}" cy="${y}" r="11" fill="#1B2A33"/><circle cx="${x - 4}" cy="${y - 5}" r="3.5" fill="#fff"/>`;
+    const bump = op => `<g opacity="${op}"><circle cx="${B.x}" cy="${B.y}" r="${RS.br}" fill="#B5432F" stroke="#E2C27A" stroke-width="5" ${op < 1 ? 'stroke-dasharray="10 7"' : ""}/><circle cx="${B.x}" cy="${B.y}" r="16" fill="#F3E3B0"/></g>`;
+    const trail = (x2, y2, x1 = s0.x, y1 = s0.y, c = "#F3E3B0", o = ".22") => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-opacity="${o}" stroke-width="10" stroke-linecap="round"/>`;
+    const plan = (x1, x2 = 850) => `<line x1="${x1}" y1="${py(x1)}" x2="${x2}" y2="${py(x2)}" stroke="#F2AE52" stroke-width="4" stroke-dasharray="10 8"/><text x="${x2 - 4}" y="${py(x2) - 16}" text-anchor="end" fill="#F2AE52" font-size="25" font-weight="700">읽은 경로</text>`;
+    const chip = (x, y, t, bad) => `<g><rect x="${x}" y="${y}" width="${t.length * 27 + 32}" height="50" rx="8" fill="${bad ? "rgba(255,107,129,.16)" : "rgba(242,174,82,.14)"}" stroke="${bad ? "#FF6B81" : "#F2AE52"}" stroke-width="3"/><text x="${x + 14}" y="${y + 35}" fill="${bad ? "#FF6B81" : "#F2AE52"}" font-size="27" font-weight="700">${t}</text></g>`;
+    let body = "";
+    if (k === "start") body = bump(.28) + trail(at.x, at.y) + plan(at.x + 40) + ballAt(at.x, at.y) + chip(140, 140, "공이 범퍼 자리에", true);
+    else if (k === "jump") { const nx = 392, ny = 254; body = bump(1) + trail(at.x, at.y) + ballAt(at.x, at.y, 1) + `<path d="M${at.x - 8} ${at.y - 38} Q ${(at.x + nx) / 2} ${at.y - 110} ${nx + 6} ${ny - 36}" fill="none" stroke="#FF6B81" stroke-width="4" stroke-dasharray="8 7"/>` + ballAt(nx, ny) + chip(140, 140, "순간 이동", true); }
+    else if (k === "bent") { const nx = 392, ny = 254, ex = 240, ey = 196; body = bump(1) + trail(at.x, at.y, s0.x, s0.y, "#F3E3B0", ".12") + `<line x1="${at.x}" y1="${at.y}" x2="850" y2="${py(850)}" stroke="#F2AE52" stroke-opacity=".45" stroke-width="4" stroke-dasharray="10 8"/><text x="846" y="${py(850) - 16}" text-anchor="end" fill="#F2AE52" fill-opacity=".7" font-size="25" font-weight="700">읽은 경로</text>` + trail(ex, ey, nx, ny, "#FF6B81", ".5") + ballAt(ex, ey) + chip(560, 140, "갑자기 꺾임", true); }
+    else if (k === "pass") body = bump(.28) + trail(650, py(650)) + plan(690) + ballAt(650, py(650)) + chip(140, 140, "범퍼는 복구 대기");
+    else if (k === "tele") body = `<circle cx="${B.x}" cy="${B.y}" r="${RS.br + 14}" fill="none" stroke="#F2AE52" stroke-width="3" stroke-opacity=".7"/>` + bump(.7) + trail(820, py(820)) + ballAt(820, py(820)) + chip(140, 140, "0.4초 예고 후 복구");
+    return `<svg viewBox="110 120 760 320" role="img" aria-label="${label}"><rect width="960" height="540" fill="#1A2030"/>${planks}${body}</svg>`;
+  };
+  // 유지 시간 근거 도식: 단일 계열 꺾은선 두 개(축을 섞지 않음)와 거리별 표. 값은 content.js의 window.
+  const winFig = () => {
+    const W = (C.cases.find(k => k.window) || {}).window; if (!W) return "";
+    const X0 = 44, X1 = 344, Y0 = 170, Y1 = 22, xs = n => X0 + (n - W.ns[0]) / (W.ns[W.ns.length - 1] - W.ns[0]) * (X1 - X0);
+    const chart = (vals, max, ticks, fmt, title, ref) => {
+      const ys = v => Y0 - v / max * (Y0 - Y1), pi = W.ns.indexOf(W.pick);
+      const band = `<rect x="${xs(W.pick) - 18}" y="${Y1 - 6}" width="36" height="${Y0 - Y1 + 6}" rx="6" class="wf-band"/>`;
+      const grid = ticks.map(v => `<line x1="${X0}" x2="${X1}" y1="${ys(v)}" y2="${ys(v)}" class="wf-grid"/><text x="${X0 - 8}" y="${ys(v) + 4}" text-anchor="end" class="wf-tick">${fmt(v)}</text>`).join("");
+      const xt = W.ns.map(n => `<text x="${xs(n)}" y="${Y0 + 20}" text-anchor="middle" class="wf-tick${n === W.pick ? " on" : ""}">${n}초</text>`).join("");
+      const r = ref ? `<line x1="${X0}" x2="${X1}" y1="${ys(ref[0])}" y2="${ys(ref[0])}" class="wf-ref"/><text x="${X0 + 4}" y="${ys(ref[0]) - 6}" class="wf-reft">${ref[1]}</text>` : "";
+      const line = `<polyline points="${vals.map((v, i) => `${xs(W.ns[i])},${ys(v)}`).join(" ")}" class="wf-line"/>`;
+      const pts = vals.map((v, i) => `<circle cx="${xs(W.ns[i])}" cy="${ys(v)}" r="${i === pi ? 6 : 4.5}" class="wf-pt${i === pi ? " on" : ""}"><title>${W.ns[i]}초: ${fmt(v, 1)}</title></circle>`).join("");
+      const lab = ref ? `<text x="${xs(W.pick) - 14}" y="${ys(vals[pi]) - 12}" text-anchor="end" class="wf-val">${fmt(vals[pi], 1)}</text>` : `<text x="${xs(W.pick) + 12}" y="${ys(vals[pi]) + 18}" class="wf-val">${fmt(vals[pi], 1)}</text>`;
+      return `<div class="wf-c"><p class="wf-t">${title}</p><svg viewBox="0 0 360 200" role="img" aria-label="${title}, ${W.ns.map((n, i) => `${n}초 ${fmt(vals[i], 1)}`).join(", ")}">${band}${grid}${r}${line}${pts}${lab}${xt}</svg></div>`;
+    };
+    const pct = v => `${v}%`, cnt = (v, d) => d ? `평균 ${v}콤보` : `${v}`;
+    const cell = v => `<td style="--v:${v}">${v}%</td>`;
+    const table = `<table class="wf-tab"><caption>플리퍼로 친 공이 n초 안에 다음 범퍼에 닿은 비율, 범퍼와의 거리별</caption><thead><tr><th>플리퍼와 범퍼 사이</th>${W.distCols.map(n => `<th class="${n === W.pick ? "on" : ""}">${n}초</th>`).join("")}</tr></thead><tbody>${W.dist.map(([k, v]) => `<tr><th>${k}</th>${v.map(cell).join("")}</tr>`).join("")}</tbody></table>`;
+    return `<figure class="df dpf df-win"><div class="wf-row">${chart(W.save, 100, [0, 50, 100], pct, "짧으면: 플리퍼로 살린 공이 콤보를 잇는 비율")}${chart(W.combo, 16, [0, 8, 16], cnt, "길면: 조준 없이 쳐도 이어지는 평균 콤보", [W.superAt, `Super 시작 ${W.superAt}콤보`])}</div>${table}<p class="df-note">${W.note}</p></figure>`;
+  };
+  // 문제 문단 아래 실제 장면 2열. PDF에서는 안쪽 figure가 문제 쪽 오른쪽 열로 옮겨진다.
+  const probShots = ps => `<div class="dur-shots">${ps.items.map(m => `<figure class="dur-fig"><video src="${m.src}" poster="${m.poster}" muted loop playsinline ${matchMedia("(prefers-reduced-motion: reduce)").matches ? "" : "autoplay"} preload="metadata" aria-hidden="true"></video><figcaption><b>${m.name}</b>${m.text}${ps.note ? `<span>${ps.note}</span>` : ""}</figcaption></figure>`).join("")}</div>`;
+  const choiceFig = () => { const k = C.cases.find(x => x.choices) || {}; return `<figure class="df dpf df-choice"><ol class="choice">${(k.choices || []).map((c, i) => `<li class="${c.pick ? "pick" : "no"}"><div class="ch-h"><i>방법 ${i + 1}${c.pick ? ", 선택" : ""}</i><b>${c.name}</b><span>${c.text}</span></div><div class="rs-shots">${(c.steps || []).map(st => `<figure>${chSVG(st.scene, st.name)}<figcaption><b>${st.name}</b>${st.text}</figcaption></figure>`).join("")}</div><p class="ch-seen"><em>플레이어가 보는 것</em>${c.seen}</p></li>`).join("")}</ol>${k.choiceNote ? `<p class="df-note">${k.choiceNote}</p>` : ""}</figure>`; };
   const criteriaFig = () => `<figure class="df dpf df-crit"><ol class="crit">${csCrit().map((c, i) => { const s = csScenes.find(x => x.id === c.scene); return `<li><i>기준 ${i + 1}</i><b>${c.name}</b><span>${c.text}</span>${s ? `<button type="button" class="crit-go web-only" data-scene="${s.id}" aria-label="기준 ${i + 1}, 시뮬레이션의 ${s.label} 장면 재생">시뮬레이션에서 확인 →</button>` : ""}</li>`; }).join("")}</ol></figure>`;
   const comboTable = () => `<figure class="df dpf df-otab"><table class="otab"><thead><tr><th>대상</th><th>콤보 수</th><th>3초 갱신</th><th>규칙</th></tr></thead><tbody>
       ${[["범퍼", "+1", "O", "새 유효 타격만. 붙어 있는 동안은 한 번"], ["활성 플리퍼", "없음", "기회 1회", "범퍼를 새로 맞힐 때 생긴 플리퍼 기회를 한 번 사용"], ["벽", "없음", "없음", "반사만"], ["코인", "없음", "없음", "통과하며 한 번 수집"], ["파괴된 범퍼", "없음", "없음", "공이 그대로 통과"]].map(([a, b, c, d]) => `<tr><td><b>${a}</b></td><td class="${b === "+1" ? "y" : "n"}">${b}</td><td class="${c === "O" ? "y" : c === "없음" ? "n" : "c"}">${c}</td><td>${d}</td></tr>`).join("")}
     </tbody></table></figure>`;
-  const designFig = k => Array.isArray(k) ? k.map(designFig).join("") : k === "states" ? statesFig() : k === "respawnSim" ? respawnSim() : k === "comboSim" ? comboSim() : k === "comboTable" ? comboTable() : k === "scoreFig" ? scoreFig() : k === "criteria" ? criteriaFig() : k === "judge" ? judgeFig() : "";
+  const designFig = k => Array.isArray(k) ? k.map(designFig).join("") : k === "states" ? statesFig() : k === "choice" ? choiceFig() : k === "window" ? winFig() : k === "respawnSim" ? respawnSim() : k === "comboSim" ? comboSim() : k === "comboTable" ? comboTable() : k === "scoreFig" ? scoreFig() : k === "criteria" ? criteriaFig() : k === "judge" ? judgeFig() : "";
   const statHTML = s => `<div class="bs-i${s.pending ? " pend" : ""}"><span class="bs-l">${s.label}</span><span class="bs-v"><s>${s.before}</s><i aria-hidden="true">→</i><b>${s.after}</b></span></div>`;
   $("cview").innerHTML = C.cases.map(k => {
     const v = C.values.items[k.principle];
@@ -1887,7 +1968,7 @@ html.flat .tbar{display:none}
       ${k.comparisonNote ? `<p class="comparison-note">${k.comparisonNote}</p>` : ""}
       <div class="cf">
         <div class="cf-s cf-emo"><span class="cf-tag">기대 감정</span><p class="emo">“${k.emotion}”</p></div>
-        <div class="cf-s"><span class="cf-tag">문제</span>${k.problem.split("\n\n").map(x => `<p>${x}</p>`).join("")}</div>
+        <div class="cf-s"><span class="cf-tag">문제</span>${k.problem.split("\n\n").map((x, i) => `<p>${x}</p>${k.problemShots && k.problemShots.after === i ? probShots(k.problemShots) : ""}`).join("")}</div>
         <div class="cf-s cf-design"><span class="cf-tag">설계</span>${k.design.split("\n\n").map((x, i) => `<p>${x}</p>${k.designFigs && k.designFigs[i] ? designFig(k.designFigs[i]) : ""}`).join("")}</div>
         <div class="cf-s cf-result"><span class="cf-tag">결과</span>${(k.resultFigs || []).map(designFig).join("")}${k.result.split("\n\n").map(x => `<p>${x}</p>`).join("")}${k.stats.length ? `<div class="bs in">${k.stats.map(statHTML).join("")}</div>` : ""}</div>
         ${k.next ? `<div class="cf-s"><span class="cf-tag">다음 판단</span><p>${k.next}</p></div>` : ""}
@@ -2236,10 +2317,7 @@ html.flat .tbar{display:none}
     dlg.addEventListener("click", () => dlg.close());
   })();
 
-  $("roles3").innerHTML = C.roles.map(r => r.href ? `<a href="${r.href}"><b>${r.name}</b><span>${r.detail}</span><em>관련 내용 보기 →</em></a>` : `<div><b>${r.name}</b><span>${r.detail}</span></div>`).join("");
-  $("mine").innerHTML = li(C.scope.mine);
-  $("others").innerHTML = li(C.scope.others);
-  $("scopeNote").textContent = C.scope.notes;
+  $("roles3").innerHTML = C.roles.map(r => { const body = `<b>${r.name}</b><ul>${(r.items || []).map(x => `<li>${x}</li>`).join("")}</ul>`; return r.href ? `<a href="${r.href}">${body}<em>관련 내용 보기 →</em></a>` : `<div>${body}</div>`; }).join("");
   document.querySelectorAll('#scope a[href^="#case-"]').forEach(a => a.addEventListener("click", e => {
     const i = C.cases.findIndex(k => "#case-" + k.id === a.getAttribute("href"));
     if (i < 0 || paged()) return;

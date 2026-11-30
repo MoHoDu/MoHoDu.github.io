@@ -209,6 +209,7 @@ html.paged *,html.paged *::before,html.paged *::after{transition:none!important;
 .pg .test-reading h3{margin-bottom:8px}
 .pg .test-reading p{line-height:1.7}
 .pg .tablist .tph,.pg .roles3 em{display:none}
+.pg .roles3{margin-top:30px;gap:18px}.pg .roles3>*{padding:30px 30px 32px}.pg .roles3 b{font-size:25px}.pg .roles3 ul{margin-top:14px;gap:12px;font-size:17.5px;line-height:1.6}
 .pg .ph-bg+.ph-impl,.pg .ph-impl+.ph-result,.pg .ph-bg+.ph-result{margin-top:24px}
 .pg .ph-bg+.ph-bg,.pg .ph-impl+.ph-impl,.pg .ph-result+.ph-result{margin-top:12px}
 .pg .ph.ph-result{padding:14px 18px 16px}

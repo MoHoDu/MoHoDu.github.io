@@ -148,6 +148,7 @@ html.paged *,html.paged *::before,html.paged *::after{transition:none!important;
 .pg .sp .sp-text p:not(.emo){font-size:19px;line-height:1.85;max-width:40em}
 .pg .sp-fig figure{margin:0}
 .pg .sp-fig img{width:100%}
+.pg .sp-text .dur-shots{display:none}.pg .sp-fig .dur-fig{margin:0 0 12px}.pg .sp-fig .dur-fig img{display:block;width:100%;max-width:400px;aspect-ratio:16/9;border-radius:10px}.pg .dur-fig figcaption{margin-top:5px;font-size:12.5px;line-height:1.45;color:var(--muted)}.pg .dur-fig figcaption b,.pg .dur-fig figcaption span{display:block}.pg .dur-fig figcaption b{color:var(--ink);font-size:13px}.pg .dur-fig figcaption span{font-size:11.5px}
 .pg .sd{grid-template-columns:minmax(0,.7fr) minmax(0,1.5fr);gap:40px}
 .pg .sd.sd-one{grid-template-columns:minmax(0,1fr)}
 .pg .sd-text p{font-size:17px;line-height:1.85;max-width:none}
@@ -216,6 +217,7 @@ html.paged *,html.paged *::before,html.paged *::after{transition:none!important;
 .pg .test-reading h3{margin-bottom:8px}
 .pg .test-reading p{line-height:1.7}
 .pg .tablist .tph,.pg .roles3 em,.pg .oth-cmp video{display:none}
+.pg .roles3{margin-top:30px;gap:18px}.pg .roles3>*{padding:30px 30px 32px}.pg .roles3 b{font-size:25px}.pg .roles3 ul{margin-top:14px;gap:12px;font-size:17.5px;line-height:1.6}
 .pg .oth-cmp img.oth-cmp-poster[hidden]{display:block}
 .pg .ph-bg+.ph-impl,.pg .ph-impl+.ph-result,.pg .ph-bg+.ph-result{margin-top:24px}
 .pg .ph-bg+.ph-bg,.pg .ph-impl+.ph-impl,.pg .ph-result+.ph-result{margin-top:12px}

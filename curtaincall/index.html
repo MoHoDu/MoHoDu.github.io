@@ -446,6 +446,9 @@ section.ai{padding-bottom:56px}
 .tlv time{grid-row:span 2;color:var(--spot);font-weight:700;font-size:12.5px}
 .tlv b{color:#fff;font-size:14px}
 .tlv span{color:#A9A8C8}
+/* 낮은 화면에서는 탭 카드가 무대 높이를 넘지 않게 고르지 않은 카드의 문제, 해결 줄을 접는다 */
+@media (min-width:901px) and (max-height:1000px){html:not(.flat) .tablist button:not(.on) .tq{display:none}html:not(.flat) .tablist{gap:8px;padding-top:12px}}
+@media (min-width:901px) and (max-height:800px){html:not(.flat) .tablist button:not(.on) .tph{display:none}}
 @media (max-width:900px){
   .tabs-stage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:8px;top:60px;height:calc(100svh - 72px)}
   .tablist{flex-direction:row;overflow-x:auto;align-self:start;scrollbar-width:none;padding:2px}
@@ -880,10 +883,11 @@ html.paged .oth-poster{display:block!important}
 /* 담당 범위: 역할 카드 */
 .roles3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
 @media (max-width:760px){.roles3{grid-template-columns:1fr}}
-.roles3 a{display:flex;flex-direction:column;gap:6px;padding:20px 22px;border-radius:14px;background:var(--card);text-decoration:none;color:inherit;border:1.5px solid transparent;transition:border-color .2s}
+.roles3>*{display:flex;flex-direction:column;gap:6px;padding:20px 22px;border-radius:14px;background:var(--card);text-decoration:none;color:inherit;border:1.5px solid transparent;transition:border-color .2s}
 .roles3 a:hover,.roles3 a:focus-visible{border-color:var(--accent)}
 .roles3 b{font-family:"Hahmlet",serif;font-size:20px;font-weight:700}
 .roles3 span{font-size:15px;line-height:1.6;color:var(--muted)}
+.roles3 ul{margin:6px 0 0;padding-left:1.1em;display:grid;gap:5px;font-size:15px;line-height:1.55;color:var(--ink);word-break:keep-all}
 .roles3 em{margin-top:auto;padding-top:8px;font-style:normal;font-size:13px;font-weight:700;color:var(--accent)}
 .scope li+li{margin-top:4px}
 /* 전체 일정: 4일을 같은 시간 축에 놓는다. 넓은 화면은 가로 시간 축, 좁은 화면은 세로 시간 축 */
@@ -1013,11 +1017,6 @@ html.flat .tbar{display:none}
       <p class="kicker">담당 범위</p>
       <h2>담당 작업 범위</h2>
       <div class="roles3" id="roles3"></div>
-      <div class="scope">
-        <div class="card"><h3>담당한 작업</h3><ul id="mine"></ul></div>
-        <div class="card"><h3>다른 팀원의 작업</h3><ul id="others"></ul></div>
-      </div>
-      <p class="small nar" id="scopeNote" style="margin-top:16px"></p>
     </div>
   </section>
 </main>
@@ -1062,7 +1061,7 @@ html.flat .tbar{display:none}
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelector(".hero video").removeAttribute("autoplay");
 
   $("tagline").innerHTML = esc(C.tagline).replace(/,\s*/, ",<br>");
-  $("facts").innerHTML = [C.facts[0], C.facts[2], C.facts[3], ["맡은 일", C.roles.map(r => r.name).join(", ")]].map(([k,v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
+  $("facts").innerHTML = C.facts.map(([k, v]) => [k, k === "맡은 일" && !v ? C.roles.map(r => r.name).join(", ") : v]).map(([k,v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
   $("summary").innerHTML = C.summary;
   // 개요 세 칸: 마우스를 올리거나(모바일은 탭) 포커스하면 그 칸이 커지고 짧은 플레이 영상이 반복 재생된다.
   const loopEl = $("loop");
@@ -1894,10 +1893,7 @@ html.flat .tbar{display:none}
   $("fb").insertAdjacentHTML("beforebegin", `<div class="test-evidence" id="testEvidence">${T.evidence.map(e => `<figure class="test-shot"><button type="button" aria-label="${esc(e.title)} 설문 화면 확대"><img src="${esc(e.src)}" alt="${esc(e.caption)}"></button><figcaption><b>${esc(e.title)}</b>${esc(e.caption)}</figcaption></figure>`).join("")}</div><div class="test-reading" id="testReading">${T.interpretation.map(p => `<div><h3>${esc(p.title)}</h3><p>${esc(p.body)}</p></div>`).join("")}</div>`);
   $("fb").remove();
 
-  $("roles3").innerHTML = C.roles.map(r => `<a href="${r.href}"><b>${r.name}</b><span>${r.detail}</span><em>관련 내용 보기 →</em></a>`).join("");
-  $("mine").innerHTML = li(C.scope.mine);
-  $("others").innerHTML = li(C.scope.others);
-  $("scopeNote").textContent = C.scope.notes;
+  $("roles3").innerHTML = C.roles.map(r => { const body = `<b>${r.name}</b><ul>${(r.items || []).map(x => `<li>${x}</li>`).join("")}</ul>`; return r.href ? `<a href="${r.href}">${body}<em>관련 내용 보기 →</em></a>` : `<div>${body}</div>`; }).join("");
   // 담당 범위에서 사례로 가는 링크는 해당 사례 탭으로 이동한다.
   document.querySelectorAll('#scope a[href^="#case-"]').forEach(a => a.addEventListener("click", e => {
     const i = C.cases.findIndex(k => "#case-" + k.id === a.getAttribute("href"));
