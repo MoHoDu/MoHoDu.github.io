@@ -378,3 +378,6 @@ dialog::backdrop{background:#0d0a1ccc}
   .nav-tools{position:sticky;right:0;flex:none;margin:0 0 0 auto;padding:0 0 0 12px;gap:12px;background:linear-gradient(90deg,transparent,var(--bg) 12px)}
 }
 @media(max-width:900px){.nav-tools{background:var(--bg)}.nav-tools:before{content:"";position:absolute;left:-18px;top:0;bottom:0;width:18px;background:linear-gradient(90deg,transparent,var(--bg))}}
+
+/* PDF only blocks: hidden on screen, shown by paged.js */
+.print-only{display:none!important}

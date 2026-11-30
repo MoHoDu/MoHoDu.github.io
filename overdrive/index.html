@@ -62,10 +62,16 @@
 <p>반면에 '봉인부진'과 '폭풍부'가 각각 22초와 20초, 서포트 스킬 '속.폭풍부'도 45초로 재사용 대기시간이 매우 길기 때문에 한 번 빗나가는 경우에 이득을 보기 매우 힘듭니다.</p>
 <p>더불어 '폭풍부'와 '속.폭풍부'는 사용 조건이 있어 원하는 타이밍에 발동시키기 어렵습니다.</p>
 <p>특히 이동이 잦은 보스와의 1대1 상황이 많은 '폐쇄 임무'와 '인스턴스 던전' 등에서는 고정된 '봉인부진'과 '폭풍부'의 영역을 오랫동안 보스에게 피격시키는 것은 상당히 어렵습니다.</p>
-<figure class="ref ref-media">
+<figure class="ref ref-media web-only">
 <video controls playsinline preload="none" poster="media/old-boss.jpg" src="media/golem.mp4" aria-label="'봉인부진'을 벗어나는 골렘"></video>
 <figcaption>'봉인부진'을 벗어나는 골렘</figcaption>
 </figure>
+<div class="ref ref-grid three frames print-only">
+<p class="ref-title">'봉인부진'을 벗어나는 골렘, 3초 간격</p>
+<figure><img src="media/golem-frame-0.jpg" alt="'봉인부진' 위에서 공격받는 골렘"><figcaption>0초</figcaption></figure>
+<figure><img src="media/golem-frame-3.jpg" alt="'봉인부진' 밖으로 도약하는 골렘"><figcaption>3초</figcaption></figure>
+<figure><img src="media/golem-frame-6.jpg" alt="'봉인부진'에서 떨어진 자리에 내려선 골렘"><figcaption>6초</figcaption></figure>
+</div>
 
 <h3>소환과 '오버 드라이브'의 긴 예열 시간</h3>
 <p>소환을 주력으로 하는 마법사인 것에 비해 주력 소환 스킬인 '환수부'의 재사용 대기시간은 30초로 매우 깁니다. 강력한 소환수인 '두목시니'를 소환하기 위해서는 첫 소환부터 네 번째 소환까지 가속 없이 90초의 시간이 걸리게 됩니다.</p>
@@ -82,7 +88,7 @@
 <p>'작열의 라반 스토너'를 상대로 '봉인부진'을 사용한 전투에서는 <b>85.7초</b>에, 미사용 전투에서는 <b>94.1초</b>에 네 번째 '환수부'를 썼습니다.</p>
 <figure class="ref timing" id="summon-timing" aria-labelledby="summon-timing-title">
 <figcaption class="ref-title">실제 사용 시점, 첫 '환수부'를 0초로 맞춤</figcaption>
-<div class="cols">
+<div class="cols web-only">
 <div class="col"><span class="col-label">'봉인부진' 미사용</span><video src="media/retake-without-seal.mp4" poster="media/retake-without-start.jpg" aria-label="'봉인부진' 미사용 전투" preload="metadata" playsinline muted></video></div>
 <div class="col"><span class="col-label">'봉인부진' 사용</span><video src="media/summon-with-seal.mp4" poster="media/summon-with-start.jpg" aria-label="'봉인부진' 사용 전투" preload="metadata" playsinline muted></video></div>
 </div>
@@ -105,9 +111,13 @@
 <li data-at="85.7" style="left:87.2709%"><b>4</b><small>85.7초</small></li>
 </ol>
 </div>
-<div class="time-control"><label for="clock">0초</label><output id="elapsed" for="clock">0초</output></div>
-<input id="clock" type="range" min="0" max="98.2" step="0.1" value="0">
-<button type="button" class="control" id="timing-play" hidden>비교 영상 재생</button>
+<div class="time-control web-only"><label for="clock">0초</label><output id="elapsed" for="clock">0초</output></div>
+<input id="clock" class="web-only" type="range" min="0" max="98.2" step="0.1" value="0">
+<button type="button" class="control web-only" id="timing-play" hidden>비교 영상 재생</button>
+</div>
+<div class="ref-grid two print-only">
+<figure><img src="media/retake-without-fourth.jpg" alt="'봉인부진' 미사용 전투에서 등장한 '두목시니'"><figcaption>'봉인부진' 미사용, 네 번째 '환수부' 94.1초</figcaption></figure>
+<figure><img src="media/summon-with-fourth.jpg" alt="'봉인부진' 사용 전투에서 등장한 '두목시니'"><figcaption>'봉인부진' 사용, 네 번째 '환수부' 85.7초</figcaption></figure>
 </div>
 </figure>
 <p>이론상 '봉인부진'이 계속 적중하면 '환수부'의 재사용 대기시간은 한 번에 15초씩, 네 번째 '환수부'까지 45초가 줄어듭니다. 하지만 보스의 이동이 잦아 최고 효율을 내기 어렵습니다. '봉인부진'을 사용한 전투에서도 '환수부' 한 번당 최대 6.4초, 평균 약 2.8초가 줄었고, 네 번째 '환수부'는 8.4초 앞당겨지는 데 그쳤습니다.</p>
@@ -201,8 +211,28 @@
 <section class="decision" id="boss-comparison">
 <h3>보스가 장판을 벗어나는 세 장면, 다음 소환은 언제 돌아올까?</h3>
 <p>보스가 '봉인부진'을 벗어나면 '환수부'의 재사용 가속이 끊깁니다. 기존 플레이에서 골렘이 멀리 도약할 때, 뱀이 장판 가장자리를 오갈 때, 뱀이 짧게 멈췄다가 연달아 움직일 때를 골랐습니다.</p>
-<p>위의 실제 전투 영상에서 보스가 움직인 그대로, 아래 두 시뮬레이션의 보스도 같은 시각에 같은 자리로 움직입니다. 왼쪽은 기존 무기 '논리적 타당성', 오른쪽은 '필연의 인과율'을 장착했을 때입니다.</p>
-<div class="ref sim" id="sim">
+<p class="web-only">위의 실제 전투 영상에서 보스가 움직인 그대로, 아래 두 시뮬레이션의 보스도 같은 시각에 같은 자리로 움직입니다. 왼쪽은 기존 무기 '논리적 타당성', 오른쪽은 '필연의 인과율'을 장착했을 때입니다.</p>
+<p class="print-only">세 장면의 보스 동선을 그대로 두고 두 무기의 규칙을 적용해, 등급별 '두목시니' 소환 시각을 비교했습니다.</p>
+<div class="ref ref-grid three routes print-only">
+<p class="ref-title">실제 전투 영상의 세 장면</p>
+<figure><img src="media/route-golem.jpg" alt="골렘 도약 실제 전투 영상"><figcaption>골렘 도약</figcaption></figure>
+<figure><img src="media/route-snake-turn.jpg" alt="뱀 가장자리 왕복 실제 전투 영상"><figcaption>뱀 가장자리 왕복</figcaption></figure>
+<figure><img src="media/route-snake-stop.jpg" alt="뱀 연속 이동 실제 전투 영상"><figcaption>뱀 연속 이동</figcaption></figure>
+</div>
+<div class="ref print-sim print-only">
+<p class="ref-title">두 무기의 가속 구간과 소환 시점</p>
+<div class="timeline" data-print-timeline></div>
+<p class="ref-caption legend"><span><i class="sw accel"></i>'봉인부진' 적중, 2배 가속</span><span><i class="sw linger"></i>이탈 후 가속 유지</span><span><i class="sw seal"></i>'봉인부진' 설치</span><span><i class="sw cast"></i>'환수부' 소환</span><span><i class="sw od"></i>'오버 드라이브' 사용</span></p>
+</div>
+<div class="ref ref-table print-only">
+<p class="ref-title">'두목시니' 소환 시각, 등급별</p>
+<table class="result-table all-grades" data-print-result>
+<thead><tr><th scope="col">보스 이동</th><th scope="col">'논리적 타당성'</th><th scope="col">'필연의 인과율' C</th><th scope="col">B</th><th scope="col">A</th><th scope="col">S</th></tr></thead>
+<tbody></tbody>
+</table>
+<p class="ref-caption">첫 '환수부' 사용이 0초, 네 번째 '환수부'에서 '두목시니' 소환, 괄호는 기존 무기보다 앞당겨진 시간</p>
+</div>
+<div class="ref sim web-only" id="sim">
 <div class="sim-bar">
 <div class="tabs" role="tablist" aria-label="보스 전투">
 <button type="button" role="tab" data-scene="golem">골렘 도약</button>
@@ -253,7 +283,7 @@
 <p class="ref-caption legend"><span><i class="sw accel"></i>'봉인부진' 적중, 2배 가속</span><span><i class="sw linger"></i>이탈 후 가속 유지</span><span><i class="sw seal"></i>'봉인부진' 설치</span><span><i class="sw cast"></i>'환수부' 소환</span><span><i class="sw od"></i>'오버 드라이브' 사용</span></p>
 </div>
 
-<div class="ref ref-table">
+<div class="ref ref-table web-only">
 <p class="ref-title">같은 보스 동선에서 두 무기의 결과</p>
 <table class="result-table">
 <thead>
@@ -361,5 +391,6 @@
 <dialog id="zoom" aria-label="이미지 확대"><button class="close" type="button">닫기</button><img alt=""></dialog>
 <script src="sim-data.js"></script>
 <script src="portfolio.js"></script>
+<script src="paged.js"></script>
 </body>
 </html>

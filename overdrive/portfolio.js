@@ -321,7 +321,7 @@ markMenu();
     $('[data-axis-end]').textContent = sec(end);
   }
   function table() {
-    const body = document.querySelector('.result-table tbody');
+    const body = document.querySelector('.result-table:not(.all-grades) tbody');
     body.innerHTML = ORDER.map(key => {
       const o = data[key].old, n = data[key].new[grade];
       const d = fourth(o) - fourth(n);
