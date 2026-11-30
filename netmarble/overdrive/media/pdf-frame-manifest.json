@@ -1,0 +1,101 @@
+{
+  "frames": [
+    {
+      "file": "pdf-swap-1.jpg",
+      "source": "swap.mp4",
+      "clipSeconds": 1,
+      "width": 960,
+      "crop": false,
+      "stitch": false
+    },
+    {
+      "file": "pdf-swap-3.jpg",
+      "source": "swap.mp4",
+      "clipSeconds": 3,
+      "width": 960,
+      "crop": false,
+      "stitch": false
+    },
+    {
+      "file": "pdf-swap-5.jpg",
+      "source": "swap.mp4",
+      "clipSeconds": 5,
+      "width": 960,
+      "crop": false,
+      "stitch": false
+    },
+    {
+      "file": "pdf-route-golem-20.jpg",
+      "source": "route-golem.mp4",
+      "clipSeconds": 20,
+      "width": 960,
+      "crop": false,
+      "stitch": false
+    },
+    {
+      "file": "pdf-route-golem-22.jpg",
+      "source": "route-golem.mp4",
+      "clipSeconds": 22,
+      "width": 960,
+      "crop": false,
+      "stitch": false
+    },
+    {
+      "file": "pdf-route-golem-24.jpg",
+      "source": "route-golem.mp4",
+      "clipSeconds": 24,
+      "width": 960,
+      "crop": false,
+      "stitch": false
+    },
+    {
+      "file": "pdf-route-snake-turn-1.jpg",
+      "source": "route-snake-turn.mp4",
+      "clipSeconds": 1,
+      "width": 960,
+      "crop": false,
+      "stitch": false
+    },
+    {
+      "file": "pdf-route-snake-turn-7.jpg",
+      "source": "route-snake-turn.mp4",
+      "clipSeconds": 7,
+      "width": 960,
+      "crop": false,
+      "stitch": false
+    },
+    {
+      "file": "pdf-route-snake-turn-13.jpg",
+      "source": "route-snake-turn.mp4",
+      "clipSeconds": 13,
+      "width": 960,
+      "crop": false,
+      "stitch": false
+    },
+    {
+      "file": "pdf-route-snake-stop-17.jpg",
+      "source": "route-snake-stop.mp4",
+      "clipSeconds": 17,
+      "width": 960,
+      "crop": false,
+      "stitch": false
+    },
+    {
+      "file": "pdf-route-snake-stop-19.jpg",
+      "source": "route-snake-stop.mp4",
+      "clipSeconds": 19,
+      "width": 960,
+      "crop": false,
+      "stitch": false
+    },
+    {
+      "file": "pdf-route-snake-stop-21.jpg",
+      "source": "route-snake-stop.mp4",
+      "clipSeconds": 21,
+      "width": 960,
+      "crop": false,
+      "stitch": false
+    }
+  ],
+  "note": "버전 내 기존 영상의 읽기 전용 사본에서 추출, 원본 영상은 수정하지 않음"
+}

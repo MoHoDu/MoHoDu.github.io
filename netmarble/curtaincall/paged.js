@@ -1,13 +1,13 @@
-// ?print=1 로 열면 같은 원고를 1120×752 쪽으로 나눠 PDF와 쪽 보기 화면에 쓴다.
+// ?print=1 로 열면 같은 원고를 A4 가로(1123×794) 쪽으로 나눠 PDF와 쪽 보기 화면에 쓴다.
 // 쪽 구성은 고정이고, 쪽마다 내용이 넘치면 축소해 맞춘다.
 (function(){
   if (!/[?&]print=1\b/.test(location.search)) return;
-  const W = 1120, H = 752, PAD_X = 56, PAD_TOP = 40, FOOT = 46;
+  const W = 1123, H = 794, PAD_X = 56, PAD_TOP = 40, FOOT = 46;
   const $ = s => document.getElementById(s), q = (s, r = document) => r.querySelector(s), qa = (s, r = document) => [...r.querySelectorAll(s)];
   const root = document.documentElement;
   root.dataset.theme = "light";
   root.classList.add("paged");
-  // 인쇄할 때 Chrome은 1120px 쪽을 840px 폭으로 보고 반응형 규칙을 다시 적용한다.
+  // 인쇄할 때 Chrome은 A4 가로 1123px 쪽을 842px 폭으로 보고 반응형 규칙을 다시 적용한다.
   // 화면 폭 조건 규칙을 데스크톱(1200px) 기준으로 고정해 쪽 보기와 PDF가 같은 배치를 쓰게 한다.
   const DESK = 1200;
   const widthOk = t => (t.match(/\((?:max|min)-width:\s*\d+px\)/g) || []).every(c => { const n = +c.match(/\d+/)[0]; return c.includes("max") ? DESK <= n : DESK >= n; });
@@ -15,8 +15,6 @@
   [...document.styleSheets].forEach(s => { try { freeze(s); } catch (e) {} });
   const v = q(".hero video"); if (v) { v.pause(); v.removeAttribute("src"); v.load(); v.remove(); }
 
-  // 일정 패널은 둘째 날을 펼친 상태로 고정한다.
-  const dayBtn = qa("#days button")[1]; if (dayBtn) dayBtn.click();
   qa("#cview details").forEach(d => d.open = true);
 
   const style = document.createElement("style");
@@ -104,7 +102,9 @@ html.paged *,html.paged *::before,html.paged *::after{transition:none!important;
 .pg .sys .sc{height:auto}
 .pg.cover{background:#000;color:#fff}
 .pg.cover{background:#000 url(media/coop-fire.jpg) center/cover no-repeat}
-.pg.cover .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,11,30,.5),rgba(12,11,30,.2) 35%,rgba(12,11,30,.9))}
+/* 표지 글자 가독성: 글자가 놓인 왼쪽 아래를 점점 어둡게 덮고(스크림), 옅은 그림자로 밝은 장면 위에서도 윤곽을 지킨다. 장면의 오른쪽 위는 그대로 보인다. */
+.pg.cover .shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,11,30,.92) 0,rgba(12,11,30,.78) 30%,rgba(12,11,30,.35) 58%,rgba(12,11,30,.15) 100%),linear-gradient(90deg,rgba(12,11,30,.6) 0,rgba(12,11,30,.35) 45%,rgba(12,11,30,0) 80%)}
+.pg.cover h1,.pg.cover p.t,.pg.cover dl{text-shadow:0 2px 14px rgba(8,7,20,.7),0 1px 2px rgba(8,7,20,.6)}
 .pg.cover .pg-in{top:auto;bottom:${FOOT + 26}px;height:auto}
 .pg.cover h1{font-family:"Hahmlet",serif;font-weight:800;font-size:104px;line-height:.98;margin:0;letter-spacing:-.03em}
 .pg.cover p.t{font-family:"Hahmlet",serif;font-weight:300;font-size:30px;line-height:1.4;margin:14px 0 20px}
@@ -210,6 +210,44 @@ html.paged *,html.paged *::before,html.paged *::after{transition:none!important;
 .pg .test-grid+.test-reading,.pg .test-grid+*+.test-reading{margin:18px 0 0;padding:14px 0 0;border-bottom:0}
 .pg .test-reading h3{margin-bottom:8px}
 .pg .test-reading p{line-height:1.7}
+.pg .tablist .tph,.pg .roles3 em{display:none}
+.pg .roles3{margin-top:30px;gap:18px}.pg .roles3>*{padding:30px 30px 32px}.pg .roles3 b{font-size:25px}.pg .roles3 ul{margin-top:14px;gap:12px;font-size:17.5px;line-height:1.6}
+.pg .ph-bg+.ph-impl,.pg .ph-impl+.ph-result,.pg .ph-bg+.ph-result{margin-top:24px}
+.pg .ph-bg+.ph-bg,.pg .ph-impl+.ph-impl,.pg .ph-result+.ph-result{margin-top:12px}
+.pg .ph.ph-result{padding:14px 18px 16px}
+`;
+  style.textContent += `
+/* 사례 쪽은 머리말을 축소하지 않고, 같은 열 경계 안에서 본문 묶음을 세로 중앙에 둔다. */
+.pg:not(.cover):not(.case-page) .pg-in{display:flex;align-items:center}
+.pg:not(.cover) .pg-z{flex:none}
+.pg.case-page .pg-in{display:flex;flex-direction:column}
+.pg.case-page .step-top{flex:none;box-sizing:border-box;height:88px;margin:0;padding:0 0 14px;align-items:center}
+.pg.case-page .step-tt{min-width:0;flex:1}
+.pg.case-page .step-tt .case-k{font-size:13px;line-height:1.5;margin:0 0 7px}
+.pg.case-page .step-case,.pg.case-page .step-tt .beat-h{font-family:"Hahmlet",serif;font-size:21px;line-height:1.4;font-weight:700;margin:0}
+.pg.case-page .case-body{flex:1;min-height:0;display:flex;align-items:center;padding:22px 0 12px;box-sizing:border-box}
+.pg.case-page .step-b,.pg.case-page .sd,.pg.case-page .sr.sr-two{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:36px}
+.pg.case-page .case-body>.pg-z{flex:none}
+.pg.case-page .step-b>div{min-width:0}
+.pg.case-page .step-b p:not(.emo){font-size:17px;line-height:1.8;max-width:none}
+.pg.case-page .step-b .emo{font-size:26px;line-height:1.5}
+.pg.case-page .sp .cf-emo{margin-bottom:22px}
+.pg.case-page .sd-fig>.pf-flow{max-width:none;padding:14px}
+.pg.case-page .sd-fig .pf-rows>li{padding:0 0 12px 30px}
+.pg.case-page .sd-fig .pf-rows>li:last-child{padding-bottom:0}
+.pg.case-page .sd-fig .pf-shots,.pg.case-page .sd-fig .pf-shots.n2,.pg.case-page .sd-fig .pf-shots.n1{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pg.case-page .sd-fig .pf-step{font-size:12px;margin-bottom:6px;min-height:22px}
+.pg.case-page .sd-fig .pf figcaption{font-size:11.5px;line-height:1.5;margin-top:4px}
+.pg.case-page .sd.sd-one,.pg.case-page .sd:has(.df-rsim){grid-template-columns:1fr}
+`;
+  style.textContent += `
+/* 새 시스템 사례의 첫 쪽: 큰 번호와 강조색 머리말로 탭 전환을 구분한다. */
+.pg .case-entry{display:grid;grid-template-columns:72px minmax(0,1fr);gap:20px;align-items:center;border-top:4px solid var(--accent);border-radius:14px;background:var(--card);padding:18px 24px 20px;margin-bottom:22px}
+.pg .case-entry-no{font-family:"Hahmlet",serif;font-size:52px;font-weight:800;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.pg .case-entry .case-k{font-size:13px;line-height:1.6;margin:0 0 7px}
+.pg .case-entry .case-t{font-size:28px;line-height:1.4;margin:0;white-space:normal}
+.pg .case-entry .case-t br{display:none}
+.pg.cover .hero-play{margin-top:20px;font-size:15px;padding:10px 22px;text-shadow:none}
 `;
   document.head.appendChild(style);
 
@@ -219,20 +257,25 @@ html.paged *,html.paged *::before,html.paged *::after{transition:none!important;
   const wrap = (tag, cls, kids) => { const d = document.createElement(tag); if (cls) d.className = cls; kids.filter(Boolean).forEach(k => d.appendChild(k)); return d; };
   const kick = (text) => { const p = document.createElement("p"); p.className = "kicker"; p.textContent = text; return p; };
 
-  // 1 표지
+  // 표지
   const hero = q(".hero .w");
   pages.push({ cover: true, nodes: [clone(q("h1", hero)), clone($("tagline")), clone($("facts"))] });
-  // 2 게임 개요와 기획 의도
+  const HEAVY = ".rf,.tk,.ly,.sh,.cap,.sf", BOX = ".ev,.voices,blockquote";
+  // 챕터마다 쪽을 만드는 함수를 두고, content.js의 chapters 순서대로 부른다.
+  const build = {};
+  build.about = () => {
+  // 게임 개요와 기획 의도
   const about = q("#about .w");
   page([clone(q(".kicker", about)), clone(q("h2", about)), clone($("summary")), clone(q(".intent", about))]);
   // 3 공연과 일정
   page([kick(q(".kicker", about) ? q(".kicker", about).textContent : "게임 개요"), clone($("loop")), clone(q("#about .scale:not(.intent .scale)")) || kick("전체 일정"), clone($("daywrap")), clone($("dayNote")), clone($("dayFoot"))]);
-  // 4 AI 활용 개요
+  };
+  build.ai = () => {
+  // AI 활용 개요
   const aiW = q("#ai .w");
   page([clone(q(".kicker", aiW)), clone($("aiHead")), clone($("aiLead")), clone($("tablist"))], "ai");
   // 탭마다 배경, 구현, 결과를 쪽에 나눈다. 쪽 수가 내용 길이에 따라 흔들리지 않도록 구조로만 정한다.
   // 도식이 있는 단계는 이미 도식이 있는 쪽에 합치지 않고, 규칙 전후 흐름도(.sh)는 쪽을 혼자 쓴다.
-  const HEAVY = ".rf,.tk,.ly,.sh,.cap,.sf", BOX = ".ev,.voices,blockquote";
   const tabNames = qa("#tview .tp-in").map(t => (q(".tp-k b", t) || {}).textContent || "");
   // AI 활용 쪽 상단: 탭 네 개 중 지금 탭을 강조해 탭이 넘어가는 지점을 보이게 한다.
   const tabTop = ti => {
@@ -282,6 +325,8 @@ html.paged *,html.paged *::before,html.paged *::after{transition:none!important;
       page([tabTop(ti), stWrap([clone(head), ...g.list.map(split)])], "ai");
     }
   });
+  };
+  build.systems = () => {
   // 기획 가치관과 시스템: 비교 장면 쪽과 설명 쪽을 분리하고 수치는 해당 문맥에만 둔다.
   const sws = qa("#systems > .w");
   // 핵심 재미와 핵심 플레이 루프, 루프가 끊긴 세 곳
@@ -290,7 +335,13 @@ html.paged *,html.paged *::before,html.paged *::after{transition:none!important;
     const w = q(".cp-in", cs);
     const comparison = clone(q(".ba", w));
     comparison.removeAttribute("role"); comparison.removeAttribute("tabindex"); comparison.removeAttribute("aria-describedby"); comparison.removeAttribute("aria-pressed");
-    page([clone(q(".case-k", w)), clone(q(".case-t", w)), comparison, clone(q(".comparison-note", w))]);
+    const entryK = clone(q(".case-k", w)), entryTitle = clone(q(".case-t", w));
+    const pn = q(".pn", entryK), number = document.createElement("span");
+    number.className = "case-entry-no";
+    number.textContent = (pn?.textContent.match(/^\d+/) || [""])[0];
+    if (pn) pn.textContent = pn.textContent.replace(/^\d+\s*/, "");
+    const entry = wrap("div", "case-entry", [number, wrap("div", "case-entry-copy", [entryK, entryTitle])]);
+    page([entry, comparison, clone(q(".comparison-note", w))], "case-opening");
     // 사례 상세는 문제 → 설계 → 결과를 각각 한 쪽(설계는 도식마다 한 쪽)에 넓게 싣는다.
     // 쪽 위에는 사례·흐름 제목과 단계 표시를 두어 지금 어느 단계를 읽는지 알 수 있게 한다.
     const ck = () => clone(q(".case-k", w));
@@ -348,6 +399,8 @@ html.paged *,html.paged *::before,html.paged *::after{transition:none!important;
     stepPage(caseTitle(), 2, "sr sr-two", resBody(sections.slice(sections.indexOf(design) + 1).map(clone), scene(".ba-a")));
   });
   page([kick("시스템 기획"), ...[...sws[sws.length - 1].children].map(clone)]);
+  };
+  build.tests = () => {
   // 동선 로그는 한 쪽, 설문 화면은 두 장씩 분리하고 기획 판단을 이어 싣는다.
   const testW = q("#tests .w"), shots = qa("#testEvidence .test-shot", testW);
   // 제목과 동선 로그를 한 쪽(맵은 자르지 않고 전체), 설문 네 장과 해석을 다음 한 쪽에 싣는다.
@@ -355,8 +408,13 @@ html.paged *,html.paged *::before,html.paged *::after{transition:none!important;
   if (logShot) logShot.classList.add("test-one");
   page([kick("테스트 결과를 통한 피드백"), clone($("testHead")), log]);
   page([kick("테스트 결과를 통한 피드백"), wrap("div", "test-grid", shots.map(clone)), clone(q(".test-source", testW)), clone($("testReading"))]);
-  // 마지막 담당 범위
+  };
+  build.scope = () => {
+  // 담당 범위
   page([...q("#scope .w").children].map(clone));
+  };
+  const order = (window.CC && Array.isArray(window.CC.chapters)) ? window.CC.chapters : ["about", "ai", "systems", "tests", "scope"];
+  order.forEach(id => { if (build[id]) build[id](); });
 
   const total = pages.length;
   const holder = document.createElement("div");
@@ -367,11 +425,15 @@ html.paged *,html.paged *::before,html.paged *::after{transition:none!important;
     if (p.cover) {
       a.appendChild(wrap("div", "shade", []));
     }
+    const caseHead = p.nodes[0]?.matches(".step-top") ? p.nodes.shift() : null;
     const z = wrap("div", "pg-z", p.nodes);
     qa("[id]", z).forEach(e => e.removeAttribute("id"));
-    a.appendChild(wrap("div", "pg-in", [z]));
+    if (caseHead) {
+      a.classList.add("case-page");
+      a.appendChild(wrap("div", "pg-in", [caseHead, wrap("div", "case-body", [z])]));
+    } else a.appendChild(wrap("div", "pg-in", [z]));
     const f = document.createElement("footer");
-    f.innerHTML = `<span>CURTAINCALL · 모호성 게임 기획 포트폴리오</span><a href="https://mohodu.github.io/netmarble/curtaincall/">mohodu.github.io/netmarble/curtaincall</a><b>${String(i + 1).padStart(2, "0")} / ${total}</b>`;
+    f.innerHTML = `<span>CURTAINCALL | 모호성 게임 기획 포트폴리오</span><a href="https://mohodu.github.io/netmarble/curtaincall/">mohodu.github.io/netmarble/curtaincall</a><b>${String(i + 1).padStart(2, "0")} / ${total}</b>`;
     a.appendChild(f);
     holder.appendChild(a);
   });
@@ -402,8 +464,8 @@ html.paged *,html.paged *::before,html.paged *::after{transition:none!important;
   });
   // 넘치는 쪽은 축소하되, 축소한 만큼 내용 폭을 넓혀 오른쪽이 비지 않게 한다. 들어가는 가장 큰 배율을 찾는다.
   const fit = () => { uncrop(); qa(".pg:not(.cover)", holder).forEach(a => {
-    const box = q(".pg-in", a), z = q(".pg-z", a);
-    const availH = (box.clientHeight || (H - PAD_TOP - FOOT - 8)) - 6, availW = W - PAD_X * 2;
+    const box = q(".case-body", a) || q(".pg-in", a), z = q(".pg-z", a);
+    const availH = (box.clientHeight || (H - PAD_TOP - FOOT - 8)) - (a.classList.contains("case-page") ? 40 : 6), availW = W - PAD_X * 2;
     const fits = (k, wd) => {
       z.style.zoom = k; z.style.width = wd + "px";
       const zr = z.getBoundingClientRect(), all = qa("*", z).map(e => e.getBoundingClientRect()).filter(r => r.height > 0);
@@ -412,13 +474,18 @@ html.paged *,html.paged *::before,html.paged *::after{transition:none!important;
     };
     if (fits(1, availW)) return;
     const best = wide => { let lo = 0.4, hi = 1; for (let n = 0; n < 9; n++) { const m = (lo + hi) / 2; if (fits(m, wide ? availW / m : availW)) lo = m; else hi = m; } return Math.floor(lo * 1000) / 1000; };
-    const kw = best(true), kn = best(false), k = Math.max(kw, kn);
+    const kw = best(true), kn = a.classList.contains("case-page") ? 0 : best(false), k = Math.max(kw, kn);
     // 고정 폭이 더 크게 들어가면 그 배율을 유지하면서 넓힐 수 있는 만큼만 넓힌다.
     let lo = availW, hi = availW / k;
     if (kw >= kn) lo = hi; else for (let n = 0; n < 8; n++) { const m = (lo + hi) / 2; if (fits(k, m)) lo = m; else hi = m; }
     fits(k, Math.floor(lo));
   }); };
-  fit();
-  document.fonts && document.fonts.ready.then(fit);
-  addEventListener("load", () => { fit(); setTimeout(fit, 300); });
+  window.__pagesReady = false;
+  const finish = async () => {
+    if (document.fonts) await document.fonts.ready;
+    await Promise.all(qa("img", holder).map(i => i.decode ? i.decode().catch(() => {}) : Promise.resolve()));
+    fit();
+    window.__pagesReady = true;
+  };
+  if (document.readyState === "complete") finish(); else addEventListener("load", finish, { once: true });
 })();

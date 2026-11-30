@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CURTAINCALL · 모호성 게임 기획 포트폴리오</title>
+<title>CURTAINCALL | 모호성 게임 기획 포트폴리오</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@300;500;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
@@ -49,13 +49,14 @@ a{color:inherit}
 /* hero */
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;background:#000;overflow:hidden}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.78}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,11,30,.35) 0%,rgba(12,11,30,0) 30%,rgba(12,11,30,.85) 100%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,11,30,.92) 0,rgba(12,11,30,.78) 30%,rgba(12,11,30,.35) 58%,rgba(12,11,30,.15) 100%),linear-gradient(90deg,rgba(12,11,30,.6) 0,rgba(12,11,30,.35) 45%,rgba(12,11,30,0) 80%)}
 .hero .w{position:relative;z-index:1;padding-bottom:9vh;width:100%}
 .hero h1{font-family:"Hahmlet",serif;font-weight:800;font-size:clamp(34px,10.4vw,124px);line-height:.98;margin:0;letter-spacing:-.03em}
 .hero p.t{font-family:"Hahmlet",serif;font-weight:300;font-size:clamp(20px,3vw,34px);line-height:1.4;margin:16px 0 22px;text-wrap:balance}
 .hero dl{display:flex;flex-wrap:wrap;gap:8px 28px;margin:0;font-size:14px}
 .hero dt{opacity:.7}.hero dd{margin:0;font-weight:500}
 .hero dl div{display:flex;gap:8px}
+.hero h1,.hero p.t,.hero dl{text-shadow:0 2px 14px rgba(8,7,20,.7),0 1px 2px rgba(8,7,20,.6)}
 
 section{padding:120px 0}
 @media (max-width:640px){section{padding:80px 0}}
@@ -446,6 +447,9 @@ section.ai{padding-bottom:56px}
 .tlv time{grid-row:span 2;color:var(--spot);font-weight:700;font-size:12.5px}
 .tlv b{color:#fff;font-size:14px}
 .tlv span{color:#A9A8C8}
+/* 낮은 화면에서는 탭 카드가 무대 높이를 넘지 않게 고르지 않은 카드의 문제, 해결 줄을 접는다 */
+@media (min-width:901px) and (max-height:1000px){html:not(.flat) .tablist button:not(.on) .tq{display:none}html:not(.flat) .tablist{gap:8px;padding-top:12px}}
+@media (min-width:901px) and (max-height:800px){html:not(.flat) .tablist button:not(.on) .tph{display:none}}
 @media (max-width:900px){
   .tabs-stage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:8px;top:60px;height:calc(100svh - 72px)}
   .tablist{flex-direction:row;overflow-x:auto;align-self:start;scrollbar-width:none;padding:2px}
@@ -876,6 +880,67 @@ html.paged .oth-poster{display:block!important}
 .mg-b{position:absolute;inset:-1.5px;display:block!important;opacity:var(--b)}
 .mg-b button{width:100%;height:100%;opacity:1}
 .mg-a .cl-c::after{content:none!important}
+
+/* 담당 범위: 역할 카드 */
+.roles3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+@media (max-width:760px){.roles3{grid-template-columns:1fr}}
+.roles3>*{display:flex;flex-direction:column;gap:6px;padding:20px 22px;border-radius:14px;background:var(--card);text-decoration:none;color:inherit;border:1.5px solid transparent;transition:border-color .2s}
+.roles3 a:hover,.roles3 a:focus-visible{border-color:var(--accent)}
+.roles3 b{font-family:"Hahmlet",serif;font-size:20px;font-weight:700}
+.roles3 span{font-size:15px;line-height:1.6;color:var(--muted)}
+.roles3 ul{margin:6px 0 0;padding-left:1.1em;display:grid;gap:5px;font-size:15px;line-height:1.55;color:var(--ink);word-break:keep-all}
+.roles3 em{margin-top:auto;padding-top:8px;font-style:normal;font-size:13px;font-weight:700;color:var(--accent)}
+.scope li+li{margin-top:4px}
+/* 전체 일정: 4일을 같은 시간 축에 놓는다. 넓은 화면은 가로 시간 축, 좁은 화면은 세로 시간 축 */
+.tt{display:grid;grid-template-columns:112px repeat(12,minmax(0,1fr));grid-auto-rows:auto;gap:4px;margin-top:8px;font-size:13.5px}
+.tt.tall{grid-template-columns:34px repeat(4,minmax(0,1fr));grid-template-rows:auto repeat(12,36px)}
+.tt-k{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;border-left:1px solid var(--line);padding:0 0 2px 4px;line-height:1.4}
+.tt-k.end{text-align:right;border-left:0;border-right:1px solid var(--line);padding:0 4px 2px 0}
+.tt.tall .tt-k{border-left:0;border-top:1px solid var(--line);padding:2px 0 0;font-size:11px}
+.tt.tall .tt-k.end{border-right:0;border-top:0;border-bottom:1px solid var(--line);align-self:end;text-align:left}
+.tt-d{all:unset;box-sizing:border-box;cursor:pointer;padding:8px 12px;border-radius:8px;font-size:14px;font-weight:500;background:var(--card);color:var(--ink);border:1px solid transparent;transition:opacity .2s,border-color .2s}
+.tt-d small{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+.tt-d:focus-visible{outline:2px solid var(--spot);outline-offset:2px}
+.tt.tall .tt-d{padding:6px 4px;text-align:center;font-size:12.5px}
+.tt.tall .tt-d small{font-size:11px}
+.tt-s{min-width:0;padding:8px 10px;border-radius:8px;background:var(--card);line-height:1.35;overflow:hidden;transition:opacity .2s}
+.tt-s small{display:block;font-size:11.5px;opacity:.75;font-variant-numeric:tabular-nums}
+.tt-s.show{background:var(--accent);color:#fff}
+.tt-s.last{background:var(--spot-soft)}
+.tt-s em{display:block;margin-top:2px;font-style:normal;font-size:12px;font-weight:700}
+.tt-s.night{background:color-mix(in srgb,var(--deep) 14%,var(--card))}
+.tt.tall .tt-s{padding:5px 6px;font-size:12px}
+.tt.tall .tt-s em{font-size:11px;line-height:1.3}
+.tt.hl [data-d]:not(.on){opacity:.4}
+.tt-d.on{border-color:var(--accent)}
+.tt-note{margin:10px 0 0;font-size:13px;color:var(--muted);min-height:1.6em}
+.tt .curtain{border:0;color:#F1C9D0;background:repeating-linear-gradient(90deg,#3B0D17 0 16px,#521322 16px 32px);box-shadow:inset 18px 0 22px -12px rgba(0,0,0,.7)}
+.tt .curtain{position:relative;isolation:isolate;text-shadow:0 1px 3px rgba(0,0,0,.85)}
+.tt .curtain small{opacity:.8}
+.tt .curtain svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+/* AI 활용 단계 구분: 배경은 점선, 구현은 실선, 결과는 바탕 상자. 다른 단계 사이는 띄우고 선을 끊는다. */
+.ph-bg{border-left-style:dashed}
+.ph-tag{background:var(--ph);color:var(--deep);font-size:13px;padding:2px 10px}
+.ph-bg+.ph-impl,.ph-impl+.ph-result,.ph-bg+.ph-result{margin-top:48px}
+.ph-bg+.ph-bg,.ph-impl+.ph-impl,.ph-result+.ph-result{margin-top:20px}
+.ph.ph-result{border-left:0;padding:20px 22px 22px;border-radius:14px;background:color-mix(in srgb,#6FD3A6 10%,var(--deep))}
+.ph.ph-result::before{display:none}
+.tablist .tph{display:flex;gap:4px;margin-top:10px}
+.tablist .tph i{font-style:normal;font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:999px;border:1px solid #4A4978;color:#A9A8C8;transition:background .2s,color .2s,border-color .2s}
+.tablist .tph i[data-k="bg"]{--c:#FF8A9B}.tablist .tph i[data-k="impl"]{--c:#A3A6FF}.tablist .tph i[data-k="result"]{--c:#6FD3A6}
+.tablist .tph i.on{background:var(--c);border-color:var(--c);color:var(--deep)}
+@media (max-width:900px){.tablist .tph{display:none}}
+/* 좁은 화면과 움직임 줄이기 설정: 스크롤 고정 무대를 풀고 모든 탭을 차례로 펼친다. */
+html.flat .tabs,html.flat .ctabs{height:auto!important;margin-top:30px;pointer-events:auto}
+html.flat .tabs-stage,html.flat .ctabs-stage{position:static;height:auto;display:block;pointer-events:auto}
+html.flat .tview,html.flat .cview{height:auto;overflow:visible;-webkit-mask-image:none;mask-image:none}
+html.flat .tp{position:static;opacity:1;transform:none;visibility:visible;pointer-events:auto;transition:none;scroll-margin-top:72px}
+html.flat .tp+.tp{margin-top:56px;padding-top:32px;border-top:1px solid #33325C}
+html.flat .cp+.cp{border-top-color:var(--line)}
+html.flat .tp-in{transform:none!important}
+html.flat .ctablist{opacity:1;visibility:visible}
+html.flat .tablist{margin-bottom:20px}
+html.flat .tbar{display:none}
 </style>
 </head>
 <body>
@@ -908,9 +973,8 @@ html.paged .oth-poster{display:block!important}
       <div class="loop" id="loop"></div>
       <p class="scale">전체 일정</p>
       <div class="daywrap" id="daywrap">
-        <div class="days" id="days"></div>
-        <div class="dayx" id="dayx"><div><div class="in" id="dayPanel"><p class="dxh" id="dxh"></p><div class="clock" id="clock"></div><p class="dxn" id="dxn"></p></div></div></div>
-        <p class="hint" id="dayHint"></p>
+        <div class="tt" id="tt" aria-label="4일 일정, 오전 8시부터 오후 8시까지"></div>
+        <p class="tt-note" id="ttNote" aria-live="polite"></p>
       </div>
       <p id="dayLore" class="lore"></p>
       <p id="dayNote" style="margin:12px 0 4px;font-size:17px;max-width:46em;text-wrap:pretty"></p>
@@ -949,15 +1013,11 @@ html.paged .oth-poster{display:block!important}
     </div>
   </section>
 
-  <section id="scope" style="padding-top:20px">
+  <section id="scope">
     <div class="w">
       <p class="kicker">담당 범위</p>
       <h2>담당 작업 범위</h2>
-      <div class="scope">
-        <div class="card"><h3>담당한 작업</h3><ul id="mine"></ul></div>
-        <div class="card"><h3>다른 팀원의 작업</h3><ul id="others"></ul></div>
-      </div>
-      <p class="small nar" id="scopeNote" style="margin-top:16px"></p>
+      <div class="roles3" id="roles3"></div>
     </div>
   </section>
 </main>
@@ -967,9 +1027,20 @@ html.paged .oth-poster{display:block!important}
 <script>
 (function(){
   const C = window.CC, $ = s => document.getElementById(s);
+  // 챕터 순서: content.js의 chapters 순서대로 본문과 상단 메뉴를 다시 놓는다. 목록에 없는 챕터는 숨긴다.
+  if (Array.isArray(C.chapters)) {
+    const main = document.querySelector("main"), nav = $("nav"), sp = nav.querySelector(".sp");
+    C.chapters.forEach(id => { const sec = $(id); if (sec) main.appendChild(sec); const a = nav.querySelector(`a[href="#${id}"]`); if (a) nav.insertBefore(a, sp); });
+    [...main.children].forEach(sec => { if (sec.id && !C.chapters.includes(sec.id)) { sec.hidden = true; const a = nav.querySelector(`a[href="#${sec.id}"]`); if (a) a.hidden = true; } });
+  }
   const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-  const li = a => a.map(x => `<li>${x}</li>`).join("");
+  const li = a => a.map(x => typeof x === "string" ? `<li>${x}</li>` : `<li><a class="xlink" href="${x.href}">${x.text}</a></li>`).join("");
   const root = document.documentElement, KEY = "cc-theme";
+  // 좁은 화면과 움직임 줄이기 설정에서는 AI 활용, 대표 시스템 탭을 스크롤 고정 없이 펼친다. PDF(?print=1)는 제외.
+  const flatMQ = matchMedia("(max-width: 900px), (prefers-reduced-motion: reduce)");
+  const isFlat = () => flatMQ.matches && !/[?&]print=1\b/.test(location.search);
+  const setFlat = () => root.classList.toggle("flat", isFlat());
+  setFlat(); flatMQ.addEventListener("change", setFlat);
   try { const t = localStorage.getItem(KEY); if (t) root.dataset.theme = t; } catch(e){}
   // 테마 버튼은 지금과 반대 모드의 이름과 아이콘을 보여 준다. 화이트 모드에서는 달과 '다크 모드', 다크 모드에서는 해와 '화이트 모드'.
   const sysDark = matchMedia("(prefers-color-scheme: dark)");
@@ -991,7 +1062,7 @@ html.paged .oth-poster{display:block!important}
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelector(".hero video").removeAttribute("autoplay");
 
   $("tagline").innerHTML = esc(C.tagline).replace(/,\s*/, ",<br>");
-  $("facts").innerHTML = [C.facts[0], C.facts[2], C.facts[3], ["맡은 일", C.roles.map(r => r.name).join(", ")]].map(([k,v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
+  $("facts").innerHTML = C.facts.map(([k, v]) => [k, k === "맡은 일" && !v ? C.roles.map(r => r.name).join(", ") : v]).map(([k,v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
   $("summary").innerHTML = C.summary;
   // 개요 세 칸: 마우스를 올리거나(모바일은 탭) 포커스하면 그 칸이 커지고 짧은 플레이 영상이 반복 재생된다.
   const loopEl = $("loop");
@@ -1050,37 +1121,41 @@ html.paged .oth-poster{display:block!important}
     out += `<rect x="${W * 0.62}" y="0" width="${W * 0.38}" height="5" fill="#7A0D1D" opacity=".85"/>`;
     return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">${out}</svg>`;
   };
-  const seg = d => `<div class="${d.kind}"><small>${d.time}</small>${d.name}</div>`;
-  const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
-  $("dayHint").textContent = fine ? "날짜에 마우스를 올리면 그날의 하루 일정이 펼쳐집니다" : "날짜를 누르면 그날의 하루 일정이 펼쳐집니다";
-  $("days").innerHTML = C.days.map((d,i) => `<button type="button" data-i="${i}" aria-expanded="false" aria-controls="dayPanel">${d.name}<small>${d.detail}</small><span class="more">${i === C.days.length - 1 ? "마지막 날" : "하루 일정 보기"}</span></button>`).join("");
-  const dbtn = [...$("days").children], wrap = $("daywrap");
-  let openI = -1, pinned = false;
-  function openDay(i){
-    openI = i; wrap.classList.add("used");
-    dbtn.forEach((b,j) => b.setAttribute("aria-expanded", j === i));
-    const last = i === C.days.length - 1;
-    $("dxh").textContent = `${C.days[i].name}의 하루`;
-    $("clock").innerHTML = last ? seg(C.day[0]) + `<div class="curtain">${bloodSVG()}<small>10시</small>커튼콜</div>` : C.day.map(seg).join("");
-    $("dxn").textContent = last ? "10시 이후의 일정은 단원에게 공개되지 않습니다." : i === 0 ? "최초 런에서는 첫째 날 아침 쉬는 시간이 리허설로 바뀝니다." : "쉬는 시간과 정비 시간마다 지금 탈출할지 한 번 더 남을지 고릅니다.";
-    aimTail();
-    $("dayx").classList.add("open");
+  // 전체 일정: 4일을 같은 시간 축(8시~20시)에 놓아 칸 폭이 시간에 비례하게 한다. 좁은 화면에서는 행과 열을 바꾼다.
+  const H0 = 8, H1 = 20, tt = $("tt"), narrowTT = matchMedia("(max-width: 640px)");
+  const hh = h => (h > 12 ? h - 12 : h) + "시";
+  tt.innerHTML = [8, 10, 12, 14, 16, 20].map(h => `<div class="tt-k${h === H1 ? " end" : ""}" data-h="${h}" aria-hidden="true">${hh(h)}</div>`).join("")
+    + C.days.map((d, i) => {
+      const cells = d.curtain ? C.day.filter(x => x.to <= d.curtain).concat([{ from: d.curtain, to: H1, curtain: true }]) : C.day;
+      return `<button type="button" class="tt-d${d.curtain ? " last" : ""}" data-d="${i}">${d.name}<small>${d.detail}</small></button>`
+        + cells.map(x => x.curtain
+          ? `<div class="tt-s curtain" data-d="${i}" data-a="${x.from}" data-b="${x.to}">${bloodSVG()}<small>${hh(x.from)}</small>커튼콜</div>`
+          : `<div class="tt-s ${x.kind}${d.restNote && x.kind === "rest" ? " last" : ""}" data-d="${i}" data-a="${x.from}" data-b="${x.to}"><small>${x.time}</small>${x.name}${d.restNote && x.kind === "rest" ? `<em>${d.restNote}</em>` : ""}</div>`).join("");
+    }).join("");
+  function layoutTT(){
+    const n = narrowTT.matches && !/[?&]print=1\b/.test(location.search), line = h => 2 + h - H0;
+    tt.classList.toggle("tall", n);
+    tt.querySelectorAll(".tt-k").forEach(k => { const h = +k.dataset.h, at = h === H1 ? line(h) - 1 : line(h); k.style.gridRow = n ? at : 1; k.style.gridColumn = n ? 1 : at; });
+    tt.querySelectorAll(".tt-d").forEach(d => { const i = +d.dataset.d; d.style.gridRow = n ? 1 : 2 + i; d.style.gridColumn = n ? 2 + i : 1; });
+    tt.querySelectorAll(".tt-s").forEach(c => { const i = +c.dataset.d, span = `${line(+c.dataset.a)} / ${line(+c.dataset.b)}`; c.style.gridRow = n ? span : 2 + i; c.style.gridColumn = n ? 2 + i : span; });
   }
-  // 말풍선 꼬리가 선택한 날짜 버튼의 가운데를 가리키게 한다.
-  function aimTail(){
-    if (openI < 0) return;
-    const r = dbtn[openI].getBoundingClientRect(), p = $("dayPanel").getBoundingClientRect();
-    $("dayPanel").style.setProperty("--tx", `${r.left + r.width / 2 - p.left}px`);
-  }
-  addEventListener("resize", aimTail);
-  function closeDay(){ openI = -1; pinned = false; dbtn.forEach(b => b.setAttribute("aria-expanded", false)); $("dayx").classList.remove("open"); }
-  dbtn.forEach((b,i) => {
-    if (fine) b.addEventListener("mouseenter", () => { if (!pinned) openDay(i); });
-    b.addEventListener("focus", () => { if (!pinned) openDay(i); });
-    b.addEventListener("click", () => { if (pinned && openI === i) closeDay(); else { pinned = true; openDay(i); } });
+  const ttNote = $("ttNote");
+  let ttPin = -1;
+  const showDay = i => {
+    tt.classList.toggle("hl", i >= 0);
+    tt.querySelectorAll("[data-d]").forEach(e => e.classList.toggle("on", +e.dataset.d === i));
+    ttNote.textContent = i >= 0 ? `${C.days[i].name}: ${C.days[i].note}` : C.days[1].note;
+  };
+  tt.querySelectorAll("[data-d]").forEach(e => e.addEventListener("mouseenter", () => { if (ttPin < 0) showDay(+e.dataset.d); }));
+  tt.addEventListener("mouseleave", () => { if (ttPin < 0) showDay(-1); });
+  tt.querySelectorAll(".tt-d").forEach(btn => {
+    const i = +btn.dataset.d;
+    btn.addEventListener("focus", () => { if (ttPin < 0) showDay(i); });
+    btn.addEventListener("blur", () => { if (ttPin < 0) showDay(-1); });
+    btn.addEventListener("click", () => { ttPin = ttPin === i ? -1 : i; showDay(ttPin < 0 ? i : ttPin); });
   });
-  if (fine) wrap.addEventListener("mouseleave", () => { if (!pinned) closeDay(); });
-  wrap.addEventListener("keydown", e => { if (e.key === "Escape") closeDay(); });
+  tt.addEventListener("keydown", e => { if (e.key === "Escape") { ttPin = -1; showDay(-1); } });
+  showDay(-1); layoutTT(); narrowTT.addEventListener("change", layoutTT);
   $("dayLore").innerHTML = C.dayLore;
   $("dayNote").innerHTML = C.dayNote;
   $("dayFoot").textContent = C.dayFoot;
@@ -1185,7 +1260,7 @@ html.paged .oth-poster{display:block!important}
     + (p.voices ? `<div class="voices">${p.voices.map(v => `<figure class="vc"><blockquote>${v.text}</blockquote>${v.who ? `<figcaption>${v.who}</figcaption>` : ""}</figure>`).join("")}</div>` : "")
     + [].concat(p.evidence || []).map(evHTML).join("") + `</section>`;
   const TB = A.tabs;
-  $("tablist").innerHTML = TB.map((t, i) => `<button type="button" role="tab" id="tab-${t.id}" aria-controls="tp-${t.id}" aria-selected="false" tabindex="-1" data-i="${i}"><b>${t.label}</b><span class="tq"><i>문제</i>${t.problem}</span><span class="tq"><i>해결</i>${t.fix}</span><span class="row">${t.tags.map(x => `<em>${x}</em>`).join("")}</span><span class="tbar"></span></button>`).join("");
+  $("tablist").innerHTML = TB.map((t, i) => `<button type="button" role="tab" id="tab-${t.id}" aria-controls="tp-${t.id}" aria-selected="false" tabindex="-1" data-i="${i}"><b>${t.label}</b><span class="tq"><i>문제</i>${t.problem}</span><span class="tq"><i>해결</i>${t.fix}</span><span class="row">${t.tags.map(x => `<em>${x}</em>`).join("")}</span><span class="tph" aria-hidden="true">${PH.filter(([k]) => t[k]).map(([k, n]) => `<i data-k="${k}">${n}</i>`).join("")}</span><span class="tbar"></span></button>`).join("");
   $("tview").innerHTML = TB.map((t, i) => `<div class="tp" role="tabpanel" id="tp-${t.id}" aria-labelledby="tab-${t.id}" data-i="${i}"><div class="tp-in st"><p class="tp-k"><b>${t.label}</b>${t.tags.map(x => `<span class="comp">${x}</span>`).join("")}</p>${PH.map(([k, n]) => [].concat(t[k] || []).map((p, j) => phHTML(p, k, n, j)).join("")).join("")}</div></div>`).join("");
 
   const tabsEl = $("tabs"), stageEl = tabsEl.firstElementChild, view = $("tview");
@@ -1195,10 +1270,12 @@ html.paged .oth-poster{display:block!important}
     if (i === act) return; act = i;
     tabBtns.forEach((b, j) => { const on = j === i; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; b.classList.toggle("on", on); });
     tps.forEach((p, j) => { const on = j === i; p.classList.toggle("on", on); p.classList.toggle("up", j < i); p.inert = !on; });
+    if (isFlat()) tps.forEach(p => { p.classList.add("on"); p.classList.remove("up"); p.inert = false; });
     const b = tabBtns[i]; if (b && b.parentElement.scrollWidth > b.parentElement.clientWidth) b.parentElement.scrollTo({ left: b.offsetLeft - 16, behavior: "smooth" });
   }
   function update(){
     tick = false;
+    if (isFlat()) { let i = 0; tps.forEach((p, j) => { if (p.getBoundingClientRect().top < innerHeight * .4) i = j; }); tabBtns.forEach((b, j) => { b.classList.toggle("on", j === i); b.setAttribute("aria-selected", j === i); }); return; }
     if (!starts.length) return;
     const y = (parseFloat(getComputedStyle(stageEl).top) || 0) - tabsEl.getBoundingClientRect().top;
     let i = 0; starts.forEach((s, j) => { if (y >= s) i = j; });
@@ -1208,9 +1285,18 @@ html.paged .oth-poster{display:block!important}
       tabBtns[j].style.setProperty("--p", j < i ? 1 : j > i ? 0 : extras[j] ? off / extras[j] : 1);
     });
     setTab(i);
+    // 지금 읽는 단계(배경, 구현, 결과)를 탭 카드에 표시한다.
+    const vt = view.getBoundingClientRect().top + view.clientHeight * .35;
+    let cur = null;
+    const phs = [...tins[i].querySelectorAll(".ph")];
+    phs.forEach(ph => { if (!cur || ph.getBoundingClientRect().top <= vt) cur = ph.classList[1].slice(3); });
+    // 패널 끝까지 올라오면 마지막 단계를 표시한다.
+    if (phs.length && y - starts[i] - dwell * .2 >= extras[i] - 2) cur = phs[phs.length - 1].classList[1].slice(3);
+    tabBtns.forEach((b, j) => b.querySelectorAll(".tph i").forEach(x => x.classList.toggle("on", j === i && x.dataset.k === cur)));
   }
   function measure(){
     if (root.classList.contains("paged")) return;
+    if (isFlat()) { tabsEl.style.height = ""; tins.forEach(n => { n.style.transform = ""; n.style.paddingTop = ""; }); act = -1; setTab(0); update(); return; }
     // 넓은 화면에서는 모든 탭 내용이 왼쪽 탭 목록의 윗선과 같은 높이에서 시작한다.
     const list = $("tablist"), side = getComputedStyle(stageEl).gridTemplateColumns.split(" ").length > 1;
     tins.forEach(n => n.style.paddingTop = side ? Math.max(0, list.firstElementChild.offsetTop - view.offsetTop) + "px" : "");
@@ -1223,6 +1309,7 @@ html.paged .oth-poster{display:block!important}
     update();
   }
   const goTab = i => {
+    if (isFlat()) { tps[i].scrollIntoView({ block: "start" }); tabBtns[i].focus({ preventScroll: true }); return; }
     const top = scrollY + tabsEl.getBoundingClientRect().top - (parseFloat(getComputedStyle(stageEl).top) || 0);
     // html의 smooth 스크롤을 거치지 않고 바로 옮긴다. 화면 전환은 탭 패널의 페이드가 맡는다.
     scrollTo({ top: top + starts[i] + 1, behavior: "instant" });
@@ -1238,6 +1325,7 @@ html.paged .oth-poster{display:block!important}
   addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(update); } }, { passive: true });
   addEventListener("resize", measure);
   addEventListener("load", measure);
+  flatMQ.addEventListener("change", measure);
   if (document.fonts) document.fonts.ready.then(measure);
   setTab(0); measure();
 
@@ -1258,7 +1346,7 @@ html.paged .oth-poster{display:block!important}
   };
   // 설계 도식
   const designFig = k => k === "injury" ? `<figure class="df df-inj">
-      <div class="df-fb"><img src="media/injury-states.jpg" alt="토끼, 곰, 피에로, 분홍 소녀 캐릭터가 부상 단계마다 다른 동작으로 착지하는 모습"><div><b class="df-k" style="display:block;margin-bottom:6px">피드백</b><ul class="df-chips df-chips-w"><li>체력 UI 없음</li><li>팔다리로 상태 표시</li><li>3인칭으로 나와 동료가 함께 보임</li></ul><p class="df-note" style="margin-top:8px">부상 단계마다 착지와 끌어올리기 동작이 달라집니다. 캐릭터 4종, 단계 1–3</p></div></div>
+      <div class="df-fb"><img src="media/injury-states.jpg" alt="토끼, 곰, 피에로, 분홍 소녀 캐릭터가 부상 단계마다 다른 동작으로 착지하는 모습"><div><b class="df-k" style="display:block;margin-bottom:6px">피드백</b><ul class="df-chips df-chips-w"><li>체력 UI 없음</li><li>팔다리로 상태 표시</li><li>3인칭으로 나와 동료가 함께 보임</li></ul><p class="df-note" style="margin-top:8px">부상 단계마다 착지와 끌어올리기 동작이 달라집니다. 캐릭터 4종, 단계 1~3</p></div></div>
       <div class="df-row"><b class="df-k">상태</b><ol class="df-steps">${["온전", "왼다리", "오른다리", "왼팔", "오른팔"].map((n, i) => `<li class="${i === 4 ? "end" : ""}"><i>${i}</i><span>${i ? n + " 잃음" : n}</span></li>`).join("")}</ol></div>
       <p class="df-note">팔다리 네 곳을 따로 관리하지 않고 잃은 수 하나로 상태를 정했습니다. 오른팔이 마지막까지 남아, 다쳐도 상호작용을 할 수 있습니다.</p>
       <div class="df-row"><b class="df-k">구조</b><ol class="df-flow"><li>줄에서 떨어짐</li><li><b>7초</b> 동안 매달림</li><li>동료가 <b>2초</b> 눌러 끌어올림</li><li class="ok">공연 계속</li></ol></div>
@@ -1267,8 +1355,8 @@ html.paged .oth-poster{display:block!important}
     : k === "pursuit" ? ""
     : `<figure class="df df-loop">
       <div class="df-row"><b class="df-k">재사용</b><ol class="df-flow"><li>공연에서 기믹 학습</li><li>대기실 탐색에 활용</li><li class="ok">탈출로의 다른 위험에 응용</li></ol></div>
-      <div class="df-row"><b class="df-k">발견</b><ol class="df-flow"><li>대포·트램펄린 발견</li><li>인간 대포 해금</li><li>리허설과 자유 연습</li><li class="ok">다음 공연</li></ol></div>
-    </figure><div class="connection-scenes"><figure><img src="media/compare-practice-cannon.jpg" alt="연습실에서 대포와 트램펄린을 사용하는 모습"><figcaption>연습실 · 대포와 트램펄린 사용</figcaption></figure><figure><img src="media/compare-escape-trampoline.jpg" alt="탈출로의 트램펄린과 높은 발판"><figcaption>탈출로 · 익힌 기믹으로 높은 발판 진입</figcaption></figure></div>`;
+      <div class="df-row"><b class="df-k">발견</b><ol class="df-flow"><li>대포와 트램펄린 발견</li><li>인간 대포 해금</li><li>리허설과 자유 연습</li><li class="ok">다음 공연</li></ol></div>
+    </figure><div class="connection-scenes"><figure><img src="media/compare-practice-cannon.jpg" alt="연습실에서 대포와 트램펄린을 사용하는 모습"><figcaption>연습실, 대포와 트램펄린 사용</figcaption></figure><figure><img src="media/compare-escape-trampoline.jpg" alt="탈출로의 트램펄린과 높은 발판"><figcaption>탈출로, 익힌 기믹으로 높은 발판 진입</figcaption></figure></div>`;
   // 02 추격 사례 문단별 도식. 장면은 11월 19·20일 플레이 녹화, 수치는 WaitingRoomSettings 설정값과 일치시킨다.
   const purShot = (src, b, t, alt) => `<figure><img src="media/${src}.jpg" alt="${alt}" loading="lazy"><figcaption><b>${b}</b>${t ? `<span>${t}</span>` : ""}</figcaption></figure>`;
   const purStages = [
@@ -1292,7 +1380,7 @@ html.paged .oth-poster{display:block!important}
       <p class="ff-h">시간에 따른 추격자 단계와 연출 변화</p>
       <div class="sim st-sim" data-st-sim>
         <div class="st-steps" role="tablist" aria-label="추격 단계 고르기">${purStages.map(([n, t], i) => `<button type="button" class="st-step${i === 3 ? " hot" : ""}" role="tab" aria-selected="${i === 0}" data-i="${i}"><i></i><b>${n}</b><span>${t}</span></button>`).join("")}</div>
-        <div class="sim-stage">${purStages.map(([, , src, , , , , alt], i) => `<img data-s="${i}"${i === 0 ? ' class="on"' : ""} src="media/${src}.jpg" alt="${alt}">`).join("")}<div class="sim-hud"><p class="sim-chip" data-chip>1단계 · 추격 시작</p></div></div>
+        <div class="sim-stage">${purStages.map(([, , src, , , , , alt], i) => `<img data-s="${i}"${i === 0 ? ' class="on"' : ""} src="media/${src}.jpg" alt="${alt}">`).join("")}<div class="sim-hud"><p class="sim-chip" data-chip>1단계, 추격 시작</p></div></div>
         <div class="st-read">
           <div class="st-lux"><span>방 조명</span><div class="st-bar"><i data-lux></i></div><b data-lux-v>70%</b></div>
           <div class="st-rows"><div><b>추격자</b><ul data-rule></ul></div><div><b>연출</b><ul data-fx></ul></div></div>
@@ -1325,7 +1413,7 @@ html.paged .oth-poster{display:block!important}
           </div>
           <div class="sim-ctrl">
             <button type="button" class="sim-btn" data-act="tilt">균형 잃기</button>
-            <button type="button" class="sim-btn sim-hold" data-act="pull" disabled><i></i><span>동료가 끌어올리기 · 2초 누르기</span></button>
+            <button type="button" class="sim-btn sim-hold" data-act="pull" disabled><i></i><span>동료가 끌어올리기, 2초 누르기</span></button>
             <button type="button" class="sim-btn ghost" data-act="reset">처음으로</button>
           </div>
           <p class="sim-note" data-note aria-live="polite">균형을 잃으면 바로 떨어지지 않고 줄에 매달립니다.</p>
@@ -1335,7 +1423,7 @@ html.paged .oth-poster{display:block!important}
             <img data-s="safe" src="media/fall-safe.jpg" alt="4m 높이에서 떨어진 토끼 단원이 다친 곳 없이 서 있다">
             <img data-s="legs" class="on" src="media/fall-legs.jpg" alt="8m 높이에서 떨어진 토끼 단원이 두 다리를 잃고 주저앉아 있다">
             <img data-s="out" src="media/fall-out.jpg" alt="18m 높이에서 떨어진 토끼 단원이 쓰러져 있다">
-            <div class="sim-hud"><p class="sim-chip" data-chip>8m · 두 다리를 잃고 기어감</p></div>
+            <div class="sim-hud"><p class="sim-chip" data-chip>8m, 두 다리를 잃고 기어감</p></div>
           </div>
           <div class="sim-ctrl sim-range">
             <label for="sim-height">지면과의 높이 차이 <output data-out>8m</output></label>
@@ -1357,8 +1445,8 @@ html.paged .oth-poster{display:block!important}
         <div class="ff-row ff-fork ff-4">
           <figure><img src="media/rope-drop.jpg" alt="토끼 단원이 줄을 놓치고 아래로 떨어지고 있다"><figcaption><b>구하지 못하면 추락</b>버티는 시간이 끝나면 줄을 놓침</figcaption></figure>
           <figure><img src="media/fall-safe.jpg" alt="4m 높이에서 떨어진 토끼 단원이 다친 곳 없이 서 있다"><figcaption><b>5m 미만</b>부상 없음</figcaption></figure>
-          <figure><img src="media/fall-legs.jpg" alt="8m 높이에서 떨어진 토끼 단원이 두 다리를 잃고 주저앉아 있다"><figcaption><b>5m 이상 · 15m 미만</b>두 다리를 잃고 기어감</figcaption></figure>
-          <figure class="end"><img src="media/fall-out.jpg" alt="18m 높이에서 떨어진 토끼 단원이 쓰러져 있고 사망 관전 안내가 보인다"><figcaption><b>15m 이상</b>탈락 · 관전으로 전환</figcaption></figure>
+          <figure><img src="media/fall-legs.jpg" alt="8m 높이에서 떨어진 토끼 단원이 두 다리를 잃고 주저앉아 있다"><figcaption><b>5m 이상 15m 미만</b>두 다리를 잃고 기어감</figcaption></figure>
+          <figure class="end"><img src="media/fall-out.jpg" alt="18m 높이에서 떨어진 토끼 단원이 쓰러져 있고 사망 관전 안내가 보인다"><figcaption><b>15m 이상</b>탈락, 관전으로 전환</figcaption></figure>
         </div>
       </div>
     </figure>`
@@ -1386,13 +1474,13 @@ html.paged .oth-poster{display:block!important}
       <div class="ff ff-cut">
       <p class="ff-h">3인칭 단계별 부상 확인</p>
       <div class="ff-row ff-seq ff-4">
-        <figure><img src="media/saw-hit1.jpg" alt="외줄 위에서 톱날이 토끼 단원의 다리를 스치는 순간"><figcaption><b>1번</b>왼다리를 잃음 · 이동 90%</figcaption></figure>
-        <figure><img src="media/saw-hit2.jpg" alt="톱날이 다시 토끼 단원에 닿아 불꽃이 튀는 순간"><figcaption><b>2번</b>두 다리를 잃음 · 기어서 이동 65%</figcaption></figure>
-        <figure><img src="media/saw-hit3.jpg" alt="두 다리와 왼팔을 잃은 토끼 단원이 줄 위에 남아 있다"><figcaption><b>3번</b>오른팔만 남음 · 매달리는 시간 절반</figcaption></figure>
+        <figure><img src="media/saw-hit1.jpg" alt="외줄 위에서 톱날이 토끼 단원의 다리를 스치는 순간"><figcaption><b>1번</b>왼다리를 잃음, 이동 90%</figcaption></figure>
+        <figure><img src="media/saw-hit2.jpg" alt="톱날이 다시 토끼 단원에 닿아 불꽃이 튀는 순간"><figcaption><b>2번</b>두 다리를 잃음, 기어서 이동 65%</figcaption></figure>
+        <figure><img src="media/saw-hit3.jpg" alt="두 다리와 왼팔을 잃은 토끼 단원이 줄 위에 남아 있다"><figcaption><b>3번</b>오른팔만 남음, 매달리는 시간 절반</figcaption></figure>
         <figure class="end"><img src="media/saw-out.jpg" alt="네 번째 톱날에 맞아 마지막 팔까지 잃는 순간"><figcaption><b>4번</b>네 부위를 모두 잃고 탈락</figcaption></figure>
       </div>
       </div>
-      <ol class="st5">${[["온전", "기본 상태"], ["왼다리", "이동 속도 90%"], ["오른다리", "엎드려 기어감 · 이동 65%"], ["왼팔", "매달리는 시간 절반"], ["오른팔", "탈락"]].map(([n, t], i) => `<li class="${i === 4 ? "end" : ""}"><i>${i}</i><b>${i ? n + " 잃음" : n}</b><span>${t}</span></li>`).join("")}</ol>
+      <ol class="st5">${[["온전", "기본 상태"], ["왼다리", "이동 속도 90%"], ["오른다리", "엎드려 기어감, 이동 65%"], ["왼팔", "매달리는 시간 절반"], ["오른팔", "탈락"]].map(([n, t], i) => `<li class="${i === 4 ? "end" : ""}"><i>${i}</i><b>${i ? n + " 잃음" : n}</b><span>${t}</span></li>`).join("")}</ol>
     </figure>`;
   const statHTML = s => `<div class="bs-i${s.pending ? " pend" : ""}"><span class="bs-l">${s.label}</span><span class="bs-v"><s>${s.before}</s><i aria-hidden="true">→</i><b>${s.after}</b></span>`
     + (s.pending ? "" : `<span class="bs-bar" role="img" aria-label="이전 ${s.before}, 이후 ${s.after}"><i class="pre" style="width:${s.b}%"></i><i class="post" style="width:${s.a}%"></i></span>`) + `</div>`;
@@ -1427,10 +1515,10 @@ html.paged .oth-poster{display:block!important}
   // 02 추격 단계 시뮬레이션: 단계를 고르면 장면·조명·규칙이 바뀌고, 직전 단계와 달라진 항목을 강조한다.
   (() => {
     const ST = [
-      { n: "1단계 · 추격 시작", sight: 5, light: 70, tint: 0, rules: [], fx: ["가끔 지직임"] },
-      { n: "2단계 · +30초", sight: 8, light: 45, tint: 0, rules: [], fx: ["가끔 지직임", "스파크", "단계 시작 때 3번 깜빡임"] },
-      { n: "3단계 · +60초", sight: 10, light: 25, tint: .2, rules: ["벽 너머까지 감지"], fx: ["가끔 지직임", "스파크", "단계 시작 때 3번 깜빡임", "붉은빛", "약 10초마다 방 전체 깜빡임"] },
-      { n: "4단계 · +90초", sight: 20, light: 25, tint: .4, rules: ["벽 너머까지 감지", "모든 위치를 알고 가장 가까운 단원 추격"], fx: ["가끔 지직임", "스파크", "단계 시작 때 3번 깜빡임", "더 짙은 붉은빛", "약 5초마다 방 전체 깜빡임"] }];
+      { n: "1단계, 추격 시작", sight: 5, light: 70, tint: 0, rules: [], fx: ["가끔 지직임"] },
+      { n: "2단계, +30초", sight: 8, light: 45, tint: 0, rules: [], fx: ["가끔 지직임", "스파크", "단계 시작 때 3번 깜빡임"] },
+      { n: "3단계, +60초", sight: 10, light: 25, tint: .2, rules: ["벽 너머까지 감지"], fx: ["가끔 지직임", "스파크", "단계 시작 때 3번 깜빡임", "붉은빛", "약 10초마다 방 전체 깜빡임"] },
+      { n: "4단계, +90초", sight: 20, light: 25, tint: .4, rules: ["벽 너머까지 감지", "모든 위치를 알고 가장 가까운 단원 추격"], fx: ["가끔 지직임", "스파크", "단계 시작 때 3번 깜빡임", "더 짙은 붉은빛", "약 5초마다 방 전체 깜빡임"] }];
     document.querySelectorAll("[data-st-sim]").forEach(sim => {
       const steps = [...sim.querySelectorAll(".st-step")], imgs = [...sim.querySelectorAll(".sim-stage img")];
       const chip = sim.querySelector("[data-chip]"), lux = sim.querySelector("[data-lux]"), luxV = sim.querySelector("[data-lux-v]");
@@ -1443,7 +1531,7 @@ html.paged .oth-poster{display:block!important}
         cur = i; const s = ST[i], p = ST[i - 1];
         steps.forEach((b, k) => { b.setAttribute("aria-selected", String(k === i)); b.classList.toggle("past", k < i); b.tabIndex = k === i ? 0 : -1; });
         imgs.forEach((im, k) => im.classList.toggle("on", k === i));
-        chip.textContent = `${s.n} · 시야 ${s.sight}m`; chip.className = "sim-chip" + (i === 3 ? " bad" : "");
+        chip.textContent = `${s.n}, 시야 ${s.sight}m`; chip.className = "sim-chip" + (i === 3 ? " bad" : "");
         lux.style.width = s.light + "%"; lux.style.backgroundColor = `color-mix(in srgb, #E0566C ${Math.round(s.tint * 250)}%, #E8B84A)`; luxV.textContent = s.light + "%";
         const rules = [[p && p.sight !== s.sight ? `시야 ${p.sight}m → ${s.sight}m` : `시야 ${s.sight}m`, !p || p.sight !== s.sight], ...s.rules.map(r => [r, !p || !p.rules.includes(r)])];
         const fx = [[p && p.light !== s.light ? `조명 ${p.light}% → ${s.light}%` : `조명 ${s.light}%`, !p || p.light !== s.light], ...s.fx.map(f => [f, !p || !p.fx.includes(f)])];
@@ -1508,14 +1596,14 @@ html.paged .oth-poster{display:block!important}
       };
       const saved = () => {
         stop(); state = "saved"; pulling = false; setPull(2); meter.hidden = true; pullBtn.disabled = true;
-        show(p, "back"); chip(p, "줄 위로 복귀 · 공연 계속", "ok"); note(p, "동료가 끝까지 끌어올려 같은 공연에 다시 참여합니다.");
+        show(p, "back"); chip(p, "줄 위로 복귀, 공연 계속", "ok"); note(p, "동료가 끝까지 끌어올려 같은 공연에 다시 참여합니다.");
       };
       const tick = now => {
         const dt = Math.min(.1, (now - last) / 1000); last = now;
         if (pulling) { setPull(pull + dt); if (pull >= 2) return saved(); }
         else { left = Math.max(0, left - dt); if (left <= 0) return drop(); }
         fill.style.transform = `scaleX(${left / total})`;
-        chip(p, pulling ? `동료가 끌어올리는 중 · ${Math.round(Math.min(1, pull / 2) * 100)}%` : `줄에 매달려 버티는 중 · 남은 ${left.toFixed(1)}초`, left < 2 && !pulling ? "bad" : "");
+        chip(p, pulling ? `동료가 끌어올리는 중, ${Math.round(Math.min(1, pull / 2) * 100)}%` : `줄에 매달려 버티는 중, 남은 ${left.toFixed(1)}초`, left < 2 && !pulling ? "bad" : "");
         raf = requestAnimationFrame(tick);
       };
       const hang = () => {
@@ -1526,7 +1614,7 @@ html.paged .oth-poster{display:block!important}
       tiltBtn.addEventListener("click", () => {
         if (state !== "idle") return;
         state = "tilt"; tiltBtn.disabled = true;
-        show(p, "tilt"); chip(p, "균형을 잃음 · 빨간 구간", "bad"); note(p, "균형 막대가 빨간 구간에 머물면 줄 아래로 미끄러집니다.");
+        show(p, "tilt"); chip(p, "균형을 잃음, 빨간 구간", "bad"); note(p, "균형 막대가 빨간 구간에 머물면 줄 아래로 미끄러집니다.");
         tiltTimer = setTimeout(hang, reduce.matches ? 0 : 1100);
       });
       const startPull = e => { if (state !== "hang" || pullBtn.disabled) return; if (e) e.preventDefault(); pulling = true; show(p, "pull"); };
@@ -1552,8 +1640,8 @@ html.paged .oth-poster{display:block!important}
       const p = P("fall"), range = p.querySelector('[data-act="height"]'), out = p.querySelector("[data-out]");
       const update = () => {
         const h = +range.value; out.textContent = `${h}m`;
-        const [s, text, tone] = h < 5 ? ["safe", "부상 없음", "ok"] : h < 15 ? ["legs", "두 다리를 잃고 기어감", ""] : ["out", "탈락 · 관전으로 전환", "bad"];
-        show(p, s); chip(p, `${h}m · ${text}`, tone);
+        const [s, text, tone] = h < 5 ? ["safe", "부상 없음", "ok"] : h < 15 ? ["legs", "두 다리를 잃고 기어감", ""] : ["out", "탈락, 관전으로 전환", "bad"];
+        show(p, s); chip(p, `${h}m, ${text}`, tone);
       };
       range.addEventListener("input", update); update();
     })();
@@ -1569,12 +1657,12 @@ html.paged .oth-poster{display:block!important}
         ["온전한 상태", "", "없음", "100%", "외줄 7초"],
         ["왼다리를 잃음", "", "왼다리", "90%", "외줄 7초"],
         ["두 다리를 잃고 기어감", "", "두 다리", "65%", "외줄 7초"],
-        ["오른팔만 남음", "bad", "두 다리 · 왼팔", "65%", "외줄 3.5초"],
-        ["네 부위를 모두 잃고 탈락", "bad", "모두", "—", "—"]];
+        ["오른팔만 남음", "bad", "두 다리, 왼팔", "65%", "외줄 3.5초"],
+        ["네 부위를 모두 잃고 탈락", "bad", "모두", "없음", "없음"]];
       let n = 0;
       const set = v => {
         n = v; const [label, tone, lost, move, hang] = steps[n];
-        show(p, "c" + n); chip(p, n ? `${n}번째 접촉 · ${label}` : label, tone);
+        show(p, "c" + n); chip(p, n ? `${n}번째 접촉, ${label}` : label, tone);
         p.querySelector('[data-v="lost"]').textContent = lost; p.querySelector('[data-v="move"]').textContent = move; p.querySelector('[data-v="hang"]').textContent = hang;
         hit.disabled = n >= 4;
         note(p, n >= 4 ? "네 번째 접촉으로 탈락했습니다. '처음으로'를 눌러 다시 볼 수 있습니다." : "닿을 때마다 왼다리 → 오른다리 → 왼팔 → 오른팔 순서로 잃습니다.");
@@ -1591,7 +1679,7 @@ html.paged .oth-poster{display:block!important}
     const info = [C.cases[index].before.media, C.cases[index].after.media];
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
     let active = false, epoch = 0, aborter = null, frame = 0, mode = "";
-    const idleText = () => reduce.matches ? "탭하거나 Enter·Space를 누르면 두 영상을 함께 재생합니다." : "호버하거나 탭하면 함께 재생합니다. 짧은 영상은 끝 장면에서 기다립니다.";
+    const idleText = () => reduce.matches ? "탭하거나 Enter나 Space를 누르면 두 영상을 함께 재생합니다." : "호버하거나 탭하면 함께 재생합니다. 짧은 영상은 끝 장면에서 기다립니다.";
     const available = () => panel.classList.contains("on") && !document.hidden && !root.classList.contains("paged");
     function stop(message) {
       active = false; epoch++; mode = "";
@@ -1620,7 +1708,7 @@ html.paged .oth-poster{display:block!important}
       active = true; mode = origin; const token = ++epoch;
       aborter = new AbortController();
       box.setAttribute("aria-pressed", "true"); box.setAttribute("aria-busy", "true");
-      hint.textContent = "두 영상을 준비하고 있습니다…";
+      hint.textContent = "두 영상을 준비하고 있습니다";
       try {
         await Promise.all(videos.map(v => ready(v, aborter.signal)));
         if (token !== epoch || !available()) return;
@@ -1628,7 +1716,7 @@ html.paged .oth-poster{display:block!important}
         await Promise.all(videos.map(v => v.play()));
         if (token !== epoch) return;
         box.classList.add("playing"); box.removeAttribute("aria-busy");
-        hint.textContent = "함께 재생 중 · 다시 탭하거나 Enter를 누르면 썸네일로 돌아갑니다.";
+        hint.textContent = "함께 재생 중, 다시 탭하거나 Enter를 누르면 썸네일로 돌아갑니다.";
         function track() {
           if (!active || token !== epoch) return;
           if (!available()) { stop(); return; }
@@ -1641,7 +1729,7 @@ html.paged .oth-poster{display:block!important}
           }
           videos.forEach((v, i) => {
             const chapter = (info[i].chapters || []).filter(c => c[0] <= v.currentTime).pop();
-            cues[i].textContent = (chapter ? chapter[1] : info[i].focus) + (v.ended ? " · 재생 완료" : "");
+            cues[i].textContent = (chapter ? chapter[1] : info[i].focus) + (v.ended ? ", 재생 완료" : "");
           });
           frame = requestAnimationFrame(track);
         }
@@ -1675,12 +1763,14 @@ html.paged .oth-poster{display:block!important}
       if (i === act) return; act = i;
       btns.forEach((b, j) => { const on = j === i; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; b.classList.toggle("on", on); });
       tps.forEach((p, j) => { const on = j === i; p.classList.toggle("on", on); p.classList.toggle("up", j < i); p.inert = !on; });
+      if (isFlat()) tps.forEach(p => { p.classList.add("on"); p.classList.remove("up"); p.inert = false; const x = p.querySelector(".bs"); if (x) x.classList.add("in"); });
       const bs = tps[i].querySelector(".bs"); if (bs) setTimeout(() => bs.classList.add("in"), 250);
       const b = btns[i]; if (list.scrollWidth > list.clientWidth) list.scrollTo({ left: b.offsetLeft - 16, behavior: "smooth" });
       stopComparisons();
     }
     function update(){
       tick = false;
+      if (isFlat()) { let i = 0; tps.forEach((p, j) => { if (p.getBoundingClientRect().top < innerHeight * .4) i = j; }); btns.forEach((b, j) => { b.classList.toggle("on", j === i); b.setAttribute("aria-selected", j === i); }); return; }
       if (!starts.length) return;
       const y = (parseFloat(getComputedStyle(stageEl).top) || 0) - rootEl.getBoundingClientRect().top;
       let i = 0; starts.forEach((s, j) => { if (y >= s) i = j; });
@@ -1693,6 +1783,7 @@ html.paged .oth-poster{display:block!important}
     }
     function measure(){
       if (root.classList.contains("paged")) return;
+      if (isFlat()) { rootEl.style.height = ""; tins.forEach(n => n.style.transform = ""); act = -1; setTab(0); update(); return; }
       const avail = view.clientHeight;
       dwell = Math.round(innerHeight * .35);
       // 마지막 사례는 끝 여유를 두지 않아 다음 "그 밖에 맡은 시스템"과 붙어 보이게 한다.
@@ -1703,6 +1794,7 @@ html.paged .oth-poster{display:block!important}
       update();
     }
     const go = i => {
+      if (isFlat()) { tps[i].scrollIntoView({ block: "start" }); btns[i].focus({ preventScroll: true }); return; }
       const top = scrollY + rootEl.getBoundingClientRect().top - (parseFloat(getComputedStyle(stageEl).top) || 0);
       scrollTo({ top: top + starts[i] + 1, behavior: "instant" });
       update(); btns[i].focus({ preventScroll: true });
@@ -1719,6 +1811,7 @@ html.paged .oth-poster{display:block!important}
     addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(update); } }, { passive: true });
     addEventListener("resize", measure);
     addEventListener("load", measure);
+    flatMQ.addEventListener("change", measure);
     if (document.fonts) document.fonts.ready.then(measure);
     setTab(0); measure();
     return { go };
@@ -1743,6 +1836,7 @@ html.paged .oth-poster{display:block!important}
     function frame(){
       tick = false;
       if (root.classList.contains("paged")) { layer.remove(); return; }
+      if (isFlat()) { list.classList.add("shown"); layer.style.display = "none"; lis.forEach(li => { li.style.opacity = ""; li.inert = false; li.querySelectorAll(".cl-c,.hook").forEach(x => { x.style.visibility = ""; x.style.opacity = ""; }); }); return; }
       const stickyTop = parseFloat(getComputedStyle(stage).top) || 0;
       // 루프 카드가 화면 가운데쯤 올 때 시작해, 탭 무대가 위에 고정될 때 끝난다.
       const y0 = scrollY + lis[0].getBoundingClientRect().top - innerHeight * .6, y1 = scrollY + rootEl.getBoundingClientRect().top - stickyTop;
@@ -1797,12 +1891,16 @@ html.paged .oth-poster{display:block!important}
   $("testHead").textContent = T.title;
   const L = T.logEvidence;
   $("testHead").insertAdjacentHTML("afterend", `<div class="test-log" id="testLog"><figure class="test-shot"><button type="button" aria-label="동선 로그 전체 화면 확대"><img src="${esc(L.mapSrc)}" data-zoom-src="${esc(L.src)}" alt="${esc(L.caption)}"></button><figcaption><b>${esc(L.title)}</b>${esc(L.body)}</figcaption></figure></div>`);
-  $("fb").insertAdjacentHTML("beforebegin", `<div class="test-evidence" id="testEvidence">${T.evidence.map(e => `<figure class="test-shot"><button type="button" aria-label="${esc(e.title)} — 설문 화면 확대"><img src="${esc(e.src)}" alt="${esc(e.caption)}"></button><figcaption><b>${esc(e.title)}</b>${esc(e.caption)}</figcaption></figure>`).join("")}</div><div class="test-reading" id="testReading">${T.interpretation.map(p => `<div><h3>${esc(p.title)}</h3><p>${esc(p.body)}</p></div>`).join("")}</div>`);
+  $("fb").insertAdjacentHTML("beforebegin", `<div class="test-evidence" id="testEvidence">${T.evidence.map(e => `<figure class="test-shot"><button type="button" aria-label="${esc(e.title)} 설문 화면 확대"><img src="${esc(e.src)}" alt="${esc(e.caption)}"></button><figcaption><b>${esc(e.title)}</b>${esc(e.caption)}</figcaption></figure>`).join("")}</div><div class="test-reading" id="testReading">${T.interpretation.map(p => `<div><h3>${esc(p.title)}</h3><p>${esc(p.body)}</p></div>`).join("")}</div>`);
   $("fb").remove();
 
-  $("mine").innerHTML = li(C.scope.mine);
-  $("others").innerHTML = li(C.scope.others);
-  $("scopeNote").textContent = C.scope.notes;
+  $("roles3").innerHTML = C.roles.map(r => { const body = `<b>${r.name}</b><ul>${(r.items || []).map(x => `<li>${x}</li>`).join("")}</ul>`; return r.href ? `<a href="${r.href}">${body}<em>관련 내용 보기 →</em></a>` : `<div>${body}</div>`; }).join("");
+  // 담당 범위에서 사례로 가는 링크는 해당 사례 탭으로 이동한다.
+  document.querySelectorAll('#scope a[href^="#case-"]').forEach(a => a.addEventListener("click", e => {
+    const i = C.cases.findIndex(k => "#case-" + k.id === a.getAttribute("href"));
+    if (i < 0 || root.classList.contains("paged")) return;
+    e.preventDefault(); caseTabs.go(i);
+  }));
   $("links").innerHTML = C.links.map(l => `<a href="${l.href}">${l.label}</a>`).join(" &nbsp; ");
 })();
 </script>

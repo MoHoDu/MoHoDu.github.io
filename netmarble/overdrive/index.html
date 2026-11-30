@@ -1,55 +1,396 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>필연의 인과율 · 이보라 신규 전용 무기 기획</title><link rel="stylesheet" href="portfolio.css"></head><body class="portfolio editorial" data-theme="light"><header class="mast"><div style="margin-left:auto"><a href="/netmarble/overdrive/pdf/">PDF 보기</a><button id="theme" aria-label="다크 모드로 전환">다크 모드</button></div></header><div class="hero" id="cover"><img src="media/staff.jpg" alt="금빛 고리 사이에 보라색 보석을 띄운 지팡이"><div class="herocopy"><p>나 혼자만 레벨업: 어라이즈 오버 드라이브</p><h1>필연의 인과율</h1><div class="dek"><span>소환을 앞당기고, <span class="term term-skill" title="스킬">오버 드라이브</span>를 가속화</span></div><p class="by">모호성 / 게임 기획</p></div></div><div class="reader"><nav class="chapnav" aria-label="목차"><b>목차</b><a href="#c1" data-ch="1"><small>01</small>기획 배경 및 의도</a><a href="#c2" data-ch="2"><small>02</small>무기 기본 정보</a><a href="#c3" data-ch="3"><small>03</small>스킬 간 연계성 강화</a><a href="#c4" data-ch="4"><small>04</small>기대 효과</a><a href="#c5" data-ch="5"><small>05</small>메타 분석: 기존 무기 vs 신규 무기</a></nav><main><section id="c1" class="chapter"><header class="chapterhead"><span>01</span><h2>기획 배경 및 의도</h2></header><h3>기존 전용 무기의 한계</h3><p>기존 전용 무기인 ‘<span class="term term-weapon" title="전용 무기">논리적 타당성</span>’은 ‘<span class="term term-skill" title="스킬">봉인부진</span>’ 적중 시 ‘공격력 약화’ 디버프를 강화시키며 ‘<span class="term term-skill" title="스킬">폭풍부</span>’ 적중 시 무기 등급에 따른 확률로 대상에게 <strong>악몽</strong> 효과를 적용합니다.</p><p>두 스킬 모두 광역기로 이루어져 다수의 적을 상대로 전투하거나 광역 몹몰이에 유용한 무기입니다.</p><figure><video controls playsinline preload="none" poster="media/old-wave.jpg" src="media/swap.mp4" aria-label="폭풍부 이후의 교대 공격"></video><figcaption><span class="term term-skill" title="스킬">폭풍부</span> 이후의 교대 공격</figcaption></figure><p>반면에 ‘<span class="term term-skill" title="스킬">봉인부진</span>’과 ‘<span class="term term-skill" title="스킬">폭풍부</span>’가 각각 22초와 20초, 서포트 스킬 ‘<span class="term term-skill" title="스킬">속.폭풍부</span>’도 45초로 쿨타임이 매우 길기 때문에 한 번 빗나가는 경우에 이득을 보기 매우 힘듭니다.</p><p>더불어 ‘<span class="term term-skill" title="스킬">폭풍부</span>’와 ‘<span class="term term-skill" title="스킬">속.폭풍부</span>’는 사용 조건이 있어 원하는 타이밍에 발동시키기 어렵습니다.</p><p>특히 이동이 잦은 보스와의 1대1 상황이 많은 폐쇄 임무와 인스턴스 던전 등에서는 고정된 <span class="term term-skill" title="스킬">봉인부진</span>과 <span class="term term-skill" title="스킬">폭풍부</span>의 영역을 오랫동안 보스에게 피격시키는 것은 상당히 어렵습니다.</p><figure><video controls playsinline preload="none" poster="media/old-boss.jpg" src="media/golem.mp4" aria-label="봉인부진을 벗어나는 골렘"></video><figcaption><span class="term term-skill" title="스킬">봉인부진</span>을 벗어나는 골렘</figcaption></figure><h3>소환과 <span class="term term-skill" title="스킬">오버 드라이브</span>의 긴 예열 시간</h3><p>소환을 주력으로 하는 마법사인 것에 비해 주력 소환 스킬인 ‘<span class="term term-skill" title="스킬">환수부</span>’의 쿨타임은 30초로 매우 깁니다. 강력한 소환수인 ‘<span class="term term-summon" title="소환수">두목시니</span>’를 소환하기 위해서는 첫 소환부터 네 번째 소환까지 가속 없이 90초의 시간이 걸리게 됩니다.</p><p>심지어 <span class="term term-skill" title="스킬">오버 드라이브</span>의 게이지 수급 조건이 ‘<span class="term term-skill" title="스킬">환수부</span>’로 ‘<span class="term term-summon" title="소환수">어둑시니</span>’나 ‘<span class="term term-summon" title="소환수">두목시니</span>’를 소환하는 것이기 때문에 ‘<span class="term term-skill" title="스킬">환수부</span>’ 스킬을 빨리 돌리는 것이 매우 중요합니다.</p><div class="pair tips"><figure class="photo-attachment"><button class="image-zoom" aria-label="환수부 스킬 설명 확대"><img loading="lazy" src="media/summon-tooltip.jpg" alt="환수부 스킬 설명"></button><figcaption><span class="term term-skill" title="스킬">환수부</span></figcaption></figure><figure class="photo-attachment"><button class="image-zoom" aria-label="오버 드라이브 스킬 설명 확대"><img loading="lazy" src="media/overdrive-tooltip.jpg" alt="오버 드라이브 스킬 설명"></button><figcaption><span class="term term-skill" title="스킬">오버 드라이브</span></figcaption></figure></div><p>대신 <span class="term term-skill" title="스킬">봉인부진</span>은 피격된 대상이 있는 경우 ‘<span class="term term-skill" title="스킬">환수부</span>’의 남은 재사용 대기시간이 두 배 속도로 줄어, 가속이 계속되면 대기시간을 30초에서 15초로 줄여 주는 효과가 있습니다.</p><p>그렇기 때문에 플레이어가 ‘<span class="term term-skill" title="스킬">봉인부진</span>’을 맞추는 것은 강력한 소환수와 <span class="term term-skill" title="스킬">오버 드라이브</span> 게이지를 수급하기 위한 핵심 스킬이라고 볼 수 있습니다.</p><p>만약 ‘<span class="term term-skill" title="스킬">봉인부진</span>’으로 제대로 적을 맞추지 못하는 경우 첫 <span class="term term-skill" title="스킬">환수부</span> 사용 후 ‘<span class="term term-summon" title="소환수">두목시니</span>’ 소환까지 90초, 빈 <span class="term term-skill" title="스킬">오버 드라이브</span> 게이지를 채우기까지 30초라는 긴 예열 시간이 필요하게 됩니다.</p><figure class="timing" id="summon-timing"><h4>작열의 라반 스토너전에서 두목시니는 언제 나왔을까?</h4><p class="timing-takeaway">작열의 라반 스토너를 상대로 봉인부진을 사용한 전투에서는 <b>85.7초</b>에, 미사용 전투에서는 <b>94.1초</b>에 네 번째 환수부를 썼습니다.</p>
-<div class="twoslots"><div class="timing-clip"><b>봉인부진 미사용</b><video src="media/retake-without-seal.mp4" poster="media/retake-without-start.jpg" aria-label="봉인부진 미사용 전투" preload="metadata" playsinline muted></video></div><div class="timing-clip"><b>봉인부진 사용</b><video src="media/summon-with-seal.mp4" poster="media/summon-with-start.jpg" aria-label="봉인부진 사용 전투" preload="metadata" playsinline muted></video></div></div><div class="chartzone"><div class="timing-modes" role="group" aria-label="그래프 표시 기준"><button type="button" data-timing-mode="cast" aria-pressed="true">실제 사용</button><button type="button" data-timing-mode="ready" aria-pressed="false">재사용 알림</button></div><div class="summon-lane"><div class="lane-label"><strong>봉인부진 미사용</strong><span><span class="timing-count-label">누적 소환</span> <b>1회</b></span></div><ol class="summon-track" aria-label="봉인부진 미사용 시점" style="--end:95.8248%"><li data-cast="0" data-ready="0" data-at="0" style="left:0.0000%"><b>1</b><small>0초</small></li><li data-cast="29.4" data-ready="28.9" data-at="29.4" style="left:29.9389%"><b>2</b><small>29.4초</small></li><li data-cast="63.4" data-ready="62.5" data-at="63.4" style="left:64.5621%"><b>3</b><small>63.4초</small></li><li data-cast="94.1" data-ready="92.4" data-at="94.1" style="left:95.8248%"><b>4</b><small>94.1초</small></li></ol></div><div class="summon-lane"><div class="lane-label"><strong>봉인부진 사용</strong><span><span class="timing-count-label">누적 소환</span> <b>1회</b></span></div><ol class="summon-track" aria-label="봉인부진 사용 시점" style="--end:87.2709%"><li data-cast="0" data-ready="0" data-at="0" style="left:0.0000%"><b>1</b><small>0초</small></li><li data-cast="27.1" data-ready="24.1" data-at="27.1" style="left:27.5967%"><b>2</b><small>27.1초</small></li><li data-cast="54.7" data-ready="49.3" data-at="54.7" style="left:55.7026%"><b>3</b><small>54.7초</small></li><li data-cast="85.7" data-ready="84.5" data-at="85.7" style="left:87.2709%"><b>4</b><small>85.7초</small></li></ol></div><div class="time-control"><label for="clock">첫 환수부 이후</label><output id="elapsed" for="clock">0초</output></div>
-<input id="clock" type="range" min="0" max="98.2" step="0.1" value="0">
-<button type="button" id="timing-play" hidden>비교 영상 재생</button></div></figure></section><section id="c2" class="chapter"><header class="chapterhead"><span>02</span><h2>무기 기본 정보</h2></header><h3><span class="term term-weapon" title="전용 무기">필연의 인과율</span> · 고유 효과 ‘인과적 연쇄’</h3><div id="gear"></div><section id="boss-comparison" class="boss-study" aria-labelledby="boss-question">
-  <h3 id="boss-question">보스가 장판을 벗어나는 세 장면, 다음 소환은 언제 돌아올까?</h3>
-  <p>보스가 <span class="term term-skill" title="스킬">봉인부진</span>을 벗어나면 <span class="term term-skill" title="스킬">환수부</span>의 재사용 가속이 끊깁니다. 기존 플레이에서 골렘이 멀리 도약할 때, 뱀이 장판 가장자리를 오갈 때, 뱀이 잠깐 멈췄다가 다시 움직일 때를 골랐습니다.</p>
-  <p>영상에서는 보스가 어디를 떠나 어디에 머무는지 볼 수 있습니다. 같은 동선에 <span class="term term-weapon" title="전용 무기">필연의 인과율</span>의 등급별 충전 시간(C 21초 · B 20초 · A 19초 · S 18초)을 적용해 네 번째 <span class="term term-skill" title="스킬">환수부</span>가 돌아오는 시점을 계산했습니다. 연속 이동 장면에서는 <span class="term term-skill" title="스킬">봉인부진</span>을 바로 쓸 때와 다음 정지 지점까지 아낄 때를 비교할 수 있습니다.</p>
-  <div class="boss-select" role="group" aria-label="보스 이동 장면"><button type="button" data-scene="snake-stop" aria-pressed="true">뱀 · 연속 이동</button><button type="button" data-scene="golem" aria-pressed="false">골렘 · 도약</button><button type="button" data-scene="snake-turn" aria-pressed="false">뱀 · 가장자리 왕복</button></div>
-  <div class="boss-stage"><div class="boss-observation">
-  <figure class="boss-footage">
-    <figcaption><b>BEFORE</b> | 신규 무기 미적용</figcaption>
-    <video data-movie="snake-stop" controls playsinline preload="none" poster="media/grade-snake-stop.jpg" src="media/grade-snake-stop.mp4" aria-label="뱀 · 연속 이동 · 기존 게임 녹화, 신규 무기 미적용"></video><video data-movie="golem" controls playsinline preload="none" poster="media/grade-golem.jpg" src="media/grade-golem.mp4" aria-label="골렘 · 도약 · 기존 게임 녹화, 신규 무기 미적용" hidden></video><video data-movie="snake-turn" controls playsinline preload="none" poster="media/grade-snake-turn.jpg" src="media/grade-snake-turn.mp4" aria-label="뱀 · 가장자리 왕복 · 기존 게임 녹화, 신규 무기 미적용" hidden></video>
-  </figure>
-  <p class="boss-shot" data-shot></p>
-  <ol class="boss-seeks" aria-label="보스의 이동 순서 · 선택해 원본 재생"></ol>
-  </div>
-  <div class="boss-model">
-    <div class="boss-model-head"><span><b>AFTER</b> | 신규 무기를 적용한다면</span><h4><span class="term term-summon" title="소환수">두목시니</span> 소환까지의 전투 재현</h4></div>
-    <p class="boss-hint">보스의 이동을 구역 단위로 재현했습니다. 등급을 선택하면 같은 동선에서 장판이 언제 적중하고 네 번째 소환이 언제 돌아오는지 볼 수 있습니다.</p>
-    <div class="boss-policies" role="group" aria-label="기둥 앞에서의 설치 판단">
-      <button type="button" data-policy="now" aria-pressed="true">기둥 앞에서 바로 설치</button>
-      <button type="button" data-policy="hold" aria-pressed="false">기둥 옆까지 아끼기</button>
-    </div>
-    <p class="boss-explain" data-explain aria-live="polite"></p>
-    <div class="replay-grades" role="tablist" aria-label="무기 등급"></div>
-    <div id="replay-panel" role="tabpanel">
-    <div class="replay-arena" role="img" aria-label="보스 이동과 봉인부진 설치 위치, 소환 시점을 재구성한 전장">
-      <div class="replay-ground"></div><div class="replay-fields"></div>
-      <div class="replay-unit replay-mage"></div><div class="replay-unit replay-boss"></div>
-      <div class="replay-unit replay-summon"></div>
-      <div class="replay-top"><b data-arena-grade></b><span data-accel></span></div>
-      <strong data-cast-flash></strong>
-      <div class="replay-hud"><span>다음 <span class="term term-skill" title="스킬">환수부</span> <b data-cooldown></b></span><span data-region></span></div>
-    </div>
-    <div class="replay-transport"><button type="button" data-play-replay>재생</button>
-    <label>속도 <select data-speed><option value="1">1배</option><option value="2">2배</option><option selected value="4">4배</option></select></label>
-    <output data-clock for="boss-sim-time"></output></div>
-    <div class="replay-rail" aria-hidden="true"><div data-segments></div><i data-playhead></i></div>
-    <input id="boss-sim-time" type="range" min="0" max="90" value="0" step="0.05" aria-label="시뮬레이션 경과 시간">
-    <ol class="boss-casts" aria-label="환수부 사용 시점으로 이동"></ol>
-    <p class="boss-hint">보라색은 장판 적중으로 가속된 구간입니다. 소환수는 등장 순간에 표시됩니다. 소환 시각을 누르면 그 순간으로 이동합니다.</p>
-    </div>
-  </div></div>
-  <h4 class="boss-table-title">같은 보스 동선에 적용한 등급별 예상 시간</h4>
-  <div class="boss-metrics" role="group" aria-label="전투 비교 항목">
-    <button type="button" data-metric="fourth" aria-pressed="true">네 번째 <span class="term term-skill" title="스킬">환수부</span></button>
-    <button type="button" data-metric="gap" aria-pressed="false">누적 가속 공백</button>
-  </div>
-  <table class="boss-table"><caption>네 번째 소환까지의 전투 시간 · 초</caption>
-    <thead><tr><th scope="col">보스 이동</th><th scope="col">C<small>21초</small></th><th scope="col">B<small>20초</small></th><th scope="col">A<small>19초</small></th><th scope="col">S<small>18초</small></th></tr></thead><tbody><tr><th scope="row">골렘 · 도약</th><td data-fourth="62.00" data-gap="34.00">62.00</td><td data-fourth="60.15" data-gap="30.25">60.15</td><td data-fourth="59.90" data-gap="29.75">59.90</td><td data-fourth="57.75" data-gap="25.50">57.75</td></tr><tr><th scope="row">뱀 · 가장자리 왕복</th><td data-fourth="54.15" data-gap="18.30">54.15</td><td data-fourth="53.15" data-gap="16.30">53.15</td><td data-fourth="52.15" data-gap="14.30">52.15</td><td data-fourth="51.30" data-gap="12.60">51.30</td></tr><tr><th scope="row">뱀 · 연속 이동</th><td data-fourth="64.60" data-gap="39.15">64.60</td><td data-fourth="65.45" data-gap="40.90">65.45</td><td data-fourth="66.60" data-gap="43.20">66.60</td><td data-fourth="64.85" data-gap="39.70">64.85</td></tr></tbody>
-  </table>
-  <p class="boss-hint">각 등급에서 보스를 맞힐 기회가 생기는 즉시 설치한 결과입니다. 첫 <span class="term term-skill" title="스킬">환수부</span> 사용이 0초입니다.</p>
-  <details><summary>시뮬레이션 조건</summary><p>영상에서 보스가 떠난 지점과 멈춘 지점을 표시했습니다. <span class="term term-skill" title="스킬">봉인부진</span>은 2충전으로 시작해 순차 회복하며 15초 동안 유지됩니다. 보스가 멈추면 0.5초 뒤 조준을 마칩니다. 장판이 보스 중심을 덮는 동안 <span class="term term-skill" title="스킬">환수부</span>의 기본 대기시간 30초가 2배 속도로 줄어듭니다. 네 번째 소환으로 회복하는 충전은 다음 설치부터 사용합니다.</p><p>표와 소환 시계는 연출 시간을 제외합니다. 뱀의 몸통까지 장판에 남아 있다고 판정하면 연속 이동에서 즉시 설치한 A의 네 번째 <span class="term term-skill" title="스킬">환수부</span>는 B보다 0.85초 빨라집니다. 영상에 보이는 것은 기존 스킬이며, 신규 무기의 적중 구역은 보스 중심의 이동으로 추정했습니다.</p></details>
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>필연의 인과율, 이보라 신규 전용 무기 기획</title>
+<link rel="stylesheet" href="portfolio.css">
+</head>
+<body class="portfolio" data-theme="light">
+
+<div class="hero" id="cover">
+<img src="media/staff.jpg" alt="금빛 고리 사이에 보라색 보석을 띄운 지팡이">
+<div class="herocopy">
+<p>나 혼자만 레벨업: 어라이즈 오버 드라이브</p>
+<h1>필연의 인과율</h1>
+<p class="dek">소환을 앞당기고, '오버 드라이브'를 가속화</p>
+<p class="by">모호성 / 신규 전용 무기 기획</p>
+</div>
+</div>
+
+<div class="reader">
+<nav class="chapnav" aria-label="목차">
+<b>목차</b>
+<a href="#c1"><small>01</small>게임과 캐릭터 소개</a>
+<a href="#c2"><small>02</small>기획 배경 및 의도</a>
+<a href="#c3"><small>03</small>무기 기본 정보</a>
+<a href="#c4"><small>04</small>스킬 간 연계성 강화</a>
+<a href="#c5"><small>05</small>기대 효과</a>
+<a href="#c6"><small>06</small>메타 분석</a>
+<a href="#c7"><small>07</small>결론</a>
+<div class="nav-tools"><a href="/netmarble/overdrive/pdf/">PDF</a><button id="theme" type="button">테마 전환</button></div>
+</nav>
+<main>
+
+<section id="c1" class="chapter">
+<header class="chapterhead"><span>01</span><h2>게임과 캐릭터 소개</h2></header>
+<h3>게임 개요</h3>
+<div class="ref game-intro">
+<figure><img src="media/game-key-art.jpg" alt="어두운 하늘 아래 손끝에 푸른 빛을 모은 성진우 일러스트"><figcaption>Steam 스토어 공식 이미지</figcaption></figure>
+<div class="ref-table"><table class="facts"><tbody><tr><th scope="row">원작</th><td>웹툰 나 혼자만 레벨업</td></tr><tr><th scope="row">개발사</th><td>넷마블네오</td></tr><tr><th scope="row">장르</th><td>액션 RPG</td></tr><tr><th scope="row">플랫폼</th><td>PC, 콘솔</td></tr><tr><th scope="row">전투 방식</th><td>여러 헌터를 바꿔 가며 직접 조작하고 스킬을 이어 전투</td></tr></tbody></table></div>
+</div>
+<p>나 혼자만 레벨업: 어라이즈 오버 드라이브는 같은 이름의 웹툰을 원작으로 넷마블네오가 개발한 액션 RPG입니다. PC와 콘솔로 출시되었고, 플레이어는 여러 헌터를 바꿔 가며 직접 조작하고 스킬을 이어 전투합니다.</p>
+<h3>'전용 무기'</h3>
+<figure class="ref ref-shot"><button class="image-zoom" type="button" aria-label="헌터 무기 제작 화면 확대"><img loading="lazy" src="media/weapon-craft-ui.jpg" alt="헌터 무기 제작 화면에서 이보라 전용 헌터 무기 논리적 타당성 C등급을 선택한 모습"></button><figcaption>'헌터 무기 제작' 화면, '이보라' 전용 무기 '논리적 타당성' C등급</figcaption></figure>
+<p>헌터마다 그 헌터만 장착하는 '전용 무기'가 있습니다. 전용 무기는 C, B, A, S 등급으로 강해지며, 공격력과 함께 특정 스킬의 효과를 바꿔 같은 헌터라도 다른 방식으로 싸우게 합니다.</p>
+<h3>'이보라'</h3>
+<figure class="ref ref-portrait"><button class="image-zoom" type="button" aria-label="이보라 캐릭터 화면 확대"><img loading="lazy" src="media/bora-hunter.jpg" alt="헌터 화면에 선 이보라, 보라색 드레스와 안경, 금빛 지팡이"></button><figcaption>인게임 '헌터' 화면의 '이보라'</figcaption></figure>
+<p>'이보라'는 헌터스 길드 소속의 A급 메이지로, 바닥에 '봉인부진'을 펼쳐 적의 공격력을 낮추고 '환수부'로 부른 소환수와 함께 싸우는 소환사입니다. '환수부'를 네 번째 쓰면 강력한 '두목시니'가 나타나고, 소환할 때마다 '오버 드라이브' 게이지가 찹니다. 또 '봉인부진' 안에 적이 있으면 '환수부'의 재사용 대기시간이 두 배 빠르게 줄어듭니다.</p>
+<p class="question">이처럼 '이보라'의 전투는 소환을 얼마나 빨리 반복하느냐에 따라 달라집니다. 그런데 기존 전용 무기 '논리적 타당성'은 약화와 '악몽'을 강화하는 데 집중되어 있습니다. 재사용 대기시간을 줄여 소환의 회전을 빠르게 하는 빌드를 강화하는 무기는 왜 없을까요?</p>
 </section>
-<p><strong><span class="term term-weapon" title="전용 무기">필연의 인과율</span></strong>은 1대1 보스전에서 보스의 기동성에 대응하여 <strong><span class="term term-skill" title="스킬">봉인부진</span></strong>의 적중 안정성을 높이고, <strong><span class="term term-skill" title="스킬">환수부</span></strong>의 긴 재사용 대기시간과 4회 누적 소환 조건의 ‘<span class="term term-summon" title="소환수">두목시니</span>’의 예열 구조를 압축해 <span class="term term-skill" title="스킬">오버 드라이브</span> 순환율을 극대화하는 전술 무기입니다.</p><section class="decision"><h3><strong><span class="term term-skill" title="스킬">봉인부진</span></strong> 스택형 변경</h3><aside class="purpose"><b>설계 목적</b><p>기동성이 높은 보스전에서 <strong><span class="term term-skill" title="스킬">봉인부진</span></strong> 1회 설치가 빗나가거나 보스가 즉시 이탈했을 때 발생하는 전술적 공백을 해소</p></aside><div class="recast-sequence" aria-label="재설치 예상 장면"><figure class="photo-attachment"><button class="image-zoom" aria-label="첫 봉인부진 적중 확대"><img loading="lazy" src="media/recast-1.jpg" alt="첫 봉인부진 적중"></button><figcaption>첫 <span class="term term-skill" title="스킬">봉인부진</span> 적중</figcaption></figure><figure class="photo-attachment"><button class="image-zoom" aria-label="보스가 장판 밖으로 이동 확대"><img loading="lazy" src="media/recast-2.jpg" alt="보스가 장판 밖으로 이동"></button><figcaption>보스가 장판 밖으로 이동</figcaption></figure><figure class="photo-attachment"><button class="image-zoom" aria-label="필연의 인과율로 봉인부진 재사용 확대"><img loading="lazy" src="media/boss-cast.jpg" alt="필연의 인과율로 봉인부진 재사용"></button><figcaption><span class="term term-weapon" title="전용 무기">필연의 인과율</span>로 <span class="term term-skill" title="스킬">봉인부진</span> 재사용</figcaption></figure></div><small class="sim-note">재설치 예상 장면</small><p>2회 충전 구조를 통해 플레이어가 보스의 이동 경로를 예측하거나, 이동 직후 재설치할 수 있는 유연성을 확보할 수 있게 합니다.</p><p>한 번 빗맞았을 경우에도 기회가 남아 있어 플레이어가 더 적극적, 전략적으로 <strong><span class="term term-skill" title="스킬">봉인부진</span></strong>을 활용할 수 있게 됩니다.</p></section><section class="decision"><h3>생성 범위 30% 감소 및 S등급 재사용 대기시간 18초로 단축</h3><aside class="purpose"><b>설계 목적</b><p>1대1 전투 특화에 맞게 명확한 트레이드오프 부여 및 스킬 회전율 보강</p></aside><div id="field-area" class="field-compare" style="scroll-margin-top:5rem"><div class="area-frames"><figure class="photo-attachment"><button class="image-zoom" aria-label="실제 봉인부진이 골렘 아래에 펼쳐진 장면 확대"><img loading="lazy" src="media/area-base.jpg" alt="실제 봉인부진이 골렘 아래에 펼쳐진 장면"></button><figcaption>기존 <span class="term term-skill" title="스킬">봉인부진</span> · 플레이 화면</figcaption></figure><figure class="photo-attachment"><button class="image-zoom" aria-label="같은 장면에서 봉인부진 면적을 줄인 예상 화면 확대"><img loading="lazy" src="media/area-small.jpg" alt="같은 장면에서 봉인부진 면적을 줄인 예상 화면"></button><figcaption>축소된 <span class="term term-skill" title="스킬">봉인부진</span> · 예상 화면</figcaption></figure></div><figure class="seal-compare" aria-label="봉인부진 면적을 동일 비율로 나란히 보고 중심을 맞춰 비교"><div><h4>나란히 보기</h4><div class="seal-twins"><div><i></i><b>기존 100%</b></div><div><i class="smaller"></i><b>신규 70%</b></div></div></div><div><h4>중심을 맞춰 겹쳐 보기</h4><div class="seal-overlay"><i></i><i class="smaller"></i></div><b>바깥쪽은 기존 범위</b></div><figcaption>기존 이펙트를 기준으로 면적을 30% 줄이면 반지름은 약 83.7%가 됩니다.</figcaption></figure></div><p><strong><span class="term term-weapon" title="전용 무기">논리적 타당성</span></strong>의 1대다 전투 특화와 달리 1대1 보스전에서 특화된 무기라는 차별점을 주기 위해 <strong><span class="term term-skill" title="스킬">봉인부진</span></strong>의 범위를 줄였습니다.</p><p>대신, 단일 타깃을 지속적으로 추적할 수 있도록 S등급에서 쿨타임을 22초에서 18초로 압축하여 <strong><span class="term term-skill" title="스킬">봉인부진</span></strong>의 스택 충전 속도를 소폭 높였습니다.</p></section><section class="decision"><h3><strong><span class="term term-summon" title="소환수">두목시니</span></strong> 소환 시 <strong><span class="term term-skill" title="스킬">봉인부진</span></strong> 1스택 즉시 초기화</h3><aside class="purpose"><b>설계 목적</b><p>스킬 사이클의 끊김 없는 순환 고리(인과율) 완성</p></aside><figure class="loop" aria-label="스킬 순환과 단계별 효과"><ol><li><b><span class="term term-skill" title="스킬">봉인부진</span> 적중</b><span class="loop-effect"><i aria-hidden="true">↓</i><span class="term term-skill" title="스킬">환수부</span> 쿨타임 가속</span></li><li><b><span class="term term-skill" title="스킬">환수부</span> 재사용</b><span class="loop-effect"><i aria-hidden="true">↓</i>소환 횟수 누적</span></li><li><b><span class="term term-skill" title="스킬">오버 드라이브</span> 게이지 획득</b></li><li><b>4회 누적 시 <span class="term term-summon" title="소환수">두목시니</span> 소환</b><span class="loop-effect"><i aria-hidden="true">↓</i><span class="term term-skill" title="스킬">봉인부진</span> 1스택 초기화</span></li><li><b><span class="term term-skill" title="스킬">봉인부진</span> 재사용</b></li></ol><div class="loop-back">다음 <span class="term term-skill" title="스킬">봉인부진</span> 적중으로 순환</div></figure><p><strong><span class="term term-skill" title="스킬">환수부</span></strong> 4회 누적이라는 긴 예열의 보상(<span class="term term-summon" title="소환수">두목시니</span> 소환) 이후 다시 다음 사이클이 빠르게 순환될 수 있도록 기점이 되는 <strong><span class="term term-skill" title="스킬">봉인부진</span></strong>을 열어주도록 설계하였습니다.</p><p>보스와 장기전으로 갈수록 전투 템포가 가속되는 손맛을 제공합니다.</p></section><section class="decision"><h3>중첩 설치 시 디버프 및 쿨타임 가속 배율 중복 적용 불가</h3><aside class="purpose"><b>설계 목적</b><p>보스 무력화 및 무한 소환 루프 등의 시스템 악용 방지</p></aside><p>2개의 장판을 겹쳐 깔았을 때 공격력 감소가 중첩되어 보스 화력이 0에 수렴하거나, 4배 가속으로 소환수가 과도하게 쏟아지는 문제를 원천 차단합니다.</p><p>중첩 설치는 오로지 ‘피격 판정 영역 확장 및 유지력 확보’를 위해서만 사용하게 합니다.</p></section></section><section id="c3" class="chapter"><header class="chapterhead"><span>03</span><h2>스킬 간 연계성 강화</h2></header><p>이보라의 기본 스킬셋은 위와 같은 명확한 계단식 구조</p><div class="flowline"><span><b><span class="term term-skill" title="스킬">봉인부진</span> 적중</b></span><span><b><span class="term term-skill" title="스킬">환수부</span> 대기시간 가속</b></span><span><b>소환 횟수 누적</b></span></div><h3>기존 구조의 병목 현상</h3><p>기존 스킬셋의 구조 속에서 앞서 두 가지의 병목을 언급했습니다.</p><ul class="causes"><li><strong><span class="term term-skill" title="스킬">환수부</span></strong>의 기본 재사용 대기시간이 30초로 매우 길어, 네 번째 소환인 <strong><span class="term term-summon" title="소환수">두목시니</span></strong>에 도달하기까지 예열 시간이 과도하게 소요</li><li><strong><span class="term term-skill" title="스킬">환수부</span></strong>의 재사용 대기시간을 가속하는 유일한 수단인 <strong><span class="term term-skill" title="스킬">봉인부진</span></strong>이 1회성(쿨타임 22초) 장판이므로, 적이 장판을 벗어나면 가속이 즉시 끊겨 전체 사이클이 정체</li></ul><h3><strong><span class="term term-weapon" title="전용 무기">필연의 인과율</span></strong>을 통한 선순환 루프 완성</h3><p>보스가 <strong><span class="term term-skill" title="스킬">봉인부진</span></strong> 사용 중 이동해도 예비 스택으로 도착 위치에 재사용하여 가속을 이어 나갈 수 있어 실수로 인한 전체 사이클의 정체 현상을 완화할 수 있습니다.</p><figure class="cooldowns"><h4>보스가 4초에 이탈했을 때의 다음 <span class="term term-skill" title="스킬">환수부</span></h4><div class="time-row"><b>재사용 없음</b><div class="time-track" aria-hidden="true"><span class="speed" style="grid-column:span 4"></span><span class="plain" style="grid-column:span 22"></span></div><strong>26초</strong></div><div class="time-row"><b><span class="term term-skill" title="스킬">봉인부진</span> 재사용</b><div class="time-track" aria-hidden="true"><span class="speed" style="grid-column:span 4"></span><span class="plain" style="grid-column:span 2"></span><span class="speed" style="grid-column:span 6"></span><span class="plain" style="grid-column:span 8"></span></div><strong>20초</strong></div><figcaption class="bar-key"><span><i class="swatch s-fast"></i>가속</span><span><i class="swatch s-basic"></i>기본</span></figcaption><small class="bar-condition">6~12초에 다시 적중한 경우</small></figure><ol id="summon-sequence" class="summon-sequence" aria-label="네 번째 소환에서 다음 설치까지"><li><div class="scene-visual"><figure class="photo-attachment"><button class="image-zoom" aria-label="네 번째 환수부에서 나타난 두목시니 확대"><img loading="lazy" src="media/summon-four.jpg" alt="네 번째 환수부에서 나타난 두목시니"></button></figure></div><h4>네 번째 <span class="term term-skill" title="스킬">환수부</span></h4><p><span class="term term-summon" title="소환수">어둑시니</span>를 세 번 부르면 다음 소환에서 <span class="term term-summon" title="소환수">두목시니</span>가 등장합니다.</p></li><li><div class="scene-visual"><div class="meter-pair"><div><small>소환 직전</small><img src="media/summon-meter-before.jpg" alt="절반가량 찬 오버 드라이브 게이지"></div><div><small>소환 직후</small><img src="media/summon-meter-after.jpg" alt="가득 찬 오버 드라이브 게이지"></div></div></div><h4>소환 순간 게이지 획득</h4><p><span class="term term-summon" title="소환수">두목시니</span>가 등장하면 <span class="term term-skill" title="스킬">오버 드라이브</span> 게이지를 대량으로 얻습니다.</p></li><li><div class="scene-visual"><figure class="photo-attachment"><button class="image-zoom" aria-label="보스의 이동 지점에 필연의 인과율을 들고 마법진을 펼치는 이보라 확대"><img loading="lazy" src="media/boss-cast.jpg" alt="보스의 이동 지점에 필연의 인과율을 들고 마법진을 펼치는 이보라"></button></figure></div><h4>돌아온 <span class="term term-skill" title="스킬">봉인부진</span></h4><p><span class="term term-weapon" title="전용 무기">필연의 인과율</span>을 장착하면 이때 충전 중인 <span class="term term-skill" title="스킬">봉인부진</span> 1회분이 돌아옵니다. 보스가 이동하면 도착 지점에 다시 펼칩니다.</p></li></ol><p>이보라의 <span class="term term-skill" title="스킬">오버 드라이브</span>는 소환수가 필드에 머무르는 시간이 아니라 ‘소환 행위 자체’로 즉시 게이지가 수급됩니다.</p><p>따라서 <strong><span class="term term-skill" title="스킬">환수부</span></strong>를 더 자주 돌리는 것 자체가 <span class="term term-skill" title="스킬">오버 드라이브</span> 스킬(화살 세례 및 피해량 증가 연계)의 발동 빈도를 직접적으로 끌어올립니다.</p></section><section id="c4" class="chapter"><header class="chapterhead"><span>04</span><h2>기대 효과</h2></header><p>폐쇄 임무, 인스턴스 던전 등 잡몹 구간 없이 보스와 1대1로 맞붙는 보스전 환경에서 다음과 같은 UX 개선 효과를 기대할 수 있습니다.</p><article class="scenario"><h3>장판 이탈에 따른 불쾌감 해소</h3><div class="scenario-body"><blockquote><small>플레이 상황 예시</small>“보스가 <strong><span class="term term-skill" title="스킬">봉인부진</span></strong>을 벗어나면 <strong><span class="term term-skill" title="스킬">환수부</span></strong> 쿨타임까지 소환수를 소환하기 어려워요.”</blockquote><div class="answer"><b>기대 효과</b><p><strong><span class="term term-skill" title="스킬">봉인부진</span></strong>을 2회 스택 구조로 변경하여 ‘보스가 움직이면 바로 따라가서 다시 깐다’는 능동적 대응이 가능해집니다.</p><p>플레이어의 동선 예측과 컨트롤 숙련도가 즉각적인 보상으로 돌아옵니다.</p></div></div></article><article class="scenario"><h3>안정적인 장기전 운영 및 생존력 기여</h3><div class="scenario-body"><blockquote><small>플레이 상황 예시</small>“<strong><span class="term term-skill" title="스킬">봉인부진</span></strong>의 긴 대기시간으로 무기력한 상황이 자주 있어 장기전에서 버티기 어려워요.”</blockquote><div class="answer"><b>기대 효과</b><p><strong><span class="term term-skill" title="스킬">봉인부진</span></strong>의 스택 구조와 <strong><span class="term term-skill" title="스킬">환수부</span></strong>로 <strong><span class="term term-summon" title="소환수">두목시니</span></strong> 소환 시 1회 초기화를 통해 <strong>공격력 감소</strong> 디버프를 더 길게 유지할 수 있습니다.</p><p>보스의 공격을 안전하게 억제하며, 소환수의 지속 피해와 잦은 <span class="term term-skill" title="스킬">오버 드라이브</span> 발동으로 안정적인 공략을 선호하는 유저에게 쾌적한 플레이 경험을 제공합니다.</p></div></div></article><article class="scenario"><h3>능동적인 플레이 경험 부여</h3><div class="scenario-body"><blockquote><small>플레이 상황 예시</small>“다른 헌터의 대미지를 증폭시키는 기존 플레이가 너무 정적이라 재미가 없어요.”</blockquote><div class="answer"><b>기대 효과</b><p>좁아진 장판을 보스의 이동 경로에 맞춰 1~2회 끊어서 전개할 수 있어 더 유동적으로 스킬을 사용하는 경험을 할 수 있습니다.</p><p>4회차 <strong><span class="term term-summon" title="소환수">두목시니</span></strong> 소환과 동시에 스택이 회복되어 반복되는 사이클을 가속화하고, 역동적인 템포를 부여합니다.</p></div></div></article></section><section id="c5" class="chapter"><header class="chapterhead"><span>05</span><h2>메타 분석: 기존 무기 vs 신규 무기</h2></header><p>기존 전용 무기 <strong><span class="term term-weapon" title="전용 무기">논리적 타당성</span></strong>의 가치를 훼손하지 않으면서, 전장 환경에 따라 두 무기를 전략적으로 선택할 수 있는 건강한 메타 다양화를 목표로 합니다.</p><div class="weapons"><div><h4><span class="term term-weapon" title="전용 무기">논리적 타당성</span></h4><p>넓은 장판 전개 후 짧은 순간에 아군의 폭딜을 유도</p></div><div><h4><span class="term term-weapon" title="전용 무기">필연의 인과율</span></h4><p><strong><span class="term term-skill" title="스킬">봉인부진</span></strong>을 지속적으로 설치하여 <strong><span class="term term-skill" title="스킬">환수부</span></strong>의 <strong><span class="term term-summon" title="소환수">두목시니</span></strong>와 <span class="term term-skill" title="스킬">오버 드라이브</span> 발동 사이클을 압축</p></div></div><h3>1대1 보스전</h3><div class="pair"><article><h4><span class="term term-weapon" title="전용 무기">논리적 타당성</span></h4><figure class="photo-attachment"><button class="image-zoom" aria-label="장판을 벗어난 보스 확대"><img loading="lazy" src="media/old-boss.jpg" alt="장판을 벗어난 보스"></button><figcaption>플레이 화면</figcaption></figure><p>보스가 패턴으로 장판 이탈 시 디버프 및 쿨타임 가속의 공백 발생으로 <strong><span class="term term-skill" title="스킬">환수부</span></strong> 및 <span class="term term-skill" title="스킬">오버 드라이브</span> 게이지 습득이 지연</p></article><article><h4><span class="term term-weapon" title="전용 무기">필연의 인과율</span></h4><figure class="photo-attachment"><button class="image-zoom" aria-label="필연의 인과율로 착지점에 봉인부진을 재사용한 장면 확대"><img loading="lazy" src="media/boss-cast.jpg" alt="필연의 인과율로 착지점에 봉인부진을 재사용한 장면"></button><figcaption>신규 무기 예상 장면</figcaption></figure><p>보스가 패턴으로 장판 이탈 시 남은 스택의 <strong><span class="term term-skill" title="스킬">봉인부진</span></strong>을 재설치하고, 4회차 <strong><span class="term term-summon" title="소환수">두목시니</span></strong> 소환 및 스택 초기화로 사이클 가속화</p></article></div><h3>다수전 / 웨이브 전투</h3><div class="pair"><article><h4><span class="term term-weapon" title="전용 무기">논리적 타당성</span></h4><figure class="photo-attachment"><button class="image-zoom" aria-label="악몽이 걸린 적 확대"><img loading="lazy" src="media/old-wave.jpg" alt="악몽이 걸린 적"></button><figcaption>플레이 화면</figcaption></figure><p>넓은 범위의 몹몰이와 받는 피해량 증폭으로 다수의 적을 한 번에 묶어 아군 광역기로 단기 섬멸</p></article><article><h4><span class="term term-weapon" title="전용 무기">필연의 인과율</span></h4><figure class="photo-attachment"><button class="image-zoom" aria-label="작은 봉인부진 안의 두 적과 장판 양옆에서 접근하는 무리 확대"><img loading="lazy" src="media/wave-many.webp" alt="작은 봉인부진 안의 두 적과 장판 양옆에서 접근하는 무리"></button><figcaption>신규 무기 예상 장면</figcaption></figure><p>30% 축소된 범위로 인해 흩어진 잡몹을 한 번에 제압하기 어려움</p><p>2스택을 연달아 깔더라도 순간 화력 버프가 상대적으로 부족해 웨이브 정리 속도가 떨어짐</p></article></div><h3>전술적 이점 및 포지셔닝 비교</h3><div class="mat"><table><thead><tr><th scope="col">구분</th><th scope="col"><span class="term term-weapon" title="전용 무기">논리적 타당성</span></th><th scope="col"><span class="term term-weapon" title="전용 무기">필연의 인과율</span></th></tr></thead><tbody><tr><th scope="row">핵심 역할</th><td>광역 군중 제어(몹몰이) 및 아군 화력 증폭</td><td>단일 타깃 추적, 디버프 상시 유지, <span class="term term-skill" title="스킬">오버 드라이브</span> 사이클 가속</td></tr><tr><th scope="row">주력 전장</th><td>다수전, 웨이브 방어, 움직임이 적은 고정형 보스</td><td>이동 패턴이 잦은 1대1 보스전, 장기전</td></tr><tr><th scope="row">주요 이점</th><td>단시간 폭딜 고점이 높고 다수 적 제압에 압도적</td><td>보스 기동성에 흔들리지 않는 안정성과 높은 <span class="term term-skill" title="스킬">오버 드라이브</span> 회전율</td></tr><tr><th scope="row">명확한 한계</th><td>보스가 장판을 벗어나면 효율이 급감</td><td>범위 축소로 인한 광역 장악력 부족 및 순간 폭딜이 상대적으로 낮음</td></tr></tbody></table></div></section></main></div><footer><span>모호성 / 게임 기획</span><a href="#cover">표지로 돌아가기</a></footer><dialog id="zoom" aria-label="이미지 확대"><button class="close">닫기</button><img alt=""></dialog><script src="portfolio.js"></script></body></html>
+
+<section id="c2" class="chapter">
+<header class="chapterhead"><span>02</span><h2>기획 배경 및 의도</h2></header>
+<h3>기존 전용 무기의 한계</h3>
+<div class="ref" id="gear-old"></div>
+<p>기존 전용 무기인 '논리적 타당성'은 '봉인부진' 적중 시 '공격력 약화' 디버프를 강화시키며 '폭풍부' 적중 시 무기 등급에 따른 확률로 대상에게 '악몽' 효과를 적용합니다.</p>
+<p>두 스킬 모두 광역기로 이루어져 다수의 적을 상대로 전투하거나 광역 몹몰이에 유용한 무기입니다.</p>
+<figure class="ref ref-media">
+<video controls playsinline preload="none" poster="media/old-wave.jpg" src="media/swap.mp4" aria-label="'폭풍부' 이후의 교대 공격"></video>
+<figcaption>'폭풍부' 이후의 교대 공격</figcaption>
+</figure>
+<p>반면에 '봉인부진'과 '폭풍부'가 각각 22초와 20초, 서포트 스킬 '속.폭풍부'도 45초로 재사용 대기시간이 매우 길기 때문에 한 번 빗나가는 경우에 이득을 보기 매우 힘듭니다.</p>
+<p>더불어 '폭풍부'와 '속.폭풍부'는 사용 조건이 있어 원하는 타이밍에 발동시키기 어렵습니다.</p>
+<p>특히 이동이 잦은 보스와의 1대1 상황이 많은 '폐쇄 임무'와 '인스턴스 던전' 등에서는 고정된 '봉인부진'과 '폭풍부'의 영역을 오랫동안 보스에게 피격시키는 것은 상당히 어렵습니다.</p>
+<figure class="ref ref-media web-only">
+<video controls playsinline preload="none" poster="media/old-boss.jpg" src="media/golem.mp4" aria-label="'봉인부진'을 벗어나는 골렘"></video>
+<figcaption>'봉인부진'을 벗어나는 골렘</figcaption>
+</figure>
+<div class="ref ref-grid three frames print-only">
+<p class="ref-title">'봉인부진'을 벗어나는 골렘, 3초 간격</p>
+<figure><img src="media/golem-frame-0.jpg" alt="'봉인부진' 위에서 공격받는 골렘"><figcaption>0초</figcaption></figure>
+<figure><img src="media/golem-frame-3.jpg" alt="'봉인부진' 밖으로 도약하는 골렘"><figcaption>3초</figcaption></figure>
+<figure><img src="media/golem-frame-6.jpg" alt="'봉인부진'에서 떨어진 자리에 내려선 골렘"><figcaption>6초</figcaption></figure>
+</div>
+
+<h3>소환과 '오버 드라이브'의 긴 예열 시간</h3>
+<p>소환을 주력으로 하는 마법사인 것에 비해 주력 소환 스킬인 '환수부'의 재사용 대기시간은 30초로 매우 깁니다. 강력한 소환수인 '두목시니'를 소환하기 위해서는 첫 소환부터 네 번째 소환까지 가속 없이 90초의 시간이 걸리게 됩니다.</p>
+<p>심지어 '오버 드라이브'의 게이지 수급 조건이 '환수부'로 '어둑시니'나 '두목시니'를 소환하는 것이기 때문에 '환수부' 스킬을 빨리 돌리는 것이 매우 중요합니다.</p>
+<div class="ref ref-grid two tips">
+<figure><button class="image-zoom" type="button" aria-label="'환수부' 스킬 설명 확대"><img loading="lazy" src="media/summon-tooltip.jpg" alt="'환수부' 스킬 설명"></button><figcaption>'환수부'</figcaption></figure>
+<figure><button class="image-zoom" type="button" aria-label="'오버 드라이브' 스킬 설명 확대"><img loading="lazy" src="media/overdrive-tooltip.jpg" alt="'오버 드라이브' 스킬 설명"></button><figcaption>'오버 드라이브'</figcaption></figure>
+</div>
+<p>대신 '봉인부진'은 피격된 대상이 있는 경우 '환수부'의 남은 재사용 대기시간이 두 배 속도로 줄어, 가속이 계속되면 재사용 대기시간을 30초에서 15초로 줄여 주는 효과가 있습니다.</p>
+<p>그렇기 때문에 플레이어가 '봉인부진'을 맞추는 것은 강력한 소환수와 '오버 드라이브' 게이지를 수급하기 위한 핵심 스킬이라고 볼 수 있습니다.</p>
+<p>만약 '봉인부진'으로 제대로 적을 맞추지 못하는 경우 첫 '환수부' 사용 후 '두목시니' 소환까지 90초, 빈 '오버 드라이브' 게이지를 채우기까지 30초라는 긴 예열 시간이 필요하게 됩니다.</p>
+
+<h3 id="summon-timing-title">'작열의 라반 스토너'전에서 '두목시니'는 언제 나왔을까?</h3>
+<p>'작열의 라반 스토너'를 상대로 '봉인부진'을 사용한 전투에서는 <b>85.7초</b>에, 미사용 전투에서는 <b>94.1초</b>에 네 번째 '환수부'를 썼습니다.</p>
+<figure class="ref timing" id="summon-timing" aria-labelledby="summon-timing-title">
+<figcaption class="ref-title">실제 사용 시점, 첫 '환수부'를 0초로 맞춤</figcaption>
+<div class="cols web-only">
+<div class="col"><span class="col-label">'봉인부진' 미사용</span><video src="media/retake-without-seal.mp4" poster="media/retake-without-start.jpg" aria-label="'봉인부진' 미사용 전투" preload="metadata" playsinline muted></video></div>
+<div class="col"><span class="col-label">'봉인부진' 사용</span><video src="media/summon-with-seal.mp4" poster="media/summon-with-start.jpg" aria-label="'봉인부진' 사용 전투" preload="metadata" playsinline muted></video></div>
+</div>
+<div class="lanes">
+<div class="summon-lane">
+<div class="lane-label"><strong>'봉인부진' 미사용</strong><span>누적 소환 <b>1회</b></span></div>
+<ol class="summon-track" aria-label="'봉인부진' 미사용 시점" style="--end:95.8248%">
+<li data-at="0" style="left:0%"><b>1</b><small>0초</small></li>
+<li data-at="29.4" style="left:29.9389%"><b>2</b><small>29.4초</small></li>
+<li data-at="63.4" style="left:64.5621%"><b>3</b><small>63.4초</small></li>
+<li data-at="94.1" style="left:95.8248%"><b>4</b><small>94.1초</small></li>
+</ol>
+</div>
+<div class="summon-lane">
+<div class="lane-label"><strong>'봉인부진' 사용</strong><span>누적 소환 <b>1회</b></span></div>
+<ol class="summon-track" aria-label="'봉인부진' 사용 시점" style="--end:87.2709%">
+<li data-at="0" style="left:0%"><b>1</b><small>0초</small></li>
+<li data-at="27.1" style="left:27.5967%"><b>2</b><small>27.1초</small></li>
+<li data-at="54.7" style="left:55.7026%"><b>3</b><small>54.7초</small></li>
+<li data-at="85.7" style="left:87.2709%"><b>4</b><small>85.7초</small></li>
+</ol>
+</div>
+<div class="time-control web-only"><label for="clock">0초</label><output id="elapsed" for="clock">0초</output></div>
+<input id="clock" class="web-only" type="range" min="0" max="98.2" step="0.1" value="0">
+<button type="button" class="control web-only" id="timing-play" hidden>비교 영상 재생</button>
+</div>
+<div class="ref-grid two print-only">
+<figure><img src="media/retake-without-fourth.jpg" alt="'봉인부진' 미사용 전투에서 등장한 '두목시니'"><figcaption>'봉인부진' 미사용, 네 번째 '환수부' 94.1초</figcaption></figure>
+<figure><img src="media/summon-with-fourth.jpg" alt="'봉인부진' 사용 전투에서 등장한 '두목시니'"><figcaption>'봉인부진' 사용, 네 번째 '환수부' 85.7초</figcaption></figure>
+</div>
+</figure>
+<p>이론상 '봉인부진'이 계속 적중하면 '환수부'의 재사용 대기시간은 한 번에 15초씩, 네 번째 '환수부'까지 45초가 줄어듭니다. 하지만 보스의 이동이 잦아 최고 효율을 내기 어렵습니다. '봉인부진'을 사용한 전투에서도 '환수부' 한 번당 최대 6.4초, 평균 약 2.8초가 줄었고, 네 번째 '환수부'는 8.4초 앞당겨지는 데 그쳤습니다.</p>
+</section>
+
+<section id="c3" class="chapter">
+<header class="chapterhead"><span>03</span><h2>무기 기본 정보</h2></header>
+<h3>'필연의 인과율'의 고유 효과 '인과적 연쇄'</h3>
+<p>'필연의 인과율'은 1대1 보스전에서 보스의 기동성에 대응하여 '봉인부진'의 적중 안정성을 높이고, '환수부'의 긴 재사용 대기시간과 4회 누적 소환 조건의 '두목시니'의 예열 구조를 압축해 '오버 드라이브' 순환율을 극대화하는 전술 무기입니다.</p>
+<div class="ref" id="gear"></div>
+<p>'필연의 인과율'은 '봉인부진'을 2스택까지 쌓아, 보스가 장판을 벗어나도 도착한 자리에 다시 펼쳐 '환수부'의 가속을 이어 가는 무기입니다. 범위가 좁아진 만큼 보스의 움직임을 읽고 설치할 자리를 고르는 판단이 중요해지고, 그 판단이 맞을수록 '두목시니'와 '오버 드라이브'가 빨리 돌아옵니다. 플레이어가 보스가 움직일 때 가속이 끊길까 조급해하는 대신, 다음 자리를 예측해 다시 펼치고 네 번째 소환이 앞당겨지는 것을 보며 자신의 판단이 전투 속도로 돌아온다는 성취감을 느끼도록 설계했습니다.</p>
+
+<div class="ref ref-table">
+<p class="ref-title">등급별 차이</p>
+<table class="grade-table">
+<thead><tr><th scope="col">무기</th><th scope="col">항목</th><th scope="col" class="g">C</th><th scope="col" class="g">B</th><th scope="col" class="g">A</th><th scope="col" class="g">S</th></tr></thead>
+<tbody>
+<tr><th scope="rowgroup" rowspan="3" class="w">'필연의 인과율'</th><th scope="row">공격력</th><td>231</td><td>313</td><td>407</td><td>530</td></tr>
+<tr><th scope="row">'봉인부진' 스택 충전 시간</th><td>21초</td><td>20초</td><td>19초</td><td>18초</td></tr>
+<tr><th scope="row">이탈 후 가속 유지</th><td>없음</td><td>0.5초</td><td>1초</td><td>1.5초</td></tr>
+<tr><th scope="rowgroup" rowspan="2" class="w">'논리적 타당성'</th><th scope="row">공격력</th><td>252</td><td>341</td><td>443</td><td>577</td></tr>
+<tr><th scope="row">'봉인부진'</th><td colspan="4">1회 설치, 재사용 대기시간 22초</td></tr>
+<tr class="same"><th scope="row" class="w">공통</th><th scope="row">특성</th><td colspan="4">최대 2스택, 생성 범위 30% 감소, '두목시니' 소환 시 충전 중인 1스택 초기화, 중첩 설치 시 '공격력 감소'와 가속 배율 중복 적용 불가</td></tr>
+</tbody>
+</table>
+<p class="ref-caption">등급이 오를수록 공격력, 스택 충전 속도, 이탈 후 가속 유지 시간이 함께 오름</p>
+</div>
+
+<section class="decision">
+<h3>'봉인부진' 스택형 변경</h3>
+<aside class="callout"><b>설계 목적</b><p>기동성이 높은 보스전에서 '봉인부진' 1회 설치가 빗나가거나 보스가 즉시 이탈했을 때 발생하는 전술적 공백을 해소</p></aside>
+<div class="ref ref-grid three recast">
+<p class="ref-title">재설치 예상 장면</p>
+<figure><button class="image-zoom" type="button" aria-label="첫 '봉인부진' 적중 확대"><img loading="lazy" src="media/recast-1.jpg" alt="첫 '봉인부진' 적중"></button><figcaption>첫 '봉인부진' 적중</figcaption></figure>
+<figure><button class="image-zoom" type="button" aria-label="보스가 장판 밖으로 이동 확대"><img loading="lazy" src="media/recast-2.jpg" alt="보스가 장판 밖으로 이동"></button><figcaption>보스가 장판 밖으로 이동</figcaption></figure>
+<figure><button class="image-zoom" type="button" aria-label="'필연의 인과율'로 '봉인부진' 재사용 확대"><img loading="lazy" src="media/boss-cast.jpg" alt="'필연의 인과율'로 '봉인부진' 재사용"></button><figcaption>'필연의 인과율'로 '봉인부진' 재사용</figcaption></figure>
+</div>
+<p>2스택 구조를 통해 플레이어가 보스의 이동 경로를 예측하거나, 이동 직후 재설치할 수 있는 유연성을 확보할 수 있게 합니다.</p>
+<p>한 번 빗맞았을 경우에도 기회가 남아 있어 플레이어가 더 적극적, 전략적으로 '봉인부진'을 활용할 수 있게 됩니다.</p>
+</section>
+
+<section class="decision">
+<h3>생성 범위 30% 감소 및 S등급 재사용 대기시간 18초로 단축</h3>
+<aside class="callout"><b>설계 목적</b><p>1대1 전투 특화에 맞게 명확한 트레이드오프 부여 및 스킬 회전율 보강</p></aside>
+<div class="ref field-compare" id="field-area">
+<div class="ref-grid two">
+<figure><button class="image-zoom" type="button" aria-label="실제 '봉인부진'이 골렘 아래에 펼쳐진 장면 확대"><img loading="lazy" src="media/area-base.jpg" alt="실제 '봉인부진'이 골렘 아래에 펼쳐진 장면"></button><figcaption>기존 '봉인부진', 플레이 화면</figcaption></figure>
+<figure><button class="image-zoom" type="button" aria-label="같은 장면에서 '봉인부진' 면적을 줄인 예상 화면 확대"><img loading="lazy" src="media/area-small.jpg" alt="같은 장면에서 '봉인부진' 면적을 줄인 예상 화면"></button><figcaption>축소된 '봉인부진', 예상 화면</figcaption></figure>
+</div>
+<div class="seal-compare" role="img" aria-label="'봉인부진' 면적 100%와 70%를 나란히, 그리고 중심을 맞춰 겹쳐 비교">
+<div><span class="col-label">나란히 보기</span><div class="seal-twins"><div><i></i><b>기존 100%</b></div><div><i class="smaller"></i><b>신규 70%</b></div></div></div>
+<div><span class="col-label">중심을 맞춰 겹쳐 보기</span><div class="seal-overlay"><i></i><i class="smaller"></i></div><b>바깥쪽은 기존 범위</b></div>
+</div>
+</div>
+<p>기존 이펙트를 기준으로 면적을 30% 줄이면 반지름은 약 83.7%가 됩니다.</p>
+<p>'논리적 타당성'의 1대다 전투 특화와 달리 1대1 보스전에서 특화된 무기라는 차별점을 주기 위해 '봉인부진'의 범위를 줄였습니다.</p>
+<p>대신, 단일 타깃을 지속적으로 추적할 수 있도록 S등급에서 재사용 대기시간을 22초에서 18초로 압축하여 '봉인부진'의 스택 충전 속도를 소폭 높였습니다.</p>
+</section>
+
+<section class="decision">
+<h3>'봉인부진' 이탈 후 가속 유지</h3>
+<aside class="callout"><b>설계 목적</b><p>보스가 장판을 벗어나는 순간 가속이 끊기는 공백을 등급에 따라 줄이고, 등급 차이를 체감하게 함</p></aside>
+<p>B등급부터 보스가 '봉인부진'을 벗어난 뒤에도 '환수부'의 재사용 대기시간 감소 배율(2배)이 B등급 0.5초, A등급 1초, S등급 1.5초 동안 이어집니다.</p>
+<p>스택 충전 시간만 줄였을 때는 장판을 효율적으로 깔아도 등급 사이 네 번째 '환수부' 차이가 1초 안팎에 그쳤습니다. 가속이 끊기는 순간을 직접 늦추는 효과를 더해, 같은 보스 동선에서 C등급과 S등급의 차이를 2.25~5.25초로 벌렸습니다.</p>
+</section>
+
+<section class="decision">
+<h3>'두목시니' 소환 시 '봉인부진' 1스택 즉시 초기화</h3>
+<aside class="callout"><b>설계 목적</b><p>스킬 사이클의 끊김 없는 순환 고리(인과율) 완성</p></aside>
+<figure class="ref loop" aria-label="스킬 순환과 단계별 효과">
+<ol class="flow">
+<li><b>'봉인부진' 적중</b><span class="flow-effect">'환수부' 재사용 대기시간 가속</span></li>
+<li><b>'환수부' 재사용</b><span class="flow-effect">소환 횟수 누적</span></li>
+<li><b>'오버 드라이브' 게이지 획득</b></li>
+<li><b>4회 누적 시 '두목시니' 소환</b><span class="flow-effect">'봉인부진' 1스택 초기화</span></li>
+<li><b>'봉인부진' 재사용</b></li>
+</ol>
+<figcaption class="loop-back">다음 '봉인부진' 적중으로 순환</figcaption>
+</figure>
+<p>'환수부' 4회 누적이라는 긴 예열의 보상('두목시니' 소환) 이후 다시 다음 사이클이 빠르게 순환될 수 있도록 기점이 되는 '봉인부진'을 열어주도록 설계하였습니다.</p>
+<p>보스와 장기전으로 갈수록 전투 템포가 가속되는 손맛을 제공합니다.</p>
+</section>
+
+<section class="decision">
+<h3>중첩 설치 시 디버프 및 재사용 대기시간 가속 배율 중복 적용 불가</h3>
+<aside class="callout"><b>설계 목적</b><p>보스 무력화 및 무한 소환 루프 등의 시스템 악용 방지</p></aside>
+<p>2개의 장판을 겹쳐 깔았을 때 '공격력 감소'가 중첩되어 보스 화력이 0에 수렴하거나, 4배 가속으로 소환수가 과도하게 쏟아지는 문제를 원천 차단합니다.</p>
+<p>중첩 설치는 오로지 '피격 판정 영역 확장 및 유지력 확보'를 위해서만 사용하게 합니다.</p>
+</section>
+
+<section class="decision" id="boss-comparison">
+<h3>보스가 장판을 벗어나는 세 장면, 다음 소환은 언제 돌아올까?</h3>
+<p>보스가 '봉인부진'을 벗어나면 '환수부'의 재사용 가속이 끊깁니다. 기존 플레이에서 골렘이 멀리 도약할 때, 뱀이 장판 가장자리를 오갈 때, 뱀이 짧게 멈췄다가 연달아 움직일 때를 골랐습니다.</p>
+<p class="web-only">위의 실제 전투 영상에서 보스가 움직인 그대로, 아래 두 시뮬레이션의 보스도 같은 시각에 같은 자리로 움직입니다. 왼쪽은 기존 무기 '논리적 타당성', 오른쪽은 '필연의 인과율'을 장착했을 때입니다.</p>
+<p class="print-only">세 장면의 보스 동선을 그대로 두고 두 무기의 규칙을 적용해, 등급별 '두목시니' 소환 시각을 비교했습니다.</p>
+<div class="ref ref-grid three routes print-only">
+<p class="ref-title">실제 전투 영상의 세 장면</p>
+<figure><img src="media/route-golem.jpg" alt="골렘 도약 실제 전투 영상"><figcaption>골렘 도약</figcaption></figure>
+<figure><img src="media/route-snake-turn.jpg" alt="뱀 가장자리 왕복 실제 전투 영상"><figcaption>뱀 가장자리 왕복</figcaption></figure>
+<figure><img src="media/route-snake-stop.jpg" alt="뱀 연속 이동 실제 전투 영상"><figcaption>뱀 연속 이동</figcaption></figure>
+</div>
+<div class="ref print-sim print-only">
+<p class="ref-title">두 무기의 가속 구간과 소환 시점</p>
+<div class="timeline" data-print-timeline></div>
+<p class="ref-caption legend"><span><i class="sw accel"></i>'봉인부진' 적중, 2배 가속</span><span><i class="sw linger"></i>이탈 후 가속 유지</span><span><i class="sw seal"></i>'봉인부진' 설치</span><span><i class="sw cast"></i>'환수부' 소환</span><span><i class="sw od"></i>'오버 드라이브' 사용</span></p>
+</div>
+<div class="ref ref-table print-only">
+<p class="ref-title">'두목시니' 소환 시각, 등급별</p>
+<table class="result-table all-grades" data-print-result>
+<thead><tr><th scope="col">보스 이동</th><th scope="col">'논리적 타당성'</th><th scope="col">'필연의 인과율' C</th><th scope="col">B</th><th scope="col">A</th><th scope="col">S</th></tr></thead>
+<tbody></tbody>
+</table>
+<p class="ref-caption">첫 '환수부' 사용이 0초, 네 번째 '환수부'에서 '두목시니' 소환, 괄호는 기존 무기보다 앞당겨진 시간</p>
+</div>
+<div class="ref sim web-only" id="sim">
+<div class="sim-bar">
+<div class="tabs" role="tablist" aria-label="보스 전투">
+<button type="button" role="tab" data-scene="golem">골렘 도약</button>
+<button type="button" role="tab" data-scene="snake-turn">뱀 가장자리 왕복</button>
+<button type="button" role="tab" data-scene="snake-stop">뱀 연속 이동</button>
+</div>
+<label class="grade-pick">'필연의 인과율' 등급 <select data-grade><option value="C">C등급, 충전 21초</option><option value="B">B등급, 충전 20초, 이탈 후 0.5초</option><option value="A">A등급, 충전 19초, 이탈 후 1초</option><option value="S">S등급, 충전 18초, 이탈 후 1.5초</option></select></label>
+</div>
+<figure class="sim-video">
+<figcaption class="ref-title">실제 전투 영상</figcaption>
+<video data-route="golem" muted playsinline preload="metadata" poster="media/route-golem.jpg" src="media/route-golem.mp4" aria-label="골렘 도약 실제 전투 영상"></video>
+<video data-route="snake-turn" muted playsinline preload="none" poster="media/route-snake-turn.jpg" src="media/route-snake-turn.mp4" aria-label="뱀 가장자리 왕복 실제 전투 영상" hidden></video>
+<video data-route="snake-stop" muted playsinline preload="none" poster="media/route-snake-stop.jpg" src="media/route-snake-stop.mp4" aria-label="뱀 연속 이동 실제 전투 영상" hidden></video>
+</figure>
+<div class="cols">
+<div class="col arena-col" data-weapon="old">
+<span class="col-label">기존 무기 '논리적 타당성'</span>
+<div class="arena" role="img" aria-label="기존 무기를 장착했을 때의 보스 위치와 '봉인부진' 설치">
+<div class="arena-ground"></div><div class="arena-fields"></div>
+<div class="unit mage"></div><div class="unit boss"></div><div class="unit summon"></div>
+<div class="arena-top"><span data-accel></span><span data-stacks></span></div>
+<strong class="arena-flash" data-flash></strong>
+<div class="arena-hud"><span>다음 '환수부' <b data-cooldown></b></span><span data-count></span></div>
+</div>
+</div>
+<div class="col arena-col" data-weapon="new">
+<span class="col-label">'필연의 인과율'</span>
+<div class="arena" role="img" aria-label="'필연의 인과율'을 장착했을 때의 보스 위치와 '봉인부진' 설치">
+<div class="arena-ground"></div><div class="arena-fields"></div>
+<div class="unit mage"></div><div class="unit boss"></div><div class="unit summon"></div>
+<div class="arena-top"><span data-accel></span><span data-stacks></span></div>
+<strong class="arena-flash" data-flash></strong>
+<div class="arena-hud"><span>다음 '환수부' <b data-cooldown></b></span><span data-count></span></div>
+</div>
+</div>
+</div>
+<div class="transport">
+<button type="button" class="control" data-play>재생</button>
+<label>속도 <select data-speed><option value="1">1배</option><option value="2" selected>2배</option><option value="4">4배</option></select></label>
+<output data-clock></output>
+</div>
+<input type="range" data-time min="0" max="60" step="0.05" value="0" aria-label="전투 경과 시간">
+<div class="timeline" aria-label="두 무기의 가속 구간과 소환 시점">
+<div class="tl-row" data-weapon="old"><span class="tl-name">'논리적 타당성'</span><div class="tl-track"><div class="tl-accel"></div><div class="tl-marks"></div><i class="tl-head"></i></div><b class="tl-end"></b></div>
+<div class="tl-row" data-weapon="new"><span class="tl-name">'필연의 인과율'</span><div class="tl-track"><div class="tl-accel"></div><div class="tl-marks"></div><i class="tl-head"></i></div><b class="tl-end"></b></div>
+<div class="tl-axis"><span>0초</span><span data-axis-end></span></div>
+</div>
+<p class="ref-caption legend"><span><i class="sw accel"></i>'봉인부진' 적중, 2배 가속</span><span><i class="sw linger"></i>이탈 후 가속 유지</span><span><i class="sw seal"></i>'봉인부진' 설치</span><span><i class="sw cast"></i>'환수부' 소환</span><span><i class="sw od"></i>'오버 드라이브' 사용</span></p>
+</div>
+
+<div class="ref ref-table web-only">
+<p class="ref-title">같은 보스 동선에서 두 무기의 결과</p>
+<table class="result-table">
+<thead>
+<tr><th scope="col" rowspan="2">보스 이동</th><th scope="colgroup" colspan="2">'두목시니' 소환 시각</th><th scope="colgroup" colspan="2">재사용 대기시간 단축 합계</th><th scope="col" rowspan="2" class="delta-head">차이</th></tr>
+<tr><th scope="col">기존</th><th scope="col">신규</th><th scope="col">기존</th><th scope="col">신규</th></tr>
+</thead>
+<tbody></tbody>
+</table>
+<p class="ref-caption" data-table-caption></p>
+</div>
+<p>세 보스 동선 모두에서 '필연의 인과율'은 전투 시간 중 가속이 유지되는 비율을 기존 47.5~55.4%에서 62.2~86.1%로 끌어올립니다. 그만큼 네 번째 소환까지 기다리는 '환수부' 재사용 대기시간 세 번(30초씩, 총 90초)에서 줄인 시간의 합계가 기존 29.0~32.1초에서 34.5~41.7초로 늘어, '두목시니'가 소환되는 시각이 3.35~11.05초 앞당겨집니다. 소환 시각은 90초에서 줄인 시간을 뺀 값이라, 두 값의 차이는 항상 같습니다.</p>
+<p>이 차이는 2스택에서 나옵니다. 기존 무기는 보스가 새 자리에 멈춰도 22초 재사용 대기시간이 끝날 때까지 기다려야 하지만, '필연의 인과율'은 남은 스택으로 바로 다시 펼칠 수 있습니다. 등급이 오를수록 보스가 장판을 벗어난 뒤에도 가속이 0.5~1.5초 더 이어져, C등급과 S등급의 네 번째 '환수부'는 같은 동선에서 2.25~5.25초 차이 납니다.</p>
+</section>
+</section>
+
+<section id="c4" class="chapter">
+<header class="chapterhead"><span>04</span><h2>스킬 간 연계성 강화</h2></header>
+<p>'이보라'의 기본 스킬셋은 위와 같은 명확한 계단식 구조</p>
+<div class="ref">
+<ol class="flow">
+<li><b>'봉인부진' 적중</b></li>
+<li><b>'환수부' 재사용 대기시간 가속</b></li>
+<li><b>소환 횟수 누적</b></li>
+<li><b>'오버 드라이브' 게이지 획득</b></li>
+</ol>
+</div>
+<h3>기존 구조의 병목 현상</h3>
+<p>기존 스킬셋의 구조 속에서 앞서 두 가지의 병목을 언급했습니다.</p>
+<ul class="causes">
+<li>'환수부'의 기본 재사용 대기시간이 30초로 매우 길어, 네 번째 소환인 '두목시니'에 도달하기까지 예열 시간이 과도하게 소요</li>
+<li>'환수부'의 재사용 대기시간을 가속하는 유일한 수단인 '봉인부진'이 1회성(재사용 대기시간 22초) 장판이므로, 적이 장판을 벗어나면 가속이 즉시 끊겨 전체 사이클이 정체</li>
+</ul>
+<h3>'필연의 인과율'을 통한 선순환 루프 완성</h3>
+<p>보스가 '봉인부진' 사용 중 이동해도 예비 스택으로 도착 위치에 재사용하여 가속을 이어 나갈 수 있어 실수로 인한 전체 사이클의 정체 현상을 완화할 수 있습니다.</p>
+<figure class="ref cooldowns">
+<figcaption class="ref-title">보스가 4초에 이탈했을 때의 다음 '환수부'</figcaption>
+<div class="time-row"><b>재사용 없음</b><div class="time-track" aria-hidden="true"><span class="speed" style="grid-column:span 4"></span><span class="plain" style="grid-column:span 22"></span></div><strong>26초</strong></div>
+<div class="time-row"><b>'봉인부진' 재사용</b><div class="time-track" aria-hidden="true"><span class="speed" style="grid-column:span 4"></span><span class="plain" style="grid-column:span 2"></span><span class="speed" style="grid-column:span 6"></span><span class="plain" style="grid-column:span 8"></span></div><strong>20초</strong></div>
+<p class="ref-caption legend"><span><i class="sw accel"></i>가속</span><span><i class="sw plain"></i>기본</span><span>6~12초에 다시 적중한 경우</span></p>
+</figure>
+<div class="ref ref-grid three sequence" id="summon-sequence">
+<figure><button class="image-zoom" type="button" aria-label="네 번째 '환수부'에서 나타난 '두목시니' 확대"><img loading="lazy" src="media/summon-four.jpg" alt="네 번째 '환수부'에서 나타난 '두목시니'"></button><figcaption>네 번째 '환수부'</figcaption></figure>
+<figure class="meters"><div class="meter-pair"><div><small>소환 직전</small><img src="media/summon-meter-before.jpg" alt="절반가량 찬 '오버 드라이브' 게이지"></div><div><small>소환 직후</small><img src="media/summon-meter-after.jpg" alt="가득 찬 '오버 드라이브' 게이지"></div></div><figcaption>소환 순간 게이지 획득</figcaption></figure>
+<figure><button class="image-zoom" type="button" aria-label="돌아온 '봉인부진'을 보스의 이동 지점에 펼치는 '이보라' 확대"><img loading="lazy" src="media/boss-cast.jpg" alt="보스의 이동 지점에 '필연의 인과율'을 들고 마법진을 펼치는 '이보라'"></button><figcaption>돌아온 '봉인부진', 예상 장면</figcaption></figure>
+</div>
+<p>'어둑시니'를 세 번 부르면 다음 소환에서 '두목시니'가 등장합니다. '두목시니'가 등장하면 '오버 드라이브' 게이지를 대량으로 얻습니다. '필연의 인과율'을 장착하면 이때 충전 중인 '봉인부진' 1스택이 돌아옵니다. 보스가 이동하면 도착 지점에 다시 펼칩니다.</p>
+<p>'이보라'의 '오버 드라이브'는 소환수가 필드에 머무르는 시간이 아니라 '소환 행위 자체'로 즉시 게이지가 수급됩니다.</p>
+<p>따라서 '환수부'를 더 자주 돌리는 것 자체가 '오버 드라이브' 스킬(화살 세례 및 피해량 증가 연계)의 발동 빈도를 직접적으로 끌어올립니다.</p>
+</section>
+
+<section id="c5" class="chapter">
+<header class="chapterhead"><span>05</span><h2>기대 효과</h2></header>
+<p>'폐쇄 임무', '인스턴스 던전' 등 잡몹 구간 없이 보스와 1대1로 맞붙는 보스전 환경에서 다음과 같은 UX 개선 효과를 기대할 수 있습니다.</p>
+<article class="scenario">
+<h3>장판 이탈에 따른 불쾌감 해소</h3>
+<div class="scenario-body">
+<blockquote class="callout"><b>플레이 상황 예시</b><p>"보스가 '봉인부진'을 벗어나면 '환수부' 재사용 대기시간까지 소환수를 소환하기 어려워요."</p></blockquote>
+<div class="answer"><b>기대 효과</b>
+<p>'봉인부진'을 2스택 구조로 변경하여 '보스가 움직이면 바로 따라가서 다시 깐다'는 능동적 대응이 가능해집니다.</p>
+<p>플레이어의 동선 예측과 컨트롤 숙련도가 즉각적인 보상으로 돌아옵니다.</p>
+</div>
+</div>
+</article>
+<article class="scenario">
+<h3>안정적인 장기전 운영 및 생존력 기여</h3>
+<div class="scenario-body">
+<blockquote class="callout"><b>플레이 상황 예시</b><p>"'봉인부진'의 긴 재사용 대기시간으로 무기력한 상황이 자주 있어 장기전에서 버티기 어려워요."</p></blockquote>
+<div class="answer"><b>기대 효과</b>
+<p>'봉인부진'의 스택 구조와 '환수부'로 '두목시니' 소환 시 1스택 초기화를 통해 '공격력 감소' 디버프를 더 길게 유지할 수 있습니다.</p>
+<p>보스의 공격을 안전하게 억제하며, 소환수의 지속 피해와 잦은 '오버 드라이브' 발동으로 안정적인 공략을 선호하는 유저에게 쾌적한 플레이 경험을 제공합니다.</p>
+</div>
+</div>
+</article>
+</section>
+
+<section id="c6" class="chapter">
+<header class="chapterhead"><span>06</span><h2>메타 분석: 기존 무기 vs 신규 무기</h2></header>
+<p>기존 전용 무기 '논리적 타당성'의 가치를 훼손하지 않으면서, 전장 환경에 따라 두 무기를 전략적으로 선택할 수 있는 건강한 메타 다양화를 목표로 합니다.</p>
+<div class="identity">
+<div><h4>'논리적 타당성'</h4><p>넓은 장판 전개 후 짧은 순간에 아군의 폭딜을 유도</p></div>
+<div><h4>'필연의 인과율'</h4><p>'봉인부진'을 지속적으로 설치하여 '환수부'의 '두목시니'와 '오버 드라이브' 발동 사이클을 압축</p></div>
+</div>
+<h3>전술적 이점 및 포지셔닝 비교</h3>
+<div class="ref ref-table mat">
+<table>
+<thead><tr><th scope="col">구분</th><th scope="col">'논리적 타당성'</th><th scope="col">'필연의 인과율'</th></tr></thead>
+<tbody>
+<tr><th scope="row">핵심 역할</th><td>광역 군중 제어(몹몰이) 및 아군 화력 증폭</td><td>단일 타깃 추적, 디버프 상시 유지, '오버 드라이브' 사이클 가속</td></tr>
+<tr><th scope="row">주력 전장</th><td>다수전, 웨이브 방어, 움직임이 적은 고정형 보스</td><td>이동 패턴이 잦은 1대1 보스전, 장기전</td></tr>
+<tr><th scope="row">주요 이점</th><td>단시간 폭딜 고점이 높고 다수 적 제압에 압도적</td><td>보스 기동성에 흔들리지 않는 안정성과 높은 '오버 드라이브' 회전율</td></tr>
+<tr><th scope="row">명확한 한계</th><td>보스가 장판을 벗어나면 효율이 급감</td><td>범위 축소로 인한 광역 장악력 부족 및 순간 폭딜이 상대적으로 낮음</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="c7" class="chapter">
+<header class="chapterhead"><span>07</span><h2>결론</h2></header>
+<p class="closing">'이보라'는 소환을 반복할수록 강해지는 헌터지만, 기존 전용 무기에는 보스가 움직이는 전투에서 그 회전을 이어 줄 촉매제가 없었습니다.<br class="wide"> '필연의 인과율'은 두 번 펼치는 '봉인부진'으로 끊긴 가속을 다시 잇고, '두목시니'와 '오버 드라이브'를 더 빨리 부르는 전투를 만듭니다.<br class="wide"> 넓은 범위로 적을 묶는 '논리적 타당성'과 나란히, 소환의 흐름을 직접 이끌고 싶은 플레이어에게 색다른 선택지가 될 것입니다.</p>
+</section>
+
+</main>
+</div>
+<footer class="page-foot"><span>모호성 / 신규 전용 무기 기획</span><a href="#cover">표지로 돌아가기</a></footer>
+<dialog id="zoom" aria-label="이미지 확대"><button class="close" type="button">닫기</button><img alt=""></dialog>
+<script src="sim-data.js"></script>
+<script src="portfolio.js"></script>
+<script src="paged.js"></script>
+</body>
+</html>
