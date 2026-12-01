@@ -25,8 +25,8 @@
     "document": "rolling-kimbaps/print/index.html"
   },
   "octoplug": {
-    "version": "v3",
-    "pages": 29,
+    "version": "v4",
+    "pages": 27,
     "document": "octoplug/index.html?print=1"
   },
   "namer": {

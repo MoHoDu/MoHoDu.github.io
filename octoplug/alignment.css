@@ -21,6 +21,35 @@ html.flat .tp+.tp{border-color:var(--line)}html.flat .op-ai .tp+.tp{border-color
 html.paged .pg[data-key='ai-bridge'] .pg-body{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
 @media(max-width:900px){#ai-bridge .op-page-body{grid-template-columns:1fr}}
 @media(max-width:480px){.op-goal{padding:18px 14px}.op-goal-sets{grid-template-columns:1fr}.op-goal-set{width:100%;padding:14px}.op-goal-set b{font-size:14px}.op-goal-set span{font-size:12px}}
+/* 관계와 실제 기록은 요약 카드 대신 구조가 드러나는 자료로 표시한다. */
+.op-structure,.op-record{margin:0;min-width:0;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.op-structure>figcaption,.op-record>figcaption{font-size:15px;font-weight:700;line-height:1.5;margin-bottom:16px}
+.op-structure-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.op-structure-groups>section{padding:0;min-width:0}.op-structure h5{font:700 13px/1.5 'Noto Sans KR',sans-serif;color:var(--accent);margin:0 0 10px}.op-structure dl{margin:0;display:grid;gap:8px}.op-structure dl>div{padding:10px 12px;background:var(--bg);border:1px solid var(--line);border-radius:10px;min-width:0}.op-ai .op-structure dl>div,.pg.ai .op-structure dl>div{background:var(--deep)}.op-structure dt{font-size:14px;font-weight:700}.op-structure dd{font-size:13px;line-height:1.6;color:var(--muted);margin:4px 0 0}
+.op-record table{border-collapse:collapse;width:100%;font-size:13px;line-height:1.7;table-layout:fixed}.op-record caption{text-align:left;font-size:14px;font-weight:700;padding:0 0 10px}.op-record table+table{margin-top:20px}.op-record th,.op-record td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left;overflow-wrap:anywhere}.op-record thead{background:var(--bg)}.op-record th:first-child{width:29%}.op-record tbody th{font-weight:500}
+.op-wall-pair{display:grid;grid-template-columns:1fr;gap:16px}.op-wall-side{margin:0;border-radius:14px;background:var(--card);overflow:hidden;border:1px solid var(--accent)}.op-wall-side.before{border:1px dashed #E0566C}.op-wall-svg{display:block;width:100%;height:auto;font:500 15px 'Noto Sans KR',sans-serif}.op-wall-svg text{fill:var(--ink);text-anchor:middle}.wall-room{fill:var(--card);stroke:var(--line)}.wall-divider{stroke:var(--muted);stroke-width:4}.wall-small{font-size:13px}.wall-product,.wall-socket{fill:var(--bg);stroke:var(--accent);stroke-width:2}.wall-route{stroke:var(--accent);stroke-width:3;fill:none}.wall-blocked{stroke:#E0566C;stroke-dasharray:5 4}.wall-cross{stroke:#E0566C;stroke-width:3}.op-wall-side figcaption{padding:10px 14px 14px}.op-wall-side figcaption b{display:table;font-size:12.5px;padding:2px 10px;border-radius:999px;background:var(--line);margin-bottom:6px}.op-wall-side.after figcaption b{background:var(--accent);color:var(--card)}.op-wall-side figcaption span{font-size:14px;font-weight:700}.op-wall-checks{margin:14px 0 0;padding-left:20px;font-size:13px;color:var(--muted)}
+.op-loop-toggle{display:block;border:0;padding:0;background:none;width:100%;height:100%;cursor:pointer}.op-loop-toggle:focus-visible{outline-offset:-4px}.op-loop .lp-m video{object-fit:contain;pointer-events:none}
+@media(max-width:480px){.op-structure-groups{grid-template-columns:1fr}.op-structure,.op-record{padding:16px 14px}.op-record th,.op-record td{padding:8px 6px}}
 /* PDF도 같은 구성 요소를 사용하되 쪽 배치는 paged.js에서 고정한다. */
 html.paged .op-roles{align-items:stretch}html.paged .op-roles>a{padding:25px;color:inherit;align-self:stretch;text-decoration:none;box-sizing:border-box}html.paged .op-roles b{font:700 25px/1.4 'Hahmlet',serif}html.paged .op-roles li{font-size:17px;line-height:1.7}html.paged .op-roles em{display:none}
 html.paged .cf-emo{margin:0 0 24px;padding:0}html.paged .cf-emo::before{display:none}html.paged .cf-emo .emo{font-size:25px;line-height:1.45}html.paged .cf-next{margin-top:24px}
+/* 기준본(DollEye Pinball, CURTAINCALL)과 같은 사례 번호 표기와 페이지 끝 꼬리말 */
+.case-k .pn{font-size:13px;font-weight:700;color:var(--accent)}
+.op-lead{max-width:none}
+body>footer,#app>footer{padding:40px 0 64px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+#app>footer .w{display:flex;gap:18px;flex-wrap:wrap}
+.comp{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:1px 10px;margin-left:8px;color:var(--muted);vertical-align:2px}
+.ai .comp{border-color:#55516F;color:#D2D0E4}
+/* 의미 단위 줄바꿈: 기준본과 같은 .wb, 넓은 화면에서만 표시. 한 열 문단은 마지막 줄 외톨이를 줄인다. */
+.wb{display:none}
+@media (min-width:1000px){.wb{display:inline}}
+.op-about-intro p,.op-about-follow p,.op-lead,.core-f p{text-wrap:pretty}
+.intent .quote{text-wrap:balance}
+/* 목표 도식: 두 카드의 제목 줄 수가 달라도 제목 영역 높이를 맞추고, 짧은 제목은 그 안에서 세로 가운데에 둔다. */
+.op-goal-sets{grid-template-rows:auto auto}
+.op-goal-set{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:4px;align-content:center}
+.op-goal-set b{align-self:center}
+.op-goal-set span{align-self:start}
+/* 연결할 이유 After의 주민 요구 카드: 실제 게임 하단 카드(사람 번호, 요구 아이콘, 인내심 막대)를 단순화 */
+.op-rule-svg .rd-card{fill:var(--bg);stroke:var(--accent);stroke-width:1.5}.op-rule-svg .rd-person{fill:var(--muted)}.op-rule-svg .rd-no{font-size:11px;font-weight:700;fill:var(--muted)}.op-rule-svg .rd-bar{fill:var(--line)}.op-rule-svg .rd-bar-fill{fill:var(--accent)}.op-rule-svg .rd-req-label{font-weight:700;text-anchor:start}
+/* 공유벽 비교도 Before/After 캡션 형식(알약 옆 짧은 제목, 아래 줄 설명)을 따른다. */
+.op-wall-side figcaption{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}.op-wall-side figcaption b{display:inline-block;margin-bottom:0}.op-wall-side figcaption .when{font-size:13px;font-weight:400;color:var(--muted)}.op-wall-side figcaption span:last-child{flex-basis:100%}
