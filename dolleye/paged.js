@@ -256,7 +256,7 @@ html.paged *,html.paged *::before,html.paged *::after{transition:none!important;
 .pg .case-entry .case-k{font-size:13px;line-height:1.6;margin:0 0 7px}
 .pg .case-entry .case-t{font-size:28px;line-height:1.4;margin:0;white-space:normal}
 .pg .case-entry .case-t br{display:none}
-.pg.cover .hero-play{margin-top:20px;font-size:15px;padding:10px 22px;text-shadow:none}
+.pg.cover .hero-play{margin-top:18px;font-size:15px;padding:11px 22px;text-shadow:none}
 `;
   document.head.appendChild(style);
 
