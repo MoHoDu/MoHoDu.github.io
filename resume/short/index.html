@@ -1,0 +1,405 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>모호성 | 게임 디자이너 이력서</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@300;500;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 이력서 A12: 포트폴리오(CURTAINCALL v16)와 같은 토큰, 글꼴, 링크 효과를 쓰는 A4 세로 이력서. 자기소개서는 cover-letter.html에 따로 두고 version.json의 coverLetter로 붙이거나 뗀다. */
+:root{--bg:#EDEDF6;--card:#FFFFFF;--ink:#1B1A33;--muted:#5B5A77;--line:#D6D6E6;--accent:#4A4FC4;--spot:#E8932A;--spot-soft:#F7E2C4;--deep:#1B1A33;--on-deep:#ECECF7;--soft:#F5F5FB;--bad:#E0566C;--good:#6FD3A6;--good-ink:#23855B;--impl:#7CC7CC;--bgph:#FF8A9B}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.62 "Noto Sans KR",sans-serif;letter-spacing:-.01em;word-break:keep-all;font-variant-numeric:tabular-nums}
+h1,h2,h3,h4,p,figure,ul,ol,dl,dd{margin:0}ul,ol{padding:0;list-style:none}
+.page{position:relative;width:210mm;height:297mm;margin:18px auto;background:var(--card);padding:44px 54px 0;overflow:hidden;break-after:page}
+.page:last-of-type{break-after:auto}
+.top{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--muted);padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:26px}
+.top b{font-family:Hahmlet,serif;font-weight:700;font-size:15px;color:var(--ink);letter-spacing:-.01em}
+footer{position:absolute;left:54px;right:54px;bottom:22px;height:24px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;border-top:1px solid var(--line);padding-top:6px;font-size:11.5px;color:var(--muted)}
+footer a{color:inherit;text-decoration:none}footer .pno{text-align:right}
+.kicker{font-size:13.5px;font-weight:700;color:var(--spot);margin-bottom:8px}
+h2{font-family:Hahmlet,serif;font-weight:700;font-size:29px;line-height:1.3;letter-spacing:-.025em}
+h3{font-family:Hahmlet,serif;font-weight:700;font-size:19px;line-height:1.36;letter-spacing:-.02em}
+.lead{margin-top:10px;color:var(--muted);font-size:14.5px;max-width:640px}
+.xlink{color:inherit;text-decoration:none;padding:0 .12em;margin:0 -.12em;border-radius:3px;--xl-line:color-mix(in srgb,currentColor 40%,transparent);--xl-fill:color-mix(in srgb,currentColor 10%,transparent);background-image:linear-gradient(var(--xl-fill),var(--xl-fill)),linear-gradient(var(--xl-line),var(--xl-line));background-repeat:no-repeat;background-position:0 100%,0 100%;background-size:100% 0%,100% 1px;transition:background-size .28s cubic-bezier(.2,.7,.2,1)}
+.xlink:hover,.xlink:focus-visible{--xl-line:var(--spot);--xl-fill:color-mix(in srgb,var(--spot) 30%,transparent);background-size:100% 100%,100% 1px}
+a:focus-visible{outline:2px solid var(--spot);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.xlink{transition:none}}
+.go{font-size:12.5px;font-weight:700;color:var(--accent);text-decoration:none;white-space:nowrap}
+.go:hover,.go:focus-visible{text-decoration:underline;text-underline-offset:3px}
+.muted{color:var(--muted)}
+
+/* 1쪽 표지 */
+.mosaic{display:grid;grid-template-columns:1.55fr 1fr;grid-template-rows:1fr 1fr;gap:8px;height:420px}
+.mosaic a{position:relative;display:block;overflow:hidden;border-radius:12px;background:#14132A;color:#fff;text-decoration:none}
+.mosaic a:first-child{grid-row:span 2}
+.mosaic img{width:100%;height:100%;object-fit:cover;display:block}
+.mosaic span{position:absolute;left:12px;bottom:11px;padding:4px 11px;border-radius:999px;background:rgba(27,26,51,.86);font-size:13px;font-weight:700}
+.mosaic a:first-child span{font-size:15px;left:16px;bottom:15px}
+.mosaic a:focus-visible{outline:3px solid var(--spot);outline-offset:2px}
+.idrow{display:grid;grid-template-columns:1fr 150px;gap:30px;align-items:end;margin-top:38px}
+.idrow h1{font-family:Hahmlet,serif;font-weight:800;font-size:64px;line-height:1.05;letter-spacing:-.04em}
+.job{font-size:19px;color:var(--muted);margin-top:8px}
+.belief{font-family:Hahmlet,serif;font-weight:500;font-size:23px;line-height:1.42;letter-spacing:-.02em;margin-top:22px}
+.idrow img{width:150px;height:200px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.value-line{margin-top:30px;padding:16px 20px;border-radius:12px;background:var(--spot-soft);display:flex;gap:14px;align-items:baseline}
+.value-line small{font-size:12.5px;font-weight:700;color:#9A5A0E;white-space:nowrap}
+.value-line p{font-family:Hahmlet,serif;font-weight:500;font-size:17.5px;line-height:1.4}
+.contact{margin-top:22px}
+.row{display:grid;grid-template-columns:112px 1fr;gap:14px;padding:11px 0;border-top:1px solid var(--line)}
+.row>h4{font-size:13px;font-weight:700;color:var(--accent);padding-top:1px}
+.contact .row div{font-size:15.5px}
+.contact a{color:var(--ink)}
+
+/* 2쪽 목록 */
+.facts .row div small,.when2{display:block;font-size:12.5px;color:var(--muted)}
+.chip{display:inline-block;font-size:12.5px;padding:1px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);margin-left:4px}
+.facts .row{padding:8px 0}
+.sub{font-size:13px;font-weight:700;color:var(--accent);margin:16px 0 4px}.sub span{font-weight:400;color:var(--muted);margin-left:6px}
+.plist{border-top:1px solid var(--line)}
+.plist li{display:grid;grid-template-columns:196px 1fr;gap:14px;padding:8px 0;border-bottom:1px solid var(--line)}
+.pn{font-family:Hahmlet,serif;font-weight:700;font-size:15.5px;line-height:1.3}
+.pn small{display:block;font-family:"Noto Sans KR",sans-serif;font-weight:400;font-size:12px;color:var(--muted);margin-top:2px}
+.pd p{font-size:13.2px;line-height:1.5}.pd p span{font-size:12px;color:var(--muted);margin-left:8px}
+.pd .role{color:var(--muted);font-size:12.6px}
+.lower{margin-top:6px}
+.blog li{display:grid;grid-template-columns:78px 1fr;gap:10px;font-size:13.5px;line-height:1.55;padding:2px 0}
+.blog time{font-size:12px;color:var(--muted)}
+.blog span{color:var(--muted)}
+
+/* 3쪽 가치관 지도 */
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.pr{border-radius:12px;background:var(--soft);padding:14px 14px 13px;border-top:3px solid var(--accent)}
+.pr i{font-style:normal;font-family:Hahmlet,serif;font-weight:800;font-size:22px;color:var(--spot);line-height:1}
+.pr b{display:block;font-family:Hahmlet,serif;font-weight:700;font-size:15.5px;line-height:1.36;margin-top:6px}
+.pr p{font-size:12.5px;color:var(--muted);margin-top:5px;line-height:1.5}
+.map{margin-top:16px;border-collapse:collapse;width:100%;table-layout:fixed}
+.map th,.map td{border-top:1px solid var(--line);padding:8px 8px;vertical-align:top;text-align:left}
+.map thead th{border-top:0;font-size:12px;color:var(--muted);font-weight:500;padding-bottom:4px}
+.map thead th i{font-style:normal;font-family:Hahmlet,serif;font-weight:800;color:var(--spot);margin-right:4px}
+.map tbody th{font-family:Hahmlet,serif;font-weight:700;font-size:14px;line-height:1.3}
+.map tbody th small{display:block;font-family:"Noto Sans KR",sans-serif;font-weight:400;font-size:11.5px;color:var(--muted);margin-top:2px}
+.map td{font-size:12.8px;line-height:1.5}
+.map td:empty::after{content:"";display:block;width:14px;height:1px;background:var(--line);margin-top:10px}
+.map td.lead{background:var(--spot-soft);border-radius:0}.map td.lead a{display:block;margin-top:4px;font-size:11.5px;font-weight:700;color:#9A5A0E;text-decoration:none}
+.map-note{margin-top:12px;font-size:12.5px;color:var(--muted)}
+
+/* 4~6쪽 원칙별 사례 */
+.case{margin-top:14px}
+.casebar{display:flex;align-items:baseline;gap:10px;padding:9px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.casebar b{font-family:Hahmlet,serif;font-weight:700;font-size:15.5px}
+.casebar span{font-size:12.5px;color:var(--muted);margin-right:auto}
+.case h3{margin-top:10px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.ba img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:10px;background:#14132A}
+.ba figcaption{margin-top:6px}
+.ba .cap-h{display:flex;align-items:center;gap:8px}
+.pill{display:inline-block;font-size:11.5px;font-weight:700;line-height:18px;padding:0 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--card)}
+.pill.after{background:var(--accent);border-color:var(--accent);color:#fff}
+.when{font-size:12.5px;color:var(--muted)}
+.ba .state{display:block;font-size:13.2px;font-weight:500;line-height:1.45;margin-top:3px}
+.steps{margin-top:12px}
+.steps li{display:grid;grid-template-columns:70px 1fr;gap:12px;padding:6px 0;border-top:1px dashed var(--line);font-size:13.5px;line-height:1.56}
+.steps li:first-child{border-top:0}
+.tag{font-size:12.5px;font-weight:700;padding-top:1px}
+.t-emo{color:#B5650D}.t-bad{color:var(--bad)}.t-des{color:var(--accent)}.t-res{color:var(--good-ink)}.t-next{color:var(--muted)}
+.emo{font-family:Hahmlet,serif;font-weight:500;font-size:16px;line-height:1.45}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
+.stat b{display:block;font-family:Hahmlet,serif;font-weight:700;font-size:19px;line-height:1.2}
+.stat b small{font-family:"Noto Sans KR",sans-serif;font-weight:400;font-size:12px;color:var(--muted)}
+.stat span{display:block;font-size:12px;color:var(--muted);line-height:1.4;margin-top:2px}
+.bars{margin-top:6px;display:grid;gap:3px}
+.bars i{display:block;height:6px;border-radius:0 4px 4px 0;min-width:2px}
+.bars i.b{background:#B9B8CF}.bars i.a{background:var(--accent)}
+.legend{display:flex;gap:14px;font-size:11.5px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:6px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.also{margin-top:14px}
+.also>p{font-size:13px;font-weight:700;color:var(--muted);margin-bottom:8px}
+.also-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mini{border-radius:12px;background:var(--soft);padding:13px 14px;font-size:13px;line-height:1.55}
+.mini h4{font-family:Hahmlet,serif;font-weight:700;font-size:14.5px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.mini h4 small{font-family:"Noto Sans KR",sans-serif;font-weight:400;font-size:11.5px;color:var(--muted)}
+.mini dl{display:grid;grid-template-columns:34px 1fr;gap:4px 8px;margin-top:8px}
+.mini dt{font-size:12px;font-weight:700;padding-top:1px}
+.mini dd{font-size:12.8px}
+.mini img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block;margin-top:9px}
+.flow{display:flex;align-items:stretch;gap:6px;margin-top:9px;font-size:12px;line-height:1.35}
+.flow span{flex:1;padding:7px 8px;border-radius:8px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;text-align:center}
+.flow span.new{border:1.5px solid var(--accent);color:var(--accent);font-weight:700;background:#EEEFFC}
+.flow em{font-style:normal;color:var(--muted);display:flex;align-items:center;font-size:13px}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.choice div{border-radius:10px;padding:10px 12px;border:1px solid var(--line);font-size:12.8px;line-height:1.5}
+.choice div.pick{border:1.5px solid var(--accent);background:#F3F3FD}
+.choice b{display:block;font-size:13.2px;margin-bottom:2px}
+.choice .pill{margin-left:6px;vertical-align:1px}
+
+/* 7쪽 기획 절차 */
+.proc{margin-top:22px;position:relative}
+.proc>li{display:grid;grid-template-columns:34px 210px 1fr;gap:14px;padding:12px 0;border-top:1px solid var(--line);position:relative}
+.proc>li:first-child{border-top:0}
+.num{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-family:Hahmlet,serif;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+.proc>li:not(:last-child) .num::after{content:"";position:absolute;left:14px;top:30px;width:2px;height:calc(100% + 120px);background:var(--line);z-index:-1}
+.proc h4{font-family:Hahmlet,serif;font-weight:700;font-size:16px;line-height:1.35}
+.proc .what{font-size:12.8px;color:var(--muted);margin-top:4px;line-height:1.5}
+.ex{display:grid;gap:6px}
+.ex li{font-size:12.8px;line-height:1.5;padding:7px 10px;border-radius:8px;background:var(--soft)}
+.ex li b{font-family:Hahmlet,serif;font-weight:700;font-size:12.8px;margin-right:6px}
+.proc-note{margin-top:14px;padding:12px 16px;border-radius:12px;border:1px solid var(--line);font-size:13px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.proc-note .tag{margin-right:2px}
+.proc-note em{font-style:normal;color:var(--muted)}
+
+/* 8쪽 AI 협업 환경 (포트폴리오 AI 챕터와 같은 짙은 구역) */
+.page.deep{background:var(--deep);color:var(--on-deep)}
+.deep .top{border-color:#302F52;color:#A4A3C2}.deep .top b{color:var(--on-deep)}
+.deep footer{border-color:#302F52;color:#A4A3C2}
+.deep .kicker{color:#F2AE52}.deep .lead{color:#A4A3C2}
+.deep .xlink{--xl-line:color-mix(in srgb,currentColor 45%,transparent)}
+.deep .go{color:#A3A6FF}
+.chain{margin-top:20px;display:grid;gap:0}
+.stage{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:16px 0}
+.stage+.stage{border-top:1px solid #302F52}
+.stage-h b{display:block;font-family:Hahmlet,serif;font-weight:700;font-size:17px;line-height:1.3}
+.stage-h small{display:block;font-size:12px;color:#A4A3C2;margin-top:3px}
+.stage-h .go{display:inline-block;margin-top:8px}
+.ph{display:grid;gap:7px}
+.ph p{font-size:13.2px;line-height:1.56;padding-left:12px;border-left:2px solid var(--c)}
+.ph p span{display:inline-block;font-size:11.5px;font-weight:700;line-height:18px;padding:0 8px;border-radius:999px;background:var(--c);color:#1B1A33;margin-right:7px;vertical-align:1px}
+.ph .bg{--c:var(--bgph);border-left-style:dashed}.ph .impl{--c:var(--impl)}.ph .res{--c:var(--good)}
+.ph .left{--c:var(--bgph);border-left-style:dashed}
+.handoff{margin:2px 0 2px 166px;font-size:12.2px;color:#F2AE52}
+.handoff b{font-weight:700;margin-right:6px}
+.dstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
+.dstats div{background:rgba(111,211,166,.1);border-radius:10px;padding:10px 12px}
+.dstats b{display:block;font-family:Hahmlet,serif;font-weight:700;font-size:18px;line-height:1.2;color:#fff}
+.dstats b small{font-family:"Noto Sans KR",sans-serif;font-weight:400;font-size:11.5px;color:#C9C8DE;margin-left:4px}
+.dstats span{display:block;font-size:11.5px;color:#C9C8DE;line-height:1.4;margin-top:3px}
+.roles{margin-top:10px;border-top:1px solid #302F52;padding-top:14px}.roles>b{display:block;font-size:12.5px;color:#A4A3C2;margin-bottom:8px}.roles .cols>div{border-radius:10px;border:1px solid #302F52;padding:10px 12px}.roles h5{margin:0 0 3px;font-family:Hahmlet,serif;font-size:14px;color:#fff}.roles p{font-size:12.4px;line-height:1.5;color:#C9C8DE}
+.next-q{margin-top:14px;border-radius:12px;border:1px dashed #4A4970;padding:12px 16px;font-size:13px;line-height:1.55;color:#D9D8EA}
+.next-q b{color:#F2AE52;margin-right:8px}
+
+/* 자기소개서 (cover-letter.html) */
+.cl h2{font-size:24px}
+.qno{font-family:Hahmlet,serif;font-weight:800;font-size:15px;color:var(--spot);margin-right:6px}
+.cl .ans{margin-top:20px;display:grid;gap:16px}
+.cl .ans p{font-size:15.4px;line-height:1.92}
+.related{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);font-size:12.8px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}.related b{color:var(--ink)}
+.cl .diagram{padding:16px 18px}.cl .flow{font-size:12.8px}.cl .box{font-size:13px}
+.cl .ans p .ptag{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:0 8px;line-height:18px;margin-right:6px;vertical-align:1px}
+.diagram{border-radius:12px;background:var(--soft);padding:13px 15px}
+.diagram>b{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:2px}
+.diagram .flow span{background:var(--card)}
+.cols{display:grid;gap:10px}
+.cols.c2{grid-template-columns:1fr 1fr}.cols.c3{grid-template-columns:repeat(3,1fr)}.cols.c4{grid-template-columns:repeat(4,1fr)}
+.box{border-radius:10px;background:var(--card);border:1px solid var(--line);padding:9px 11px;font-size:12.5px;line-height:1.5}
+.box b{display:block;font-size:13px;margin-bottom:2px}
+.box.pick{border:1.5px solid var(--accent)}
+.box.warn{border:1.5px dashed var(--bad)}
+.tree{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;font-size:12.8px;margin-top:6px}
+.tree .q{font-weight:700;padding:6px 10px;border-radius:8px;background:var(--card);border:1px solid var(--line)}
+.tree .a{color:var(--muted)}
+.tree .a b{color:var(--ink);font-weight:500}
+.cl-intro{margin-top:10px;font-size:13px;color:var(--muted)}
+
+@page{size:A4;margin:0}
+@media print{body{background:#fff}.page{margin:0}}
+</style></head><body>
+
+<article class="page" data-title="지원자 정보">
+<div class="top"><b>모호성</b><span>게임 디자이너 이력서</span></div>
+<div class="mosaic">
+<a href="/curtaincall/"><img src="/resume/media/cc-rescue-cover.jpg" alt="외줄에서 떨어진 동료를 끌어올리는 CURTAINCALL 장면"><span>CURTAINCALL</span></a>
+<a href="/octoplug/"><img src="/resume/media/op-hero.jpg" alt="방과 콘센트, 제품을 전선으로 연결한 Octoplug 화면"><span>Octoplug</span></a>
+<a href="/dolleye/"><img src="/resume/media/de-hero.jpg" alt="범퍼가 놓인 DollEye Pinball 보드"><span>DollEye Pinball</span></a>
+</div>
+<div class="idrow"><div><h1>모호성</h1><p class="job">게임 디자이너</p><p class="belief">플레이어 경험을 설계하고,<br>AI로 빠르게 구현합니다.</p></div><img src="/resume/media/67bc978e754061f3.png" alt="모호성 증명사진"></div>
+<div class="value-line"><small>기획 가치관</small><p>기대가 보상으로, 보상이 다음 기대로 이어지게 설계합니다.</p></div>
+<div class="contact">
+<div class="row"><h4>전화번호</h4><div><a class="xlink" href="tel:01051198209">010-5119-8209</a></div></div>
+<div class="row"><h4>이메일</h4><div><a class="xlink" href="mailto:imvagueness@gmail.com">imvagueness@gmail.com</a></div></div>
+<div class="row"><h4>게임 분석 글</h4><div><a class="xlink" href="https://blog.naver.com/kl2598">blog.naver.com/kl2598</a></div></div>
+</div>
+<footer><span>지원자 정보 | 모호성 이력서</span><a href="/resume/short/">mohodu.github.io/resume/short</a><span class="pno"></span></footer>
+</article>
+
+<article class="page facts" id="summary" data-title="경력과 작업 목록">
+<div class="top"><b>모호성</b><span>게임 디자이너 이력서</span></div>
+<p class="kicker">경력과 작업 목록</p>
+<h2>개발에서 시작해, 플레이어 경험을 설계하는 기획으로</h2>
+<div style="margin-top:14px">
+<div class="row"><h4>경력</h4><div><b>웅진씽크빅, Unity 클라이언트 개발</b><small>2023.03~2025.03</small>초중등 영어 스피킹 앱 링고시티의 AI 자유대화 콘텐츠 3종 클라이언트와 프롬프트 개발</div></div>
+<div class="row"><h4>학력</h4><div>연세대학교 미래캠퍼스 국어국문학과<small>2015.03~2022.08 졸업</small></div></div>
+<div class="row"><h4>직무 교육</h4><div>디벨로켓 게임 기획 38기<small>2026.03~2026.12 예정</small>유데미 STARTERS 유니티 개발자 1기 수료<small>2022.06.20~2022.12.23</small></div></div>
+<div class="row"><h4>게임 플레이</h4><div><b>총 106개 게임</b><span class="muted" style="margin-left:10px;font-size:13px">주요 장르</span><span class="chip">RPG</span><span class="chip">로그라이크</span></div></div>
+</div>
+<p class="sub">프로젝트 <span>최신순</span></p>
+<ol class="plist">
+<li><div class="pn"><a class="xlink" href="/curtaincall/">CURTAINCALL</a><small>2026.09~진행 중, 기획자 4인</small></div><div class="pd"><p>친구의 실수를 함께 수습하며 탈출하는 협동 서커스 게임<span>PC, 출시 준비 중</span></p><p class="role">시스템 기획, AI 개발 환경과 형상 관리, 시스템 구현, 개발 PM</p></div></li>
+<li><div class="pn"><a class="xlink" href="/octoplug/">Octoplug</a><small>2026.09, 개인</small></div><div class="pd"><p>한정된 전력 안에서 주민에게 필요한 제품을 연결하는 퍼즐<span>웹 브라우저, itch.io 공개</span></p><p class="role">시스템 기획, UI 구성, AI 협업 환경, 구현과 검증</p></div></li>
+<li><div class="pn"><a class="xlink" href="/dolleye/">DollEye Pinball</a><small>2026.07~08, 3인 팀</small></div><div class="pd"><p>유리눈을 튕겨 저주를 깨는 핀볼 로그라이트<span>웹 브라우저, NHN Next AI Network 2026 사전 과제</span></p><p class="role">시스템 기획, 개발 리드, AI 협업 환경, 통합 QA</p></div></li>
+<li><div class="pn">Rolling Kimbaps<small>2025.05~07, 개인</small></div><div class="pd"><p>달리면서 재료를 골라 주문받은 김밥을 완성하는 런 게임<span>Android</span></p><p class="role">게임 기획, Unity 개발</p></div></li>
+<li><div class="pn">링고시티<small>2023~2025, 웅진씽크빅 실무</small></div><div class="pd"><p>초중등생이 AI NPC와 영어로 대화하는 스피킹 앱<span>2024.10 출시</span></p><p class="role">AI 자유대화 콘텐츠 3종 Unity 클라이언트 단독 개발, 퀘스트형 프롬프트 설계</p></div></li>
+<li><div class="pn">NAMER<small>2023.01~03, 6인 팀</small></div><div class="pd"><p>카드로 사물에 성질을 부여해 길을 만드는 퍼즐<span>Android, Google Play 출시</span></p><p class="role">팀장, 퍼즐 콘셉트 제안, 성질 상호작용 규칙 기획, 개발</p></div></li>
+</ol>
+<div class="lower">
+<div class="row"><h4>기획서</h4><div><a class="xlink" href="/overdrive/"><b>필연의 인과율</b></a><span class="muted" style="font-size:12.5px;margin-left:8px">2026.11</span><br><span style="font-size:13.5px">나 혼자만 레벨업: 어라이즈 오버드라이브, 이보라 신규 전용 무기 기획</span></div></div>
+<div class="row"><h4>게임 분석</h4><ul class="blog">
+<li><time>2026.10.31</time><div><a class="xlink" href="https://blog.naver.com/kl2598/224459682211">Big Walk</a> <span>최소한의 UI로 플레이를 유도하는 방법</span></div></li>
+<li><time>2026.10.10</time><div><a class="xlink" href="https://blog.naver.com/kl2598/224436679466">How to Fish</a> <span>프렌드 슬롭 속 낚시 방법의 생존법</span></div></li>
+<li><time>2026.09.11</time><div><a class="xlink" href="https://blog.naver.com/kl2598/224408770580">신데리아</a> <span>보상은 어떻게 빌드와 플레이 변화를 만드는가</span></div></li>
+<li><time>2026.08.31</time><div>쿠키런 크럼블 UI <a class="xlink" href="https://blog.naver.com/kl2598/224396220815">01 메인 화면</a>, <a class="xlink" href="https://blog.naver.com/kl2598/224396255132">02 화면 이동</a>, <a class="xlink" href="https://blog.naver.com/kl2598/224396266342">03 종합 분석</a></div></li>
+</ul></div>
+</div>
+<footer><span>경력과 작업 목록 | 모호성 이력서</span><a href="/resume/short/">mohodu.github.io/resume/short</a><span class="pno"></span></footer>
+</article>
+
+<article class="page" id="values" data-title="기획 가치관">
+<div class="top"><b>모호성</b><span>게임 디자이너 이력서</span></div>
+<p class="kicker">기획 가치관</p>
+<h2>기대가 보상으로,<br>보상이 다음 기대로 이어지게 설계합니다</h2>
+<p class="lead">플레이어가 선택의 결과를 기대할 수 있고, 예상과 다른 결과가 나와도 이유를 이해할 수 있게 명확한 규칙과 확실한 피드백을 설계합니다. 이 기준을 세 가지 원칙으로 나눠 프로젝트마다 적용해 왔습니다.</p>
+<div class="principles">
+<div class="pr"><i>1</i><b>실수해도 다시 해볼 기회를 남깁니다</b><p>실수의 결과는 살리되, 배울 기회까지 잃지 않게 합니다.</p></div>
+<div class="pr"><i>2</i><b>결과를 읽을 수 있는 규칙을 만듭니다</b><p>예상과 달라도 왜 그렇게 됐는지 보이게 합니다.</p></div>
+<div class="pr"><i>3</i><b>배운 것이 다음 기대로 이어지게 합니다</b><p>익힌 행동과 규칙을 새 상황에서 다시 쓰게 합니다.</p></div>
+</div>
+<table class="map">
+<thead><tr><th style="width:136px">프로젝트</th><th><i>1</i>다시 해볼 기회</th><th><i>2</i>읽을 수 있는 규칙</th><th><i>3</i>다음 기대로</th></tr></thead>
+<tbody>
+<tr><th><a class="xlink" href="/curtaincall/#systems">CURTAINCALL</a><small>2026, 협동</small></th><td class="lead">떨어져도 줄에 매달리고 동료가 끌어올립니다<a href="#value-1">대표 사례로 보기</a></td><td>잃은 팔다리 수만 보고도 나와 동료의 부상 상태를 압니다</td><td>공연에서 익힌 트램펄린과 목마를 대기실과 탈출로에서 다시 씁니다</td></tr>
+<tr><th><a class="xlink" href="/overdrive/">필연의 인과율</a><small>2026, 기획서</small></th><td>장판을 벗어난 보스에게 예비 스택으로 다시 펼칩니다</td><td></td><td class="lead">기존 스킬의 계단식 구조를 끊기지 않게 잇는 무기를 제안했습니다<a href="#value-3">대표 사례로 보기</a></td></tr>
+<tr><th><a class="xlink" href="/octoplug/#systems">Octoplug</a><small>2026, 퍼즐</small></th><td></td><td>설명 창 대신 아이콘과 전기의 흐름으로 작동 상태를 보여 줍니다</td><td>주민의 요구가 다음 연결과 집의 확장으로 이어집니다</td></tr>
+<tr><th><a class="xlink" href="/dolleye/#systems">DollEye Pinball</a><small>2026, 핀볼</small></th><td>플리퍼로 공을 살리면 콤보 시간 3초를 다시 채웁니다</td><td class="lead">범퍼는 공이 지나간 뒤 예고를 거쳐 돌아옵니다<a href="#value-2">대표 사례로 보기</a></td><td>새로 맞힌 범퍼만 콤보로 세어 다음에 노릴 곳을 고르게 합니다</td></tr>
+<tr><th>Rolling Kimbaps<small>2025, 런 게임</small></th><td>원치 않는 재료를 점프로 피할 수 있게 배치합니다</td><td></td><td>주문과 보유 재료에 맞춰 다음 재료를 공급합니다</td></tr>
+<tr><th>링고시티<small>2023~2025, 실무</small></th><td>오답 뒤 원래 질문을 다시 들려줍니다</td><td>NPC가 답한 뒤 무엇에 다시 답할 차례인지 알 수 있게 합니다</td><td></td></tr>
+<tr><th>NAMER<small>2023, 퍼즐</small></th><td></td><td>주변을 바꾸는 성질부터 작용하는 처리 순서를 정했습니다</td><td>한 퍼즐에서 배운 규칙으로 다음 수를 예상하게 합니다</td></tr>
+</tbody></table>
+<p class="map-note">색으로 표시한 칸은 이어지는 세 쪽의 대표 사례입니다. 프로젝트 이름을 누르면 해당 포트폴리오로 이동합니다.</p>
+<footer><span>기획 가치관 | 모호성 이력서</span><a href="/resume/short/">mohodu.github.io/resume/short</a><span class="pno"></span></footer>
+</article>
+
+<article class="page" id="value-1" data-title="가치관 1">
+<div class="top"><b>모호성</b><span>게임 디자이너 이력서</span></div>
+<p class="kicker">기획 가치관 1</p>
+<h2>실수해도 다시 해볼 기회를 남깁니다</h2>
+<section class="case">
+<div class="casebar"><b>CURTAINCALL</b><span>부상과 구조, 2~4인 협동 서커스</span><a class="go" href="/curtaincall/#systems">포트폴리오에서 보기 →</a></div>
+<h3>재밌는 사고가 되려면, 실수에도 기회가 있어야 합니다</h3>
+<div class="ba">
+<figure><img src="/resume/media/cc-fall-m1.jpg" alt="외줄에서 떨어진 단원이 바로 탈락하는 마일스톤 1 화면"><figcaption><span class="cap-h"><span class="pill">Before</span><span class="when">마일스톤 1 (버전 0.1.0)</span></span><span class="state">떨어지면 그 공연에서 바로 탈락</span></figcaption></figure>
+<figure><img src="/resume/media/cc-rescue-m3.jpg" alt="줄에 매달린 동료를 끌어올리는 마일스톤 3 화면"><figcaption><span class="cap-h"><span class="pill after">After</span><span class="when">마일스톤 3 (버전 0.8.1)</span></span><span class="state">균형을 잃어도 줄에 매달리고, 동료가 끌어올린다</span></figcaption></figure>
+</div>
+<ol class="steps">
+<li><span class="tag t-emo">기대 감정</span><p class="emo">떨어져도 끝이 아니다, 친구가 끌어올려 줄 거야</p></li>
+<li><span class="tag t-bad">문제</span><p>균형을 잃는 순간 외줄 아래로 떨어져 그 공연에서 바로 탈락했습니다. 조작을 익히기도 전에 기회를 잃었고, 기록된 공연 10회는 모두 실패했습니다.</p></li>
+<li><span class="tag t-des">설계</span><p>실수로 인한 위험은 살리되, 수습할 기회를 두었습니다. 균형을 잃으면 줄에 매달려 도움을 청하고 동료가 끌어올릴 수 있습니다. 지면에 떨어져도 팔다리 부상에 그쳐 공연을 이어 갑니다.</p></li>
+<li><span class="tag t-res">결과</span><div><div class="stats">
+<div class="stat"><b>8/12 <small>이전 0/11</small></b><span>부상 뒤에도 공연에 기여했다</span><div class="bars"><i class="b" style="width:0%"></i><i class="a" style="width:67%"></i></div></div>
+<div class="stat"><b>9/12 <small>이전 4/12</small></b><span>팀원의 사고가 재미있었다</span><div class="bars"><i class="b" style="width:33%"></i><i class="a" style="width:75%"></i></div></div>
+<div class="stat"><b>6/15 <small>이전 0/10</small></b><span>공연 성공</span><div class="bars"><i class="b" style="width:0%"></i><i class="a" style="width:40%"></i></div></div>
+</div><div class="legend"><span><i style="background:#B9B8CF"></i>마일스톤 1</span><span><i style="background:var(--accent)"></i>마일스톤 2</span></div></div></li>
+</ol>
+</section>
+<section class="also"><p>같은 원칙을 적용한 다른 프로젝트</p><div class="also-grid">
+<div class="mini"><h4>링고시티<small>웅진씽크빅 실무</small></h4><dl><dt class="t-bad">문제</dt><dd>한 번 틀린 아이가 NPC의 반응을 듣고 나면 무엇에 다시 답해야 할지 놓쳤습니다.</dd><dt class="t-des">설계</dt><dd>NPC가 반응한 뒤 원래 질문을 다시 들려주는 프로토타입을 제안했습니다.</dd><dt class="t-res">결과</dt><dd>팀이 반영했고, 다음 테스트에서 아이들은 대화가 전보다 쉽고 재미있어졌다고 했습니다.</dd></dl>
+<div class="flow"><span>NPC 반응</span><em>→</em><span class="new">원래 질문 다시 듣기</span><em>→</em><span>다시 답하기</span></div></div>
+<div class="mini"><h4>Rolling Kimbaps<small>개인 프로젝트</small></h4><dl><dt class="t-bad">문제</dt><dd>원하는 재료로 점프해도 같은 궤적에 놓인 다른 재료까지 집었습니다.</dd><dt class="t-des">설계</dt><dd>이동 속도에 맞춰 재료 사이 간격을 조절하고 한 열에 한 개만 놓았습니다.</dd><dt class="t-res">결과</dt><dd>전후 각 10회 테스트에서 원치 않는 재료를 함께 집은 횟수가 한 판 평균 약 8회에서 2회로 줄었습니다.</dd></dl></div>
+</div></section>
+<footer><span>기획 가치관 1 | 모호성 이력서</span><a href="/resume/short/">mohodu.github.io/resume/short</a><span class="pno"></span></footer>
+</article>
+
+<article class="page" id="value-2" data-title="가치관 2">
+<div class="top"><b>모호성</b><span>게임 디자이너 이력서</span></div>
+<p class="kicker">기획 가치관 2</p>
+<h2>결과를 읽을 수 있는 규칙을 만듭니다</h2>
+<section class="case">
+<div class="casebar"><b>DollEye Pinball</b><span>범퍼 안전 복구, 핀볼 로그라이트</span><a class="go" href="/dolleye/#systems">포트폴리오에서 보기 →</a></div>
+<h3>공이 지나갈 자리에서는 범퍼가 기다립니다</h3>
+<div class="ba">
+<figure><img src="/resume/media/de-respawn-off.jpg" alt="흐려진 범퍼 자리를 공이 지나는 순간 범퍼가 다시 생기는 장면"><figcaption><span class="cap-h"><span class="pill">Before</span><span class="when">안전 검사를 끈 재현</span></span><span class="state">복구 시간이 끝나면 바로 다시 생기는 범퍼</span></figcaption></figure>
+<figure><img src="/resume/media/de-respawn-on.jpg" alt="공이 지나간 뒤 범퍼가 예고를 거쳐 돌아오는 장면"><figcaption><span class="cap-h"><span class="pill after">After</span><span class="when">완성 코드, 같은 장면</span></span><span class="state">공이 지나간 뒤 예고를 거쳐 돌아오는 범퍼</span></figcaption></figure>
+</div>
+<ol class="steps">
+<li><span class="tag t-emo">기대 감정</span><p class="emo">범퍼가 돌아와도, 내가 읽은 공의 길은 그대로야</p></li>
+<li><span class="tag t-bad">문제</span><p>범퍼에 내구도를 넣어 경로가 매번 달라지게 했습니다. 그런데 복구 순간 공이 그 자리에 있으면 범퍼 안에 끼이거나 갑자기 튕겨 나갔습니다. 플레이어가 방금 읽은 경로가 예고 없이 깨지는 순간입니다.</p></li>
+<li><span class="tag t-des">설계</span><div><p>공이 예측과 다르게 튀는 것은 재미지만, 그 변수는 궤적만 봐도 앞뒤 과정이 읽혀야 한다고 판단했습니다. 네 가지 상황을 범퍼는 공의 경로에서 벗어난 뒤 예고를 거쳐 복구된다는 규칙 하나로 묶었습니다.</p>
+<div class="choice"><div><b>공을 반사 위치로 옮긴다</b>공이 순간 이동해 궤적이 끊기고, 경로가 왜 바뀌었는지 읽을 수 없습니다.</div><div class="pick"><b>범퍼가 기다린다<span class="pill after">선택</span></b>공은 읽은 경로 그대로 지나가고, 범퍼는 0.4초 예고 뒤 돌아옵니다.</div></div></div></li>
+<li><span class="tag t-res">결과</span><p>적용한 뒤로 범퍼에 공이 끼이는 현상을 다시 겪지 않았습니다. 파괴된 범퍼는 흐려진 채 공을 통과시키고, 돌아올 때는 예고를 먼저 보여 줍니다.</p></li>
+</ol>
+</section>
+<section class="also"><p>같은 원칙을 적용한 다른 프로젝트</p><div class="also-grid">
+<div class="mini"><h4>NAMER<small>6인 팀, 팀장</small></h4><dl><dt class="t-bad">문제</dt><dd>모든 성질에 우선순위를 매기자 두 사물이 만날 때 네 숫자가 붙어 첫 반응을 예상하기 어려웠습니다.</dd><dt class="t-des">설계</dt><dd>성질을 주변 사물을 바꾸는 성질과 자신이 바뀌는 성질로 나누고, 연쇄를 일으키는 쪽부터 순서를 정하자고 제안했습니다.</dd><dt class="t-res">결과</dt><dd>두 방식을 팀원과 직접 플레이해 비교하고 두 번째 방식으로 의견을 모았습니다.</dd></dl></div>
+<div class="mini"><h4><a class="xlink" href="/octoplug/#systems">Octoplug</a><small>개인 프로젝트</small></h4><dl><dt class="t-bad">문제</dt><dd>가이드를 위한 설명 창이 가장 중요한 배선 상황을 가렸습니다.</dd><dt class="t-des">설계</dt><dd>제품은 아이콘으로, 작동은 전선에 흐르는 전기로 보여 주고 전력과 주민 요구는 위아래로 나눴습니다.</dd></dl></div>
+</div></section>
+<footer><span>기획 가치관 2 | 모호성 이력서</span><a href="/resume/short/">mohodu.github.io/resume/short</a><span class="pno"></span></footer>
+</article>
+
+<article class="page" id="value-3" data-title="가치관 3">
+<div class="top"><b>모호성</b><span>게임 디자이너 이력서</span></div>
+<p class="kicker">기획 가치관 3</p>
+<h2>배운 것이 다음 기대로 이어지게 합니다</h2>
+<section class="case">
+<div class="casebar"><b>필연의 인과율</b><span>나 혼자만 레벨업: 어라이즈 오버드라이브, 신규 전용 무기 기획</span><a class="go" href="/overdrive/">기획서에서 보기 →</a></div>
+<h3>보스가 움직여도 소환의 흐름이 끊기지 않게 했습니다</h3>
+<div class="ba" style="grid-template-columns:1fr 1.1fr;align-items:center">
+<figure><img src="/resume/media/od-route-golem.jpg" alt="봉인부진 장판을 벗어나는 골렘"><figcaption><span class="state">보스가 '봉인부진' 장판을 벗어나면 가속이 끊깁니다</span></figcaption></figure>
+<div class="diagram"><b>이보라의 계단식 스킬 구조</b>
+<div class="flow" style="flex-wrap:wrap"><span>'봉인부진' 적중</span><em>→</em><span>'환수부' 가속</span><em>→</em><span>소환 누적</span></div>
+<div class="flow"><span>'두목시니' 소환</span><em>→</em><span>'오버 드라이브' 게이지</span></div>
+<div class="flow"><span class="new">예비 스택으로 도착 위치에 다시 펼침</span></div></div>
+</div>
+<ol class="steps">
+<li><span class="tag t-emo">관찰</span><p>'작열의 라반 스토너' 전투 영상에서 '봉인부진'을 쓴 전투도 네 번째 '환수부'가 8.4초 앞당겨지는 데 그쳤습니다. 이론상 45초를 줄일 수 있지만 보스의 이동이 잦았습니다.</p></li>
+<li><span class="tag t-bad">문제</span><p>'환수부'를 가속하는 유일한 수단이 한 번 펼치는 장판이라, 적이 벗어나면 소환과 '오버 드라이브'의 회전이 함께 멈춥니다.</p></li>
+<li><span class="tag t-des">제안</span><p>'봉인부진'을 두 번 펼치는 스택형으로 바꾸고, '두목시니'를 부르면 1스택을 돌려줍니다. 보스가 이동해도 도착 지점에 다시 펼쳐 가속을 잇습니다.</p></li>
+<li><span class="tag t-res">기대 효과</span><p>제안 사양으로 계산하면 보스가 4초에 이탈했을 때 다음 '환수부'까지 26초에서 20초로 줄어듭니다. 소환을 직접 이끌고 싶은 플레이어에게 색다른 선택지가 됩니다.</p></li>
+</ol>
+</section>
+<section class="also"><p>같은 원칙을 적용한 다른 프로젝트</p><div class="also-grid" style="grid-template-columns:1.25fr 1fr">
+<div class="mini"><h4><a class="xlink" href="/curtaincall/#systems">CURTAINCALL</a><small>공간을 잇는 기믹과 게임 흐름</small></h4><dl><dt class="t-emo" style="grid-column:1/-1">기대 감정</dt><dd style="grid-column:1/-1" class="emo" >공연에서 써 본 방법인데, 여기서도 해볼 수 있지 않을까?</dd><dt class="t-des">설계</dt><dd>공연에서 익힌 트램펄린과 목마를 대기실 탐색과 탈출로에서 다시 쓰게 했습니다. 리허설에서 사용법을 익히고, 연습실에서 자유롭게 연습합니다.</dd></dl></div>
+<div class="mini"><img src="/resume/media/cc-escape-trampoline.jpg" alt="탈출로에서 트램펄린으로 높은 발판에 오르는 장면" style="margin-top:0"><p style="margin-top:8px;font-size:12.5px;color:var(--muted)">탈출로에서도 공연의 트램펄린으로 높은 발판에 오릅니다.</p></div>
+</div></section>
+<footer><span>기획 가치관 3 | 모호성 이력서</span><a href="/resume/short/">mohodu.github.io/resume/short</a><span class="pno"></span></footer>
+</article>
+
+<article class="page" id="process" data-title="기획 절차">
+<div class="top"><b>모호성</b><span>게임 디자이너 이력서</span></div>
+<p class="kicker">기획 절차</p>
+<h2>기대 감정에서 시작해, 플레이로 확인하고<br>다음 판단으로 잇습니다</h2>
+<p class="lead">어떤 프로젝트에서도 같은 순서로 문제를 다룹니다. 포트폴리오의 사례도 이 순서로 정리했습니다.</p>
+<ol class="proc">
+<li><span class="num">1</span><div><h4>기대 감정을 먼저 정합니다</h4><p class="what">플레이어가 그 순간 무엇을 느껴야 하는지 한 문장으로 정하고, 모든 판단의 기준으로 씁니다.</p></div><ul class="ex"><li><b>CURTAINCALL</b>대기실 추격: 조금만 더 둘러볼까? 시간이 없는데 돌아갈까?</li><li><b>Octoplug</b>내가 만든 연결이 원활히 작동하는 모습을 보며 느끼는 성취감</li></ul></li>
+<li><span class="num">2</span><div><h4>경험이 끊긴 곳을 찾습니다</h4><p class="what">로그와 설문, 직접 플레이로 의도와 다르게 흘러간 지점을 찾습니다.</p></div><ul class="ex"><li><b>CURTAINCALL</b>동선 로그를 탈출로 평면도에 시각화하고, 12명 중 7명이 다음 목표나 길을 알기 어려웠다고 답한 설문과 함께 봤습니다.</li><li><b>링고시티</b>한 번 틀린 아이들이 연이어 틀리는 로그를 보고 학습자 입장에서 대화를 재현했습니다.</li></ul></li>
+<li><span class="num">3</span><div><h4>원인을 나눠 하나씩 확인합니다</h4><p class="what">가능한 원인을 질문으로 나누고, 하나씩 바꿔 보며 해결책을 좁힙니다.</p></div><ul class="ex"><li><b>Rolling Kimbaps</b>피할 대상이 보이는가, 점프로 피할 수 있는가로 나눠 UI 가림과 재료 배치를 차례로 확인했습니다.</li><li><b>Octoplug</b>연결이 안 된다는 응답을 공유벽 앞뒤의 접근 경로와 새 방의 제품 위치로 좁혔습니다.</li></ul></li>
+<li><span class="num">4</span><div><h4>후보를 플레이로 비교해 정합니다</h4><p class="what">말로 정하지 않고, 후보 규칙을 직접 플레이해 기대 감정에 더 맞는 쪽을 팀과 고릅니다.</p></div><ul class="ex"><li><b>NAMER</b>두 우선순위 방식을 팀원과 플레이해 연쇄를 예측하기 쉬운 쪽으로 정했습니다.</li><li><b>DollEye Pinball</b>공을 옮길지 범퍼가 기다릴지, 궤적이 읽히는지를 기준으로 골랐습니다.</li></ul></li>
+<li><span class="num">5</span><div><h4>결과에서 다음 판단을 잇습니다</h4><p class="what">결과를 보고 핵심 재미를 다시 정하거나, 남은 문제를 다음 조사로 넘깁니다.</p></div><ul class="ex"><li><b>CURTAINCALL</b>마일스톤 1 회고에서 핵심 재미를 공연으로 고정하자는 제안이 팀 결정이 됐고, 별도 리허설을 도입한 뒤 리허설에서만 20분 넘게 연습한 팀도 있었습니다.</li><li><b>필연의 인과율</b>측정한 소환 시점의 차이를 근거로 무기의 고유 효과를 정했습니다.</li></ul></li>
+</ol>
+<div class="proc-note"><span class="tag t-emo">기대 감정</span><em>→</em><span class="tag t-bad">문제</span><em>→</em><span class="tag t-des">설계</span><em>→</em><span class="tag t-res">결과</span><em>→</em><span class="tag t-next">다음 판단</span><span class="muted" style="margin-left:auto">포트폴리오 사례의 읽는 순서</span></div>
+<footer><span>기획 절차 | 모호성 이력서</span><a href="/resume/short/">mohodu.github.io/resume/short</a><span class="pno"></span></footer>
+</article>
+
+<article class="page deep" id="ai-env" data-title="AI 협업 환경">
+<div class="top"><b>모호성</b><span>게임 디자이너 이력서</span></div>
+<p class="kicker">AI 협업 환경</p>
+<h2>프로젝트마다 남은 문제를,<br>다음 프로젝트의 작업 규칙으로 고쳐 왔습니다</h2>
+<p class="lead">AI는 구현과 검사를 맡고, 사람은 기획 의도와 재미를 판단하는 환경을 세 프로젝트에 걸쳐 다듬었습니다.</p>
+<div class="chain">
+<div class="stage"><div class="stage-h"><b>DollEye Pinball</b><small>2026.07~08, 3인 팀</small><a class="go" href="/dolleye/#ai">AI 활용 보기 →</a></div><div class="ph">
+<p class="bg"><span>배경</span>첫 웨이브 목업을 통째로 맡기자 플리퍼가 반대로 움직였고, 여러 기능이 한꺼번에 바뀌어 어디서 틀렸는지 찾기 어려웠습니다.</p>
+<p class="impl"><span>구현</span>공, 플리퍼, 범퍼를 객체마다 브랜치와 테스트 씬으로 나눴습니다. 규칙은 AI의 자동 검사로, 조작감은 담당자의 직접 플레이로 확인한 뒤 한 곳에서 합쳤습니다.</p>
+<p class="res"><span>결과</span>문제가 생기면 해당 객체의 테스트 씬에서 먼저 재현해 원인의 범위를 좁혔습니다.</p>
+<p class="left"><span>남은 문제</span>작업 맥락은 대화에만 남고, 브랜치와 작업 폴더는 손으로 관리했습니다.</p></div></div>
+<p class="handoff"><b>다음 프로젝트로 넘긴 과제</b>작업 맥락을 대화 밖, 저장소 안으로</p>
+<div class="stage"><div class="stage-h"><b>Octoplug</b><small>2026.09, 개인</small><a class="go" href="/octoplug/#ai">AI 활용 보기 →</a></div><div class="ph">
+<p class="impl"><span>구현</span>작업마다 Task 폴더를 만들어 목표, 계획, 할 일, 인수인계, 기록을 남기고, 새 대화는 이 문서를 읽고 이어 가게 했습니다. 지난 기록은 history로 분리하는 요약 규칙도 더했습니다.</p>
+<p class="res"><span>결과</span>후반 Task 문서는 5~11KB 수준으로 정리됐습니다.</p>
+<p class="left"><span>남은 문제</span>요구가 한 Task에 계속 쌓여 기본 네 문서만 약 76KB인 Task가 있었고, 정책마다 기본으로 읽는 범위가 달랐습니다. 여러 모델 사이에 작업을 넘기는 비용도 컸습니다.</p></div></div>
+<p class="handoff"><b>다음 프로젝트로 넘긴 과제</b>작은 작업 단위, 읽을 범위의 기준, 팀의 인수인계</p>
+<div class="stage"><div class="stage-h"><b>CURTAINCALL</b><small>2026.09~, 기획자 4인</small><a class="go" href="/curtaincall/#ai">AI 활용 보기 →</a></div><div class="ph">
+<p class="impl"><span>구현</span>정보를 공통, 엔진, 프로젝트 세 층으로 나누고 문서마다 줄 수 상한을 두었습니다. Git을 몰라도 되도록 저장해줘, 제출해줘 같은 지시어를 Skill로 연결했고, 승인이 PM에게 몰리자 결정을 작업자와 AI에게 넘기고 병합 전 검증만 남겼습니다.</p>
+<div class="dstats"><div><b>약 6.7만 줄</b><span>쌓인 기록 중 작업을 시작할 때 읽는 양은 최대 260줄</span></div><div><b>184건</b><span>Git과 코드에 익숙하지 않던 팀원 세 명이 직접 올린 PR</span></div><div><b>1 → 54개</b><span>결정 위임 전후, 팀원이 직접 만든 Task</span></div></div></div></div>
+</div>
+<div class="roles"><b>CURTAINCALL에서 나눈 사람과 AI의 역할</b><div class="cols c3"><div><h5>작업자</h5><p>기획 의도를 전하고 플레이로 재미를 판단합니다. 브랜치 병합은 직접 하지 않습니다.</p></div><div><h5>AI</h5><p>구현과 검사, PR 작성을 맡습니다. 게임 규칙과 디자인은 결정하지 않습니다.</p></div><div><h5>개발 PM</h5><p>병합과 충돌 해결, 버전 빌드를 맡습니다. 다른 사람 기획의 최종 결정은 내리지 않습니다.</p></div></div></div>
+<div class="next-q"><b>다음 시도</b>모델마다 잘하는 일을 나눠 맡기고, 한 모델의 결과를 다음 모델의 작업으로 잇는 방식을 더 시도하려 합니다. 사람이 중간 결과에서 무엇을 확정할지도 함께 설계합니다.</div>
+<footer><span>AI 협업 환경 | 모호성 이력서</span><a href="/resume/short/">mohodu.github.io/resume/short</a><span class="pno"></span></footer>
+</article>
+
+
+<script>(()=>{const pages=[...document.querySelectorAll('article.page')],n=String(pages.length).padStart(2,'0');pages.forEach((p,i)=>{const o=p.querySelector('.pno');if(o)o.textContent=String(i+1).padStart(2,'0')+' / '+n})})();</script>
+<a class="resume-download" href="/resume/short/pdf/latest.pdf" download="MoHoSeong-resume-short-A12.pdf">PDF 다운로드 ↓</a><style>.resume-download{position:fixed;right:16px;bottom:16px;z-index:100;background:#191f28;color:#fff!important;padding:10px 16px;border-radius:8px;box-shadow:0 3px 20px #0003;font:600 14px/1.2 Pr,sans-serif;text-decoration:none}@media print{.resume-download{display:none}}</style><script>(()=>{const W=794;function fit(){const z=Math.min(1,(document.documentElement.clientWidth-16)/W);document.querySelectorAll(".page").forEach(p=>p.style.zoom=z<1?String(z):"")}document.querySelectorAll('a[href^="http"]').forEach(a=>{a.target="_blank";a.rel="noopener noreferrer"});fit();addEventListener("resize",fit)})();</script></body></html>
