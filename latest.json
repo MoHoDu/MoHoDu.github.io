@@ -1,7 +1,7 @@
 {
   "resume": {
-    "version": "A12",
-    "pages": 14,
+    "version": "A13",
+    "pages": 39,
     "document": "resume/document.html"
   },
   "curtaincall": {
@@ -40,8 +40,8 @@
     "document": "overdrive/index.html?print=1"
   },
   "resume/short": {
-    "version": "A12",
-    "pages": 8,
+    "version": "A13",
+    "pages": 33,
     "document": "resume/short/document.html"
   }
 }
