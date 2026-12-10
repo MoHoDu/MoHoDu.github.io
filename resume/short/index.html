@@ -332,6 +332,13 @@ body{margin:0} a{color:#1B1A33} a:hover{color:#4A4FC4} button,a{font-family:inhe
 .clp .related{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;margin:0;padding-top:calc(var(--s) * 14px);border-top:1px solid #D6D6E6;font-size:max(13px,calc(var(--s) * 14px));color:#5B5A77}
 .clp .related b{color:#1B1A33}
 .clp .xlink{color:inherit;text-decoration:underline;text-decoration-color:#C9C8DA;text-underline-offset:4px}.clp .xlink:hover,.clp .xlink:focus-visible{background:#F7E2C4;text-decoration-color:#E8932A}
+.clp .cllead{margin:0;font-family:'Hahmlet',serif;font-weight:700;font-size:max(17px,calc(var(--s) * 22px));line-height:1.45;letter-spacing:-.01em;color:#1B1A33;word-break:keep-all}
+.clp .clcards{display:grid;gap:calc(var(--s) * 12px)} .clp .clcards.k2{grid-template-columns:repeat(2,minmax(0,1fr))} .clp .clcards.k3{grid-template-columns:repeat(3,minmax(0,1fr))} .clp .clcards.k4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.clp .clcard{display:flex;flex-direction:column;gap:calc(var(--s) * 7px);padding:calc(var(--s) * 15px) calc(var(--s) * 16px);border:1.5px solid #D6D6E6;border-radius:16px;background:#FFFFFF}
+.clp .clcard .ptag{align-self:flex-start;margin:0} .clp .clcard>b{font-size:max(14.5px,calc(var(--s) * 16.5px));line-height:1.4;color:#1B1A33;word-break:keep-all}
+.clp .clcard>p{margin:0;font-size:max(13px,calc(var(--s) * 14.5px));line-height:1.7;color:#3D3C5A;word-break:keep-all}
+.clp .clcard.slot{border-color:#4A4FC4;background:#EEEFFB}
+@media (max-width:820px){.clp .clcards.k2,.clp .clcards.k3,.clp .clcards.k4{grid-template-columns:1fr}}
 .clp .ld{margin-top:18px;font-size:13px;font-weight:600;letter-spacing:.04em}
 @media (max-width:820px){.clp .c4{grid-template-columns:repeat(2,minmax(0,1fr))} .clp .c2{grid-template-columns:1fr} .clp .flow{flex-wrap:wrap} .clp .flow span{flex:1 1 40%} .clp .flow em{display:none} .clp .ans>p{text-align:left}}
 /* 관련 페이지 */
@@ -632,7 +639,7 @@ body{margin:0} a{color:#1B1A33} a:hover{color:#4A4FC4} button,a{font-family:inhe
 <svg class="h-svg h-cabs"><path class="h-cab" d=""></path><path class="h-cab y" d=""></path></svg>
 <a class="h-a h-boss h-lk" data-p="doll" href="https://mohodu.github.io/dolleye/" target="_blank" rel="noopener" aria-label="DollEye Pinball 포트폴리오 열기"><span class="spr" style="background-image:url(/resume/sprites/bear.webp)"></span></a>
 <a class="h-a h-plug h-lk" data-p="oct" href="https://mohodu.github.io/octoplug/" target="_blank" rel="noopener" aria-label="Octoplug 포트폴리오 열기"><svg viewBox="0 0 18 18"><rect class="hd-sq" x="1" y="1" width="16" height="16" rx="2.4" fill="#454A46"></rect><circle class="hd-ci" cx="9" cy="9" r="6.6" fill="#454A46"></circle></svg></a>
-<span class="h-out" aria-hidden="true"><svg viewBox="0 0 84 28"><path d="M83 14 H140" stroke="#46432F" stroke-width="5" stroke-linecap="round"></path><rect x="1.2" y="1.2" width="81.6" height="25.6" rx="8" fill="#D9D9D6" stroke="#7A857D" stroke-width="2.4"></rect><circle cx="18" cy="14" r="7.6" fill="#F2F4EF" stroke="#7A857D" stroke-width="1.4"></circle><rect class="sl" x="14.4" y="10.6" width="1.8" height="5" rx=".9" fill="#7A857D"></rect><rect class="sl" x="19.8" y="10.6" width="1.8" height="5" rx=".9" fill="#7A857D"></rect><circle cx="42" cy="14" r="7.6" fill="#F2F4EF" stroke="#7A857D" stroke-width="1.4"></circle><rect class="sl" x="38.4" y="10.6" width="1.8" height="5" rx=".9" fill="#7A857D"></rect><rect class="sl" x="43.8" y="10.6" width="1.8" height="5" rx=".9" fill="#7A857D"></rect><circle cx="66" cy="14" r="7.6" fill="#F2F4EF" stroke="#7A857D" stroke-width="1.4"></circle><rect class="sl" x="62.4" y="10.6" width="1.8" height="5" rx=".9" fill="#7A857D"></rect><rect class="sl" x="67.8" y="10.6" width="1.8" height="5" rx=".9" fill="#7A857D"></rect><circle class="sl" cx="76.5" cy="7" r="1.8" fill="#7A857D"></circle></svg></span>
+<a class="h-out h-lk" data-p="oct" href="https://mohodu.github.io/octoplug/" target="_blank" rel="noopener" aria-label="Octoplug 포트폴리오 열기"><svg viewBox="0 0 84 28"><path d="M83 14 H140" stroke="#46432F" stroke-width="5" stroke-linecap="round"></path><rect x="1.2" y="1.2" width="81.6" height="25.6" rx="8" fill="#D9D9D6" stroke="#7A857D" stroke-width="2.4"></rect><circle cx="18" cy="14" r="7.6" fill="#F2F4EF" stroke="#7A857D" stroke-width="1.4"></circle><rect class="sl" x="14.4" y="10.6" width="1.8" height="5" rx=".9" fill="#7A857D"></rect><rect class="sl" x="19.8" y="10.6" width="1.8" height="5" rx=".9" fill="#7A857D"></rect><circle cx="42" cy="14" r="7.6" fill="#F2F4EF" stroke="#7A857D" stroke-width="1.4"></circle><rect class="sl" x="38.4" y="10.6" width="1.8" height="5" rx=".9" fill="#7A857D"></rect><rect class="sl" x="43.8" y="10.6" width="1.8" height="5" rx=".9" fill="#7A857D"></rect><circle cx="66" cy="14" r="7.6" fill="#F2F4EF" stroke="#7A857D" stroke-width="1.4"></circle><rect class="sl" x="62.4" y="10.6" width="1.8" height="5" rx=".9" fill="#7A857D"></rect><rect class="sl" x="67.8" y="10.6" width="1.8" height="5" rx=".9" fill="#7A857D"></rect><circle class="sl" cx="76.5" cy="7" r="1.8" fill="#7A857D"></circle></svg></a>
 <div class="h-a h-kim" style="background-image:url(/resume/sprites/kimbap.webp)"></div>
 <a class="h-a h-eye h-lk" style="background-image:url(/resume/sprites/marble.webp)" data-p="doll" href="https://mohodu.github.io/dolleye/" target="_blank" rel="noopener" aria-label="DollEye Pinball 포트폴리오 열기"></a>
 <span class="h-ring"></span>
@@ -648,7 +655,7 @@ body{margin:0} a{color:#1B1A33} a:hover{color:#4A4FC4} button,a{font-family:inhe
 </section>
 
 <section id="profile" class="pg ly crp {{rv1}}" data-ch="0" data-mo="line">
-<div class="lt"><p class="ey"><b>01</b>자기 소개</p>
+<div class="lt"><p class="ey"><b>01</b>프로필</p>
 <figure class="card"><span class="cb" aria-hidden="true"></span><span class="cin"><figcaption class="role">게임 디자인</figcaption><img class="ph" src="/resume/prof.jpg" alt="모호성 프로필 사진"><span class="nm">모호성</span></span></figure>
 </div>
 <div class="rt">
@@ -1590,7 +1597,7 @@ class Component extends DCLogic {
     // 하단 목차는 큰 탭 4개. 세부 목차는 쪽으로 나뉜다
     // 자기소개서를 붙인 이력서는 다섯 번째 목차를 더한다. 띠의 길과 캐릭터 이동도 다섯 칸 배치를 쓴다(사용자 결정 2026-12-10)
     const five = !!(this.sc && this.sc.querySelector(':scope>section[data-ch="4"]'));
-    const names = ['자기 소개', '작업 방식', '프로젝트', '포트폴리오 및 결과물'].concat(five ? ['자기소개서'] : []);
+    const names = ['프로필', '작업 방식', '프로젝트', '포트폴리오 및 결과물'].concat(five ? ['자기소개서'] : []);
     const motif = this.state.m || 'line';
     const last = names.length - 1;
     const xsAll = five ? ['10%', '30%', '50%', '70%', '90%'] : ['14%', '38%', '62%', '86%'];

@@ -332,6 +332,13 @@ body{margin:0} a{color:#1B1A33} a:hover{color:#4A4FC4} button,a{font-family:inhe
 .clp .related{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;margin:0;padding-top:calc(var(--s) * 14px);border-top:1px solid #D6D6E6;font-size:max(13px,calc(var(--s) * 14px));color:#5B5A77}
 .clp .related b{color:#1B1A33}
 .clp .xlink{color:inherit;text-decoration:underline;text-decoration-color:#C9C8DA;text-underline-offset:4px}.clp .xlink:hover,.clp .xlink:focus-visible{background:#F7E2C4;text-decoration-color:#E8932A}
+.clp .cllead{margin:0;font-family:'Hahmlet',serif;font-weight:700;font-size:max(17px,calc(var(--s) * 22px));line-height:1.45;letter-spacing:-.01em;color:#1B1A33;word-break:keep-all}
+.clp .clcards{display:grid;gap:calc(var(--s) * 12px)} .clp .clcards.k2{grid-template-columns:repeat(2,minmax(0,1fr))} .clp .clcards.k3{grid-template-columns:repeat(3,minmax(0,1fr))} .clp .clcards.k4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.clp .clcard{display:flex;flex-direction:column;gap:calc(var(--s) * 7px);padding:calc(var(--s) * 15px) calc(var(--s) * 16px);border:1.5px solid #D6D6E6;border-radius:16px;background:#FFFFFF}
+.clp .clcard .ptag{align-self:flex-start;margin:0} .clp .clcard>b{font-size:max(14.5px,calc(var(--s) * 16.5px));line-height:1.4;color:#1B1A33;word-break:keep-all}
+.clp .clcard>p{margin:0;font-size:max(13px,calc(var(--s) * 14.5px));line-height:1.7;color:#3D3C5A;word-break:keep-all}
+.clp .clcard.slot{border-color:#4A4FC4;background:#EEEFFB}
+@media (max-width:820px){.clp .clcards.k2,.clp .clcards.k3,.clp .clcards.k4{grid-template-columns:1fr}}
 .clp .ld{margin-top:18px;font-size:13px;font-weight:600;letter-spacing:.04em}
 @media (max-width:820px){.clp .c4{grid-template-columns:repeat(2,minmax(0,1fr))} .clp .c2{grid-template-columns:1fr} .clp .flow{flex-wrap:wrap} .clp .flow span{flex:1 1 40%} .clp .flow em{display:none} .clp .ans>p{text-align:left}}
 /* 관련 페이지 */
@@ -632,7 +639,7 @@ body{margin:0} a{color:#1B1A33} a:hover{color:#4A4FC4} button,a{font-family:inhe
 <svg class="h-svg h-cabs"><path class="h-cab" d=""></path><path class="h-cab y" d=""></path></svg>
 <a class="h-a h-boss h-lk" data-p="doll" href="https://mohodu.github.io/dolleye/" target="_blank" rel="noopener" aria-label="DollEye Pinball 포트폴리오 열기"><span class="spr" style="background-image:url(/resume/sprites/bear.webp)"></span></a>
 <a class="h-a h-plug h-lk" data-p="oct" href="https://mohodu.github.io/octoplug/" target="_blank" rel="noopener" aria-label="Octoplug 포트폴리오 열기"><svg viewBox="0 0 18 18"><rect class="hd-sq" x="1" y="1" width="16" height="16" rx="2.4" fill="#454A46"></rect><circle class="hd-ci" cx="9" cy="9" r="6.6" fill="#454A46"></circle></svg></a>
-<span class="h-out" aria-hidden="true"><svg viewBox="0 0 84 28"><path d="M83 14 H140" stroke="#46432F" stroke-width="5" stroke-linecap="round"></path><rect x="1.2" y="1.2" width="81.6" height="25.6" rx="8" fill="#D9D9D6" stroke="#7A857D" stroke-width="2.4"></rect><circle cx="18" cy="14" r="7.6" fill="#F2F4EF" stroke="#7A857D" stroke-width="1.4"></circle><rect class="sl" x="14.4" y="10.6" width="1.8" height="5" rx=".9" fill="#7A857D"></rect><rect class="sl" x="19.8" y="10.6" width="1.8" height="5" rx=".9" fill="#7A857D"></rect><circle cx="42" cy="14" r="7.6" fill="#F2F4EF" stroke="#7A857D" stroke-width="1.4"></circle><rect class="sl" x="38.4" y="10.6" width="1.8" height="5" rx=".9" fill="#7A857D"></rect><rect class="sl" x="43.8" y="10.6" width="1.8" height="5" rx=".9" fill="#7A857D"></rect><circle cx="66" cy="14" r="7.6" fill="#F2F4EF" stroke="#7A857D" stroke-width="1.4"></circle><rect class="sl" x="62.4" y="10.6" width="1.8" height="5" rx=".9" fill="#7A857D"></rect><rect class="sl" x="67.8" y="10.6" width="1.8" height="5" rx=".9" fill="#7A857D"></rect><circle class="sl" cx="76.5" cy="7" r="1.8" fill="#7A857D"></circle></svg></span>
+<a class="h-out h-lk" data-p="oct" href="https://mohodu.github.io/octoplug/" target="_blank" rel="noopener" aria-label="Octoplug 포트폴리오 열기"><svg viewBox="0 0 84 28"><path d="M83 14 H140" stroke="#46432F" stroke-width="5" stroke-linecap="round"></path><rect x="1.2" y="1.2" width="81.6" height="25.6" rx="8" fill="#D9D9D6" stroke="#7A857D" stroke-width="2.4"></rect><circle cx="18" cy="14" r="7.6" fill="#F2F4EF" stroke="#7A857D" stroke-width="1.4"></circle><rect class="sl" x="14.4" y="10.6" width="1.8" height="5" rx=".9" fill="#7A857D"></rect><rect class="sl" x="19.8" y="10.6" width="1.8" height="5" rx=".9" fill="#7A857D"></rect><circle cx="42" cy="14" r="7.6" fill="#F2F4EF" stroke="#7A857D" stroke-width="1.4"></circle><rect class="sl" x="38.4" y="10.6" width="1.8" height="5" rx=".9" fill="#7A857D"></rect><rect class="sl" x="43.8" y="10.6" width="1.8" height="5" rx=".9" fill="#7A857D"></rect><circle cx="66" cy="14" r="7.6" fill="#F2F4EF" stroke="#7A857D" stroke-width="1.4"></circle><rect class="sl" x="62.4" y="10.6" width="1.8" height="5" rx=".9" fill="#7A857D"></rect><rect class="sl" x="67.8" y="10.6" width="1.8" height="5" rx=".9" fill="#7A857D"></rect><circle class="sl" cx="76.5" cy="7" r="1.8" fill="#7A857D"></circle></svg></a>
 <div class="h-a h-kim" style="background-image:url(/resume/sprites/kimbap.webp)"></div>
 <a class="h-a h-eye h-lk" style="background-image:url(/resume/sprites/marble.webp)" data-p="doll" href="https://mohodu.github.io/dolleye/" target="_blank" rel="noopener" aria-label="DollEye Pinball 포트폴리오 열기"></a>
 <span class="h-ring"></span>
@@ -648,7 +655,7 @@ body{margin:0} a{color:#1B1A33} a:hover{color:#4A4FC4} button,a{font-family:inhe
 </section>
 
 <section id="profile" class="pg ly crp {{rv1}}" data-ch="0" data-mo="line">
-<div class="lt"><p class="ey"><b>01</b>자기 소개</p>
+<div class="lt"><p class="ey"><b>01</b>프로필</p>
 <figure class="card"><span class="cb" aria-hidden="true"></span><span class="cin"><figcaption class="role">게임 디자인</figcaption><img class="ph" src="/resume/prof.jpg" alt="모호성 프로필 사진"><span class="nm">모호성</span></span></figure>
 </div>
 <div class="rt">
@@ -881,70 +888,42 @@ body{margin:0} a{color:#1B1A33} a:hover{color:#4A4FC4} button,a{font-family:inhe
 <div class="lt"><p class="ey"><b>04</b>포트폴리오 및 결과물</p><h2 class="kw">게임 분석 및 기획서</h2><p class="ld">분석 글은 블로그에, 기획서는 이 사이트에 정리했습니다</p></div>
 <div class="rt output-groups"><section aria-labelledby="planning-list"><h3 class="output-heading" id="planning-list">기획서</h3><ul class="lkl"><li><a class="lk" href="https://mohodu.github.io/overdrive/" target="_blank" rel="noopener"><span><b>필연의 인과율</b><small>나 혼자만 레벨업 ARISE OVERDRIVE, 이보라 신규 전용 무기 기획서</small></span><i>2026.11</i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a></li></ul></section><section aria-labelledby="analysis-list"><h3 class="output-heading" id="analysis-list">분석서</h3><ul class="lkl"><li><a class="lk" href="https://blog.naver.com/kl2598" target="_blank" rel="noopener"><span><b>게임 분석 블로그</b><small>장르 문법과 상용 게임의 시스템 구조를 분석한 글 모음</small></span><i>2026.08~현재</i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a></li><li><a class="lk" href="https://blog.naver.com/kl2598/224459682211" target="_blank" rel="noopener"><span><b>Big Walk 분석</b><small>UI, 플레이 유도</small></span><i>2026.10</i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a></li><li><a class="lk" href="https://blog.naver.com/kl2598/224436679466" target="_blank" rel="noopener"><span><b>How to Fish 분석</b><small>프렌드슬롭, 차별점 분석</small></span><i>2026.10</i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a></li><li><a class="lk" href="https://blog.naver.com/kl2598/224408770580" target="_blank" rel="noopener"><span><b>신데리아 분석</b><small>보상, 빌드 변화</small></span><i>2026.09</i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a></li><li><a class="lk" href="https://blog.naver.com/kl2598/224396266342" target="_blank" rel="noopener"><span><b>쿠키런 크럼블 분석</b><small>종합 분석, 화면 이동과 반복 조작, 화면 구성</small></span><i>2026.08</i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a></li></ul></section></div>
 </section>
-<section id="cover-1-1" class="pg ly clp {{rv19}}" data-ch="4" data-mo="line"><div class="lt"><p class="ey"><b>05</b>자기소개서</p><h2 class="kw">게임 기획을 하게 된 계기</h2><p class="ld">문항 1</p></div><div class="rt cl"><div class="ans">
-<p>게임을 처음 만들고 싶어진 계기는 '포탈 2'였습니다. 처음 포탈건을 썼을 때, 포탈 너머로 반대편에 선 제 캐릭터가 보였습니다. 그 모습만으로도 두 포탈이 연결된다는 걸 알 수 있었습니다. 저도 플레이어가 제가 구상한 시스템을 자연스럽게 익히고 즐기는 게임을 만들고 싶어 Unity 개발에 입문했습니다.</p>
-<div class="diagram"><b>포탈 2에서 얻은 기준</b><div class="flow"><span>포탈 너머의 내 캐릭터를 본다</span><em>→</em><span>두 포탈이 연결된다는 걸 스스로 안다</span><em>→</em><span class="new">설명 없이 시스템을 익히고 즐긴다</span></div></div>
-<p>교육업계에서 Unity 개발자로 일하며 제가 바꾼 설계가 아이들의 경험을 바꾸는 데 보람을 느꼈습니다. 그때부터 게임 기획자에 도전하고 있습니다. AI 영어 자유대화 현장 테스트에서 특정 문항의 오답이 많아 처음엔 질문이 어렵다고 생각했습니다. 하지만 로그를 보니 다른 문항에서도 한 번 틀린 아이들이 연이어 틀렸습니다. 학습자 입장에서 대화를 재현해 보니 AI가 생성한 NPC의 대사를 듣고 나면 무엇에 다시 답해야 할지 놓치기 쉬웠습니다. NPC가 대답한 뒤 원래 질문을 다시 들려주는 프로토타입을 제안했고, 팀이 이를 반영했습니다. 다음 테스트에서 아이들은 대화가 전보다 쉽고 재미있어졌다고 했습니다.</p>
-</div></div></section><section id="cover-1-2" class="pg ly clp {{rv20}}" data-ch="4" data-mo="line"><div class="lt"><p class="ey"><b>05</b>자기소개서</p><h2 class="kw">게임 기획을 하게 된 계기</h2><p class="ld">문항 1 이어서</p></div><div class="rt cl"><div class="ans">
-<div class="diagram"><b>링고시티 자유대화 흐름의 변화</b>
-<div class="cols c2" style="margin-top:6px"><div class="box warn"><b>변경 전</b>NPC 질문, 아이의 오답, NPC 반응 뒤 바로 다시 답하기. 무엇에 답할 차례인지 놓칩니다.</div><div class="box pick"><b>변경 후</b>NPC 반응 뒤 원래 질문을 한 번 더 들려주고, 아이가 다시 답합니다.</div></div>
-<div class="flow"><span>NPC 질문</span><em>→</em><span>오답</span><em>→</em><span>NPC 반응</span><em>→</em><span class="new">원래 질문 다시 듣기</span><em>→</em><span>다시 답하기</span></div></div>
-<p class="company-slot">플레이어가 기대하는 경험에 새로운 재미를 자연스럽게 더하는 게임을 만들고 싶습니다. AI와 함께 기획과 개발을 오가며, 구상한 재미를 직접 구현하고 플레이로 확인하는 기획자가 되겠습니다.</p>
+<section id="cover-1-1" class="pg ly clp {{rv19}}" data-ch="4" data-mo="line"><div class="lt"><p class="ey"><b>05</b>자기소개서</p><h2 class="kw">게임 기획을 하게 된 계기</h2></div><div class="rt cl"><p class="cllead">설명 없이도 시스템을 익히고 즐기는 경험을 만들고 싶어 게임을 시작했습니다</p>
+<div class="clcards k3">
+<div class="clcard"><span class="ptag">계기</span><b>포탈 2의 첫 포탈</b><p>포탈 너머에 선 제 캐릭터를 보고 두 포탈이 연결된다는 걸 스스로 알았습니다. 이런 경험을 만들고 싶어 Unity 개발을 시작했습니다.</p></div>
+<div class="clcard"><span class="ptag">전환</span><b>링고시티에서 바꾼 대화 흐름</b><p>AI 영어 자유대화에서 한 번 틀린 아이가 연이어 틀리는 것을 로그로 찾았습니다. NPC 반응 뒤 원래 질문을 다시 들려주자고 제안해 반영됐고, 아이들은 대화가 쉽고 재미있어졌다고 했습니다.</p></div>
+<div class="clcard slot"><span class="ptag">목표</span><b>구상한 재미를 직접 확인하는 기획자</b><p class="company-slot">플레이어가 기대하는 경험에 새로운 재미를 자연스럽게 더하는 게임을 만들고 싶습니다. AI와 함께 기획과 개발을 오가며, 구상한 재미를 직접 구현하고 플레이로 확인하는 기획자가 되겠습니다.</p></div>
 </div>
-<p class="related"><b>이어 보기</b><a class="xlink" href="#value-1">기획 가치관 1, 링고시티</a></p></div></section><section id="cover-2-1" class="pg ly clp {{rv21}}" data-ch="4" data-mo="line"><div class="lt"><p class="ey"><b>05</b>자기소개서</p><h2 class="kw">협업하며 가장 어려웠던 경험과 극복 과정</h2><p class="ld">문항 2</p></div><div class="rt cl"><div class="ans">
-<p>개발자 6명이 함께 만든 퍼즐 게임 'Namer'에서 팀장을 맡으며 가장 어려웠던 일은 사물의 성질이 어떤 순서로 작용해야 하는지 팀의 기준을 정하는 것이었습니다. 'Namer'는 사물에 성질을 부여해 주변 사물을 변화시키고 길을 만드는 게임입니다. 한 번의 선택이 연쇄 반응으로 이어지는 만큼, 플레이어가 다음 변화를 내다볼 수 있어야 했습니다.</p>
-<p>팀원들과 먼저 모든 성질에 우선순위를 매긴 방식으로 플레이했습니다. 두 사물이 만나자 네 가지 성질에 서로 다른 숫자가 붙었고, 어느 숫자를 기준으로 첫 반응을 예상해야 할지 헷갈렸습니다. 저는 기존 상호작용을 살펴보고 성질을 '주변 사물을 바꾸는 성질'과 '자신의 상태가 바뀌는 성질'로 나눴습니다. 그리고 연쇄 반응을 일으키는 '주변 사물을 바꾸는 성질'을 기준으로 순서를 정하자고 제안했습니다. 팀원들과 이 방식도 직접 플레이해 보니, 어느 사물이 먼저 변하고 그 변화가 어디까지 이어질지 예상하기가 더 쉬웠습니다. 두 방식을 비교한 뒤 팀은 두 번째 방식이 연쇄 반응을 예측하는 재미를 더 잘 살린다는 데 의견을 모았습니다.</p>
-</div></div></section><section id="cover-2-2" class="pg ly clp {{rv22}}" data-ch="4" data-mo="line"><div class="lt"><p class="ey"><b>05</b>자기소개서</p><h2 class="kw">협업하며 가장 어려웠던 경험과 극복 과정</h2><p class="ld">문항 2 이어서</p></div><div class="rt cl"><div class="ans">
-<div class="diagram"><b>두 방식을 직접 플레이해 비교</b>
-<div class="cols c2" style="margin-top:6px">
-<div class="box warn"><b>첫 번째 방식: 모든 성질에 우선순위</b>두 사물이 만나면 네 성질에 서로 다른 숫자가 붙어, 어느 숫자로 첫 반응을 예상할지 헷갈립니다.</div>
-<div class="box pick"><b>두 번째 방식: 주변을 바꾸는 성질 기준</b>연쇄를 일으키는 성질부터 순서를 정해, 먼저 변할 사물과 변화가 이어질 범위를 예상할 수 있습니다.</div></div>
-<div class="flow"><span>각자의 제안</span><em>→</em><span>팀원과 직접 플레이</span><em>→</em><span>플레이어에게 주려던 재미로 비교</span><em>→</em><span class="new">팀의 기준으로 채택</span></div></div>
-<p>이후 저는 팀에서 의견이 갈리면 각자의 제안을 실제로 플레이해 보고, 플레이어에게 주려던 재미가 어느 쪽에서 더 잘 살아나는지 함께 판단하는 것을 중요하게 생각합니다.</p>
+<div class="diagram"><b>링고시티 자유대화 흐름의 변화</b><div class="flow"><span>NPC 질문</span><em>→</em><span>오답</span><em>→</em><span>NPC 반응</span><em>→</em><span class="new">원래 질문 다시 듣기</span><em>→</em><span>다시 답하기</span></div></div></div></section><section id="cover-2-1" class="pg ly clp {{rv20}}" data-ch="4" data-mo="line"><div class="lt"><p class="ey"><b>05</b>자기소개서</p><h2 class="kw">협업하며 가장 어려웠던 경험과 극복 과정</h2></div><div class="rt cl"><p class="cllead">의견이 갈리면 각 제안을 직접 플레이해 보고, 의도한 재미가 더 잘 사는 쪽을 함께 고릅니다</p>
+<div class="clcards k3">
+<div class="clcard"><span class="ptag">상황</span><b>연쇄 반응의 순서 기준</b><p>개발자 6명이 만든 퍼즐 게임 'Namer'의 팀장이었습니다. 사물의 성질이 연쇄로 작용하는 게임이라, 플레이어가 다음 변화를 예상할 수 있는 순서 기준이 필요했습니다.</p></div>
+<div class="clcard"><span class="ptag">시도</span><b>모든 성질에 우선순위</b><p>두 사물이 만나면 네 성질에 서로 다른 숫자가 붙어, 어느 숫자로 첫 반응을 예상할지 헷갈렸습니다.</p></div>
+<div class="clcard"><span class="ptag">해결</span><b>주변을 바꾸는 성질 기준</b><p>성질을 주변을 바꾸는 성질과 자신이 바뀌는 성질로 나누고, 연쇄를 일으키는 쪽부터 순서를 정하자고 제안했습니다. 두 방식을 함께 플레이해 비교한 뒤 팀이 이 기준을 택했습니다.</p></div>
 </div>
-<p class="related"><b>이어 보기</b><a class="xlink" href="#value-2">기획 가치관 2, NAMER</a><a class="xlink" href="#process">기획 절차 4</a></p></div></section><section id="cover-3-1" class="pg ly clp {{rv23}}" data-ch="4" data-mo="line"><div class="lt"><p class="ey"><b>05</b>자기소개서</p><h2 class="kw">인상 깊었던 게임 분석</h2><p class="ld">문항 3</p></div><div class="rt cl"><p class="cl-intro">최근 1년 안에 출시되어 직접 플레이한 게임을 작품성, 상업성, 기술성, 유저 관점의 재미로 평가했습니다. 전체 분석은 <a class="xlink" href="https://blog.naver.com/kl2598/224459682211">게임 분석 글</a>에 있습니다.</p>
-<div class="ans">
-<p><span class="ptag">작품성</span>제가 선택한 게임은 'Big Walk'입니다. 화면에 표시되는 목표 안내가 적어도 숲과 대비되는 단색 구조물이 눈에 띄어 어디로 갈지 스스로 정할 수 있었습니다. 다음에 가 볼 곳을 찾으려고 주변을 둘러보는 동안 호주 국립공원에서 직접 녹음한 소리까지 들려와, 친구들과 그곳을 산책하는 기분이 들었습니다.</p>
-<p><span class="ptag">상업성</span>친구가 쓰던 도구를 빼앗아 던지는 장난은 쇼츠나 릴스로 봐도 재미가 바로 전해집니다. 2~12명이 함께할 수 있어 친구에게 보낸 영상 하나가 일행의 구매로 이어질 여지도 있습니다. 2만 원이 넘는 게임을 각자 사야 하는 부담은 출시 당시 25% 할인으로 낮췄습니다. 출시 6일 만에 판매량은 100만 장을 넘겼습니다.</p>
-<p><span class="ptag">기술성</span>채팅에도 공간감이 살아 있습니다. 친구와 멀어질수록 목소리가 작아지고 채팅 문자도 읽기 어려워집니다. 방음 유리 너머로는 친구가 보여도 말과 글이 닿지 않습니다. 멀리 있는 친구에게는 무전기를 들고 눈앞의 친구에게는 손짓을 하다 보니, 같은 공간에 있다는 감각이 더 선명해졌습니다.</p>
-</div></div></section><section id="cover-3-2" class="pg ly clp {{rv24}}" data-ch="4" data-mo="line"><div class="lt"><p class="ey"><b>05</b>자기소개서</p><h2 class="kw">인상 깊었던 게임 분석</h2><p class="ld">문항 3 이어서</p></div><div class="rt cl"><div class="ans">
-<div class="diagram"><b>거리와 장애물에 따라 달라지는 대화</b><div class="cols c4" style="margin-top:6px">
-<div class="box"><b>가까이</b>목소리와 채팅이 또렷하게 닿습니다.</div>
-<div class="box"><b>멀어질수록</b>목소리가 작아지고 글자를 읽기 어렵습니다.</div>
-<div class="box warn"><b>방음 유리 너머</b>보이지만 말과 글이 닿지 않습니다.</div>
-<div class="box pick"><b>무전기와 손짓</b>거리에 맞는 소통 수단을 직접 고릅니다.</div></div></div>
-<p><span class="ptag">재미</span>다섯 명이 함께하며 특히 재미있었던 건 어떤 도구를 나눠 들지 정하는 일이었습니다. 한 번에 하나만 들 수 있어 쌍안경을 든 친구가 앞길을 살피면 토템을 든 저는 그 친구에게 길을 물었습니다. 손에 든 물건에 따라 서로에게 부탁할 일도 도와줄 일도 달라져, 퍼즐을 풀고 돌아가는 길까지 함께 즐길 수 있었습니다.</p>
+<div class="diagram"><b>두 방식을 직접 플레이해 비교</b><div class="flow"><span>각자의 제안</span><em>→</em><span>팀원과 직접 플레이</span><em>→</em><span>플레이어에게 주려던 재미로 비교</span><em>→</em><span class="new">팀의 기준으로 채택</span></div></div></div></section><section id="cover-3-1" class="pg ly clp {{rv21}}" data-ch="4" data-mo="line"><div class="lt"><p class="ey"><b>05</b>자기소개서</p><h2 class="kw">인상 깊었던 게임 분석</h2></div><div class="rt cl"><p class="cllead">'Big Walk'를 작품성, 상업성, 기술성, 재미로 평가했습니다</p>
+<div class="clcards k4">
+<div class="clcard"><span class="ptag">작품성</span><b>안내 없이 스스로 정하는 길</b><p>숲과 대비되는 단색 구조물이 눈에 띄어 어디로 갈지 스스로 정할 수 있었습니다. 호주 국립공원에서 녹음한 소리가 친구들과 산책하는 기분을 더했습니다.</p></div>
+<div class="clcard"><span class="ptag">상업성</span><b>영상 하나가 일행의 구매로</b><p>도구를 빼앗아 던지는 장난은 짧은 영상으로도 재미가 전해지고, 2~12명이 함께할 수 있습니다. 출시 25% 할인으로 각자 사는 부담을 낮춰 6일 만에 100만 장을 넘겼습니다.</p></div>
+<div class="clcard"><span class="ptag">기술성</span><b>거리에 따라 달라지는 대화</b><p>멀어질수록 목소리가 작아지고 채팅도 읽기 어려워지며, 방음 유리 너머로는 닿지 않습니다. 무전기와 손짓을 고르며 같은 공간에 있다는 감각이 선명해졌습니다.</p></div>
+<div class="clcard"><span class="ptag">재미</span><b>나눠 든 도구로 생기는 협동</b><p>한 번에 하나만 들 수 있어, 쌍안경을 든 친구에게 토템을 든 제가 길을 묻는 식으로 서로 부탁하고 도울 일이 생겼습니다.</p></div>
+</div></div></section><section id="cover-4-1" class="pg ly clp {{rv22}}" data-ch="4" data-mo="line"><div class="lt"><p class="ey"><b>05</b>자기소개서</p><h2 class="kw">게임 개발에서 기획으로, 준비해 온 노력과 성과</h2></div><div class="rt cl"><p class="cllead">개발에서는 바꾸기 쉬운 구조를, 기획에서는 플레이어가 재미를 스스로 발견하는 단서를 고민해 왔습니다</p>
+<div class="clcards k3">
+<div class="clcard"><span class="ptag">개발</span><b>조합할 수 있게 나눈 대화 흐름</b><p>링고시티 자유대화가 세 종류로 늘자 리팩터링 기간을 요청해 진입, 대화, 채점, 결과를 따로 조합하게 바꿨습니다. 남은 개발 시간이 줄고 프로토타입을 먼저 제안할 수 있었습니다.</p></div>
+<div class="clcard"><span class="ptag">분석</span><b>차별점보다 재미를 먼저</b><p>스터디에서 최신 게임을 꾸준히 분석하며, 새로운 장치보다 그 장치가 플레이어에게 주는 재미를 먼저 살피게 됐습니다.</p></div>
+<div class="clcard"><span class="ptag">기획</span><b>CURTAINCALL 리허설 흐름</b><p>공연 중 무엇을 할지 모르겠다는 반응에, 무대를 가리는 안내창 대신 리허설을 거쳐 공연에 들어가는 흐름을 제안했습니다. 다음 테스트에서 리허설에서만 20분 넘게 연습한 팀도 있었습니다.</p></div>
 </div>
-<p class="related"><b>이어 보기</b><a class="xlink" href="#summary">게임 분석 글 목록</a></p></div></section><section id="cover-4-1" class="pg ly clp {{rv25}}" data-ch="4" data-mo="line"><div class="lt"><p class="ey"><b>05</b>자기소개서</p><h2 class="kw">게임 개발에서 기획으로, 준비해 온 노력과 성과</h2><p class="ld">문항 4</p></div><div class="rt cl"><div class="ans">
-<p>게임 개발로 시작해 지금은 게임 기획을 공부하고 있습니다. 개발할 때는 기획이 바뀌어도 기능을 쉽게 조합해 동료에게 보여줄 수 있는 구조를 고민했습니다. 기획을 배우면서는 플레이어가 어떤 단서를 보고 행동해야 의도한 재미를 스스로 발견할지 살펴왔습니다.</p>
-<div class="diagram"><b>준비해 온 과정</b><div class="flow"><span>유니티 개발자 과정<br>2022</span><em>→</em><span>링고시티 Unity 개발<br>2023~2025</span><em>→</em><span>게임 기획 과정과 분석 스터디<br>2026</span><em>→</em><span class="new">CURTAINCALL 시스템 기획<br>2026.09~</span></div></div>
-<p>링고시티에서 AI 자유대화 콘텐츠가 한 종류에서 세 종류로 늘자, 새 콘텐츠를 만들 때마다 대화 흐름 전체를 다시 작성해야 했습니다. 저는 후속 개발 시간을 줄이기 위해 리팩터링 기간을 요청하고 진입, 대화, 채점, 결과를 따로 조합할 수 있게 바꿨습니다. 덕분에 남은 두 종의 자유대화 개발 시간이 줄었고, 대화 순서를 바꾼 프로토타입을 빠르게 만들어 기획자에게 먼저 제안할 수 있었습니다.</p>
-</div></div></section><section id="cover-4-2" class="pg ly clp {{rv26}}" data-ch="4" data-mo="line"><div class="lt"><p class="ey"><b>05</b>자기소개서</p><h2 class="kw">게임 개발에서 기획으로, 준비해 온 노력과 성과</h2><p class="ld">문항 4 이어서</p></div><div class="rt cl"><div class="ans">
-<div class="diagram"><b>따로 조합할 수 있게 나눈 대화 흐름</b><div class="cols c4" style="margin-top:6px"><div class="box"><b>진입</b>콘텐츠 시작</div><div class="box"><b>대화</b>NPC와 주고받기</div><div class="box"><b>채점</b>답변 판정</div><div class="box"><b>결과</b>결과 화면</div></div>
-<div class="flow"><span>퀘스트형, 일반형, 시뮬레이션형</span><em>→</em><span class="new">같은 단계를 조합해 만듦</span></div></div>
-<p>기획 부트캠프 초반에는 차별점이 곧 재미라고 생각했습니다. 스터디에서 동기들과 최신 게임을 꾸준히 분석하며, 어떤 장치가 새로운지보다 그 장치가 플레이어에게 어떤 재미를 주는지 먼저 살피게 됐습니다. <a class="xlink" href="/curtaincall/">CURTAINCALL</a> 테스트에서 공연 중 무엇을 해야 할지 모르겠다는 반응이 나왔을 때도, 공연에 몰입하는 재미는 살리면서 조작을 익힐 방법을 고민했습니다. 공연 도중 안내창을 띄우면 무대를 가리기 때문에, 별도 공간에서 리허설을 마치고 공연에 들어가는 흐름을 제안했습니다. 팀이 이를 반영한 다음 테스트에서는 리허설에서만 20분 넘게 연습한 팀도 있었습니다.</p>
+<div class="diagram"><b>준비해 온 과정</b><div class="flow"><span>유니티 개발자 과정<br>2022</span><em>→</em><span>링고시티 Unity 개발<br>2023~2025</span><em>→</em><span>게임 기획 과정과 분석 스터디<br>2026</span><em>→</em><span class="new">CURTAINCALL 시스템 기획<br>2026.09~</span></div></div></div></section><section id="cover-5-1" class="pg ly clp {{rv23}}" data-ch="4" data-mo="line"><div class="lt"><p class="ey"><b>05</b>자기소개서</p><h2 class="kw">가장 자신 있는 역량과 더 넓혀 갈 방향</h2></div><div class="rt cl"><p class="cllead">문제를 원인별로 나눠 하나씩 확인하는 구조화가 가장 자신 있는 역량입니다</p>
+<div class="clcards k2">
+<div class="clcard"><span class="ptag">강점</span><b>피하기 어렵다는 반응을 두 질문으로</b><p>'Rolling Kimbaps'에서 '피할 대상이 보이는가'를 확인해 UI가 가리는 영역을 줄이고, '점프로 피할 수 있는가'를 살펴 재료를 한 열에 하나씩 놓았습니다. 원치 않는 재료 동시 획득이 한 판 평균 약 8회에서 2회로 줄었습니다.</p></div>
+<div class="clcard"><span class="ptag">방향</span><b>여러 AI 모델을 잇는 방식</b><p>CURTAINCALL에서 기획자가 의도와 완료 기준을 정하고, AI가 구현과 코드 검사를, 팀원이 플레이로 수정 방향을 판단하는 흐름을 설계했습니다. 앞으로 모델마다 잘하는 일을 나누고, 사람이 확정한 내용을 다음 모델에 넘겨 기획 의도가 이어지게 하겠습니다.</p></div>
 </div>
-<p class="related"><b>이어 보기</b><a class="xlink" href="/curtaincall/#systems">CURTAINCALL 기획과 시스템</a><a class="xlink" href="#process">기획 절차</a></p></div></section><section id="cover-5-1" class="pg ly clp {{rv27}}" data-ch="4" data-mo="line"><div class="lt"><p class="ey"><b>05</b>자기소개서</p><h2 class="kw">가장 자신 있는 역량과 더 넓혀 갈 방향</h2><p class="ld">문항 5</p></div><div class="rt cl"><div class="ans">
-<p>가장 자신 있는 역량은 구조화 능력입니다. 'Rolling Kimbaps'에서 장애물을 줄여도 피하기 어렵다는 반응이 반복됐습니다. 먼저 '피할 대상이 보이는가'를 확인하려고 UI가 가리는 영역을 줄였습니다. 다음으로 '점프로 피할 수 있는가'를 살피니, 원치 않는 재료까지 함께 집어 주문을 제출하지 못했습니다. 재료 간격을 조절하고 한 열에 하나만 놓자 동시 획득이 줄었습니다. 이후 프로젝트에서도 문제가 생기면 가능한 원인을 나누고 하나씩 확인해 해결책을 찾아왔습니다.</p>
-<div class="diagram"><b>피하기 어렵다는 반응을 두 질문으로 나눔</b>
-<div class="tree"><span class="q">피할 대상이 보이는가</span><span class="a"><b>UI가 가리는 영역을 줄임</b></span><span class="q">점프로 피할 수 있는가</span><span class="a"><b>재료 간격 조절, 한 열에 하나만 배치</b>, 원치 않는 재료 동시 획득 한 판 평균 약 8회에서 2회</span></div></div>
-</div></div></section><section id="cover-5-2" class="pg ly clp {{rv28}}" data-ch="4" data-mo="line"><div class="lt"><p class="ey"><b>05</b>자기소개서</p><h2 class="kw">가장 자신 있는 역량과 더 넓혀 갈 방향</h2><p class="ld">문항 5 이어서</p></div><div class="rt cl"><div class="ans">
-<p>앞으로 더 넓혀 가고 싶은 것은 여러 AI 모델을 함께 쓰는 방식입니다. <a class="xlink" href="/curtaincall/#ai">CURTAINCALL</a>에서는 기획자가 의도와 완료 기준을 정하면 AI가 구현과 코드 검사를 맡고, 팀원이 플레이하며 수정 방향을 판단하는 흐름을 설계했습니다. 이 흐름을 바탕으로 모델마다 잘하는 일을 나눠 맡기고, 한 모델의 결과를 다른 모델의 작업으로 잇는 방식을 더 시도해 보고 싶습니다. 사람이 중간 결과에서 무엇을 확정하고, 그 결정을 다음 모델에 어떻게 넘겨야 기획 의도가 이어지는지 직접 설계하며 넓혀 가겠습니다.</p>
-<div class="diagram"><b>설계한 흐름과 더 시도해 볼 방식</b>
-<div class="flow"><span>기획자<br>의도와 완료 기준</span><em>→</em><span>AI<br>구현과 코드 검사</span><em>→</em><span>팀원<br>플레이로 수정 방향 판단</span></div>
-<div class="flow"><span>모델 A의 결과</span><em>→</em><span class="new">사람이 확정할 내용</span><em>→</em><span>모델 B에 전달할 기획 의도</span></div></div>
+<div class="diagram"><b>설계한 흐름과 더 시도해 볼 방식</b><div class="flow"><span>기획자<br>의도와 완료 기준</span><em>→</em><span>AI<br>구현과 코드 검사</span><em>→</em><span>팀원<br>플레이로 수정 방향 판단</span></div><div class="flow"><span>모델 A의 결과</span><em>→</em><span class="new">사람이 확정할 내용</span><em>→</em><span>모델 B에 전달할 기획 의도</span></div></div></div></section><section id="cover-6-1" class="pg ly clp {{rv24}}" data-ch="4" data-mo="line"><div class="lt"><p class="ey"><b>05</b>자기소개서</p><h2 class="kw">AI로 작업하는 환경과 방식</h2></div><div class="rt cl"><p class="cllead">AI가 필요한 문서만 읽게 하고, 누가 이어받아도 남은 일부터 시작하게 합니다</p>
+<div class="clcards k3">
+<div class="clcard"><span class="ptag">읽는 순서</span><b>AGENTS.md와 요청별 표</b><p>AI가 처음 읽는 AGENTS.md에 필수 명령과 확인 순서를 적고, 요청별로 참고할 폴더와 절차를 표로 잇습니다. 문서 머리말에 언제 읽을지 적어 필요한 문서만 읽게 합니다.</p></div>
+<div class="clcard"><span class="ptag">지식 정리</span><b>네 갈래로 나눈 기록</b><p>새 지식은 협업 규칙, 엔진 사용법, 프로젝트 결정, 개별 작업 폴더에 나눠 저장합니다. 토큰과 시간을 아끼고 다른 기능의 규칙을 잘못 적용하는 일을 줄입니다.</p></div>
+<div class="clcard"><span class="ptag">이어받기</span><b>남은 일부터 확인</b><p>작업마다 담당자, 구현할 내용, 관련 기획, 결과와 남은 일을 같은 양식으로 남깁니다. 반복 절차는 스킬로 등록해 "제출해줘" 한마디로 병합을 요청합니다.</p></div>
 </div>
-<p class="related"><b>이어 보기</b><a class="xlink" href="#process">기획 절차 3</a><a class="xlink" href="#ai-env">AI 협업 환경</a></p></div></section><section id="cover-6-1" class="pg ly clp {{rv29}}" data-ch="4" data-mo="line"><div class="lt"><p class="ey"><b>05</b>자기소개서</p><h2 class="kw">AI로 작업하는 환경과 방식</h2><p class="ld">문항 6</p></div><div class="rt cl"><div class="ans">
-<p>프로젝트를 시작할 때 AI가 어떤 요청에서 어느 파일까지 읽을지 먼저 정합니다. 필요한 정보만 읽히면 토큰과 시간을 아끼고, 다른 기능의 규칙을 잘못 적용하는 일도 줄어듭니다.</p>
-<p>AI가 처음 읽는 안내서인 AGENTS.md에 필수 명령과 '사용자 지시 확인, 작업 폴더 확인, 관련 문서 읽기' 순서를 적고, 요청별로 참고할 폴더와 절차를 정리한 표를 연결합니다. 새 지식은 협업 규칙, 엔진 사용법, 프로젝트 결정, 개별 작업으로 나눈 폴더에 .md 파일로 저장합니다. 각 마크다운 문서의 머리말에는 언제 읽어야 하는지 적어 해당할 때만 본문을 읽게 합니다.</p>
-<div class="diagram"><b>AI가 읽는 순서</b>
-<div class="flow"><span>AGENTS.md<br>필수 명령과 읽는 순서</span><em>→</em><span>요청별 표<br>참고할 폴더와 절차</span><em>→</em><span class="new">머리말로 고른 문서만 읽기</span></div>
-<div class="cols c4" style="margin-top:8px"><div class="box"><b>협업 규칙</b>어느 프로젝트에도 쓰는 규칙</div><div class="box"><b>엔진 사용법</b>Unity 작업 규칙</div><div class="box"><b>프로젝트 결정</b>이 게임에만 해당하는 사실</div><div class="box"><b>개별 작업</b>작업마다 남기는 기록</div></div></div>
-</div></div></section><section id="cover-6-2" class="pg ly clp {{rv30}}" data-ch="4" data-mo="line"><div class="lt"><p class="ey"><b>05</b>자기소개서</p><h2 class="kw">AI로 작업하는 환경과 방식</h2><p class="ld">문항 6 이어서</p></div><div class="rt cl"><div class="ans">
-<p>작업마다 같은 양식으로 담당자, 구현할 내용, 관련 기획, 결과와 남은 일을 기록합니다. 담당자나 PC가 바뀌면 AI는 AGENTS.md의 표를 따라 해당 작업 기록을 찾고, '남은 일'부터 확인합니다. 어렵거나 반복되는 절차는 '스킬'로 등록합니다. 예를 들어 "제출해줘"라고 하면 AI가 정해진 통합 브랜치로 병합을 요청합니다.</p>
-<div class="diagram"><b>담당자나 PC가 바뀌었을 때</b><div class="flow"><span>하던 작업 이어서 하자</span><em>→</em><span>표에서 작업 기록 찾기</span><em>→</em><span>남은 일부터 확인</span><em>→</em><span class="new">제출해줘로 병합 요청</span></div></div>
-</div>
-<p class="related"><b>이어 보기</b><a class="xlink" href="#ai-env">AI 협업 환경</a><a class="xlink" href="/curtaincall/#ai">CURTAINCALL AI 활용</a></p></div></section>
+<div class="diagram"><b>담당자나 PC가 바뀌었을 때</b><div class="flow"><span>하던 작업 이어서 하자</span><em>→</em><span>표에서 작업 기록 찾기</span><em>→</em><span>남은 일부터 확인</span><em>→</em><span class="new">제출해줘로 병합 요청</span></div></div></div></section>
 </div>
 <div class="shint {{hintCls}}" aria-hidden="true"><span class="ms"><i></i></span><b></b></div>
 </main>
@@ -1653,7 +1632,7 @@ class Component extends DCLogic {
     // 하단 목차는 큰 탭 4개. 세부 목차는 쪽으로 나뉜다
     // 자기소개서를 붙인 이력서는 다섯 번째 목차를 더한다. 띠의 길과 캐릭터 이동도 다섯 칸 배치를 쓴다(사용자 결정 2026-12-10)
     const five = !!(this.sc && this.sc.querySelector(':scope>section[data-ch="4"]'));
-    const names = ['자기 소개', '작업 방식', '프로젝트', '포트폴리오 및 결과물'].concat(five ? ['자기소개서'] : []);
+    const names = ['프로필', '작업 방식', '프로젝트', '포트폴리오 및 결과물'].concat(five ? ['자기소개서'] : []);
     const motif = this.state.m || 'line';
     const last = names.length - 1;
     const xsAll = five ? ['10%', '30%', '50%', '70%', '90%'] : ['14%', '38%', '62%', '86%'];
