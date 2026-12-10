@@ -1,7 +1,7 @@
 {
   "resume": {
-    "version": "A18",
-    "pages": 54,
+    "version": "A19",
+    "pages": 58,
     "document": "resume/",
     "layout": "interactive"
   },
@@ -41,8 +41,8 @@
     "document": "overdrive/index.html?print=1"
   },
   "resume/short": {
-    "version": "A18",
-    "pages": 48,
+    "version": "A19",
+    "pages": 52,
     "document": "resume/short/",
     "layout": "interactive"
   }
