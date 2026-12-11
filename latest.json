@@ -1,6 +1,6 @@
 {
   "resume": {
-    "version": "A20",
+    "version": "A21",
     "pages": 18,
     "document": "resume/",
     "layout": "interactive",
@@ -42,7 +42,7 @@
     "document": "overdrive/index.html?print=1"
   },
   "resume/short": {
-    "version": "A20",
+    "version": "A21",
     "pages": 13,
     "document": "resume/short/",
     "layout": "interactive",
