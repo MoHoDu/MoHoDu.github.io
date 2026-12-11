@@ -1011,6 +1011,38 @@ body{margin:0} a{color:#1B1A33} a:hover{color:#4A4FC4} button,a{font-family:inhe
 @media (max-width:820px){.tc{left:10px;transform:none;top:10px} .tc a{min-height:40px;padding:0 9px;font-size:12px;gap:5px} .tc a svg{display:none}
 .pg.hero{height:100%;min-height:100%;padding-top:90px;padding-bottom:110px} .hl2{font-size:clamp(30px,9.4vw,46px)} .hl1{letter-spacing:.3em} .htrk{--cw:82vw;margin-left:calc(-1 * var(--px));padding-left:var(--px);scroll-padding-left:var(--px);padding-right:calc(100% + var(--px) - var(--cw))}
 .ab .card{width:200px}}
+
+/* A20 표지: 전체 화면을 보존하는 큰 영상 1개와 작은 영상 2개 */
+.pg.hero{padding:0;background:#1B1A33;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 61%,rgba(124,199,204,.14) 61.1%,transparent 61.25%);pointer-events:none}
+.hero-films{--hero-gap:16px;position:absolute;inset:80px 0 200px;width:min(1280px,calc(100% - 96px),calc((100vh - 280px) * 2.65));height:max-content;margin:auto;display:grid;grid-template-columns:minmax(0,calc(66.666667% - var(--hero-gap) * .074074)) minmax(0,1fr);gap:var(--hero-gap)}
+.hero-film{position:relative;display:block;min-width:0;aspect-ratio:16/9;overflow:hidden;border-radius:12px;color:#fff;text-decoration:none;background:#0F0E0D;box-shadow:0 0 0 1px rgba(255,255,255,.18)}
+.hero-film.film-cc{grid-column:1;grid-row:1/3}.hero-film.film-doll{grid-column:2;grid-row:1}.hero-film.film-oct{grid-column:2;grid-row:2}
+.hero-film video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:1;transform:none;filter:none}
+.hero-film::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(15,14,13,.88));opacity:0;transition:opacity .25s;pointer-events:none}
+.hero-film:hover::after,.hero-film:focus-visible::after{opacity:1}
+.hero-film:focus-visible{outline:3px solid #E8932A;outline-offset:5px}
+.film-caption{position:absolute;z-index:1;left:20px;right:20px;bottom:18px;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s;text-align:left;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.5)}
+.film-caption b{display:block;color:#fff;font:700 clamp(16px,1.4vw,22px)/1.25 Hahmlet,serif;word-break:keep-all}
+.film-cc .film-caption b{font-size:clamp(24px,2.2vw,34px)}
+.film-caption>span{display:block;color:#fff;margin-top:8px;font:500 clamp(11px,.9vw,14px)/1.65 "Noto Sans KR",sans-serif;word-break:keep-all}
+.film-cc .film-caption>span{font-size:clamp(13px,1.1vw,17px)}
+.hero-film:hover .film-caption,.hero-film:focus-visible .film-caption{opacity:1;transform:none}
+.film-pending{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;background:#16060B;color:#FFF4EA}.film-pending b{font:700 clamp(24px,3vw,44px)/1.3 Hahmlet,serif}.film-pending span{font-size:14px;color:#E0B054}
+.hero-explore{position:absolute;z-index:2;bottom:26px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;display:flex;flex-direction:column;align-items:center;padding:18px 28px 4px;color:#fff;text-decoration:none;text-align:center;border-radius:14px;transition:background .2s}
+.hero-explore>span{font:700 clamp(17px,1.65vw,26px)/1.5 "Noto Sans KR",sans-serif;word-break:keep-all}
+.hero-explore small{font-size:13px;letter-spacing:.04em;margin-top:10px;color:#F7E2C4}
+.hero-explore:hover{background:rgba(27,26,51,.35)}.hero-explore:focus-visible{outline:2px solid #E8932A;outline-offset:3px}
+.explore-line{position:relative;width:2px;height:42px;background:rgba(255,255,255,.22);margin-top:14px;overflow:hidden}
+.explore-line::after{content:"";position:absolute;inset:0;background:#F2AE52;transform:translateY(-100%);animation:exploreDown 1.8s ease-in-out infinite}
+.hero-explore svg{color:#F2AE52;margin-top:-4px}
+@keyframes exploreDown{0%{transform:translateY(-100%)}65%,100%{transform:translateY(100%)}}
+.lingo-work{display:flex;flex-direction:column;gap:22px}.lingo-photo{margin:0;display:flex;justify-content:center;max-height:300px}.lingo-photo img{width:100%;height:100%;max-height:300px;object-fit:contain;border-radius:12px}
+.lingo-skills{list-style:none;padding:0;margin:0;border-top:1px solid #D6D6E6}.lingo-skills li{padding:13px 0;border-bottom:1px solid #D6D6E6;font-size:clamp(14px,1.23vw,19px);font-weight:700;line-height:1.55;word-break:keep-all}
+@media(max-width:820px){.pg.ly{padding-top:80px}.pg.hero{padding:0}.hero-films{--hero-gap:10px;inset:80px 0 190px;width:calc(100% - 32px);max-width:560px;grid-template-columns:1fr 1fr}.hero-film{border-radius:8px}.hero-film.film-cc{grid-column:1/-1;grid-row:1}.hero-film.film-doll{grid-column:1;grid-row:2}.hero-film.film-oct{grid-column:2;grid-row:2}.film-caption{left:12px;right:12px;bottom:10px}.film-caption b{font-size:13px}.film-cc .film-caption b{font-size:24px}.film-caption>span{font-size:11px;margin-top:6px}.hero-explore{bottom:32px;padding:16px 10px 4px}.hero-explore>span{font-size:17px}.hero-explore small{font-size:12px}.lingo-photo{max-height:240px}.lingo-photo img{max-height:240px}.lingo-skills li{font-size:15px}.lingo-work{gap:18px}.film-pending b{font-size:27px}.film-pending span{font-size:12px}}
+@media(hover:none){.film-caption{opacity:1;transform:none}.film-caption>span{display:none}}
+@media(prefers-reduced-motion:reduce){.hero-film video,.film-caption,.hero-explore{transition:none}.explore-line::after{animation:none;transform:none}}
+
 </style>
 <script src="/resume/react.js"></script><script src="/resume/react-dom.js"></script><title>모호성 | 게임 디자이너 이력서</title></head>
 <body><template id="tpl">
@@ -1025,31 +1057,19 @@ body{margin:0} a{color:#1B1A33} a:hover{color:#4A4FC4} button,a{font-family:inhe
 <address class="tc"><a href="tel:010-5119-8209"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg>010-5119-8209</a><a href="mailto:imvagueness@gmail.com"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>imvagueness@gmail.com</a></address>
 <div class="sc" ref="{{setSc}}" onScroll="{{onScroll}}" tabindex="0" aria-label="이력서 본문" style="height:100%;overflow-y:auto;outline:none">
 
-<section class="pg hero {{rv0}} {{heroCls}}" data-ch="0" data-mo="line" ref="{{setHero}}">
-<div class="hreel" aria-hidden="true"><video class="hvid" src="/resume/reel/reel.mp4" poster="/resume/reel/reel-poster.jpg" muted loop playsinline preload="auto"></video><span class="hdim"></span><span class="hlab"><i></i><b class="hlabt">CURTAINCALL</b></span></div>
-<div class="hback"><svg class="h-svg" aria-hidden="true"><path class="h-rope" d=""></path></svg>
-<a class="h-a h-w h-lk" style="--ar:0.756" data-p="cc" href="https://mohodu.github.io/curtaincall/" target="_blank" rel="noopener" aria-label="CURTAINCALL 포트폴리오 열기"><span class="spr" style="background-image:url(/resume/sprites/penguin.webp)"></span></a>
-<a class="h-a h-w h-lk" style="--ar:0.738" data-p="cc" href="https://mohodu.github.io/curtaincall/" target="_blank" rel="noopener" aria-label="CURTAINCALL 포트폴리오 열기"><span class="spr" style="background-image:url(/resume/sprites/monkey.webp)"></span></a>
-<a class="h-a h-w h-lk" style="--ar:0.719" data-p="cc" href="https://mohodu.github.io/curtaincall/" target="_blank" rel="noopener" aria-label="CURTAINCALL 포트폴리오 열기"><span class="spr" style="background-image:url(/resume/sprites/seal.webp)"></span></a>
-<a class="h-a h-w h-lk" style="--ar:0.706" data-p="cc" href="https://mohodu.github.io/curtaincall/" target="_blank" rel="noopener" aria-label="CURTAINCALL 포트폴리오 열기"><span class="spr" style="background-image:url(/resume/sprites/cat.webp)"></span></a>
+<section class="pg hero {{rv0}}" data-ch="0" data-mo="line" ref="{{setHero}}" aria-label="게임 플레이로 보는 프로젝트">
+<div class="hero-films">
+<a class="hero-film film-cc" href="#project-curtaincall" aria-label="CURTAINCALL 소개로 이동">
+<video class="hvid" src="/resume/cc/live-089/cover.mp4" poster="/resume/cc/live-089/cover.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+<span class="film-caption"><b>CURTAINCALL</b><span>친구의 실수를 함께 수습하며 탈출하는 협동 서커스</span></span></a>
+<a class="hero-film film-doll" href="#project-dolleye" aria-label="DollEye Pinball 소개로 이동">
+<video class="hvid" src="/resume/dolleye/intro-media/combo.mp4" poster="/resume/dolleye/intro-media/combo.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+<span class="film-caption"><b>DollEye Pinball</b><span>원하는 궤적으로 공을 튕겨 콤보를 잇는 핀볼</span></span></a>
+<a class="hero-film film-oct" href="#project-octoplug" aria-label="Octoplug 소개로 이동">
+<video class="hvid" src="/resume/octoplug/intro-media/powered.mp4" poster="/resume/octoplug/intro-media/powered.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+<span class="film-caption"><b>Octoplug</b><span>한정된 전력으로 주민의 요구를 해결하는 연결 퍼즐</span></span></a>
 </div>
-<div class="hstage" aria-hidden="true">
-<svg class="h-svg h-cabs"><path class="h-cab" d=""></path><path class="h-cab y" d=""></path></svg>
-<a class="h-a h-boss h-lk" data-p="doll" href="https://mohodu.github.io/dolleye/" target="_blank" rel="noopener" aria-label="DollEye Pinball 포트폴리오 열기"><span class="spr" style="background-image:url(/resume/sprites/bear.webp)"></span></a>
-<a class="h-a h-plug h-lk" data-p="oct" href="https://mohodu.github.io/octoplug/" target="_blank" rel="noopener" aria-label="Octoplug 포트폴리오 열기"><svg viewBox="0 0 18 18"><rect class="hd-sq" x="1" y="1" width="16" height="16" rx="2.4" fill="#454A46"></rect><circle class="hd-ci" cx="9" cy="9" r="6.6" fill="#454A46"></circle></svg></a>
-<a class="h-out h-lk" data-p="oct" href="https://mohodu.github.io/octoplug/" target="_blank" rel="noopener" aria-label="Octoplug 포트폴리오 열기"><svg viewBox="0 0 84 28"><path d="M83 14 H140" stroke="#46432F" stroke-width="5" stroke-linecap="round"></path><rect x="1.2" y="1.2" width="81.6" height="25.6" rx="8" fill="#D9D9D6" stroke="#7A857D" stroke-width="2.4"></rect><circle cx="18" cy="14" r="7.6" fill="#F2F4EF" stroke="#7A857D" stroke-width="1.4"></circle><rect class="sl" x="14.4" y="10.6" width="1.8" height="5" rx=".9" fill="#7A857D"></rect><rect class="sl" x="19.8" y="10.6" width="1.8" height="5" rx=".9" fill="#7A857D"></rect><circle cx="42" cy="14" r="7.6" fill="#F2F4EF" stroke="#7A857D" stroke-width="1.4"></circle><rect class="sl" x="38.4" y="10.6" width="1.8" height="5" rx=".9" fill="#7A857D"></rect><rect class="sl" x="43.8" y="10.6" width="1.8" height="5" rx=".9" fill="#7A857D"></rect><circle cx="66" cy="14" r="7.6" fill="#F2F4EF" stroke="#7A857D" stroke-width="1.4"></circle><rect class="sl" x="62.4" y="10.6" width="1.8" height="5" rx=".9" fill="#7A857D"></rect><rect class="sl" x="67.8" y="10.6" width="1.8" height="5" rx=".9" fill="#7A857D"></rect><circle class="sl" cx="76.5" cy="7" r="1.8" fill="#7A857D"></circle></svg></a>
-<div class="h-a h-kim" style="background-image:url(/resume/sprites/kimbap.webp)"></div>
-<a class="h-a h-eye h-lk" style="background-image:url(/resume/sprites/marble.webp)" data-p="doll" href="https://mohodu.github.io/dolleye/" target="_blank" rel="noopener" aria-label="DollEye Pinball 포트폴리오 열기"></a>
-<span class="h-ring"></span>
-<div class="h-a h-pr"><span class="spr" style="background-image:url(/resume/sprites/prince.webp)"></span></div>
-<div class="h-a h-rose" aria-hidden="true"><span class="spr" style="background-image:url(/resume/sprites/rose.webp)"></span></div>
-</div>
-<div class="h-pop" aria-hidden="true"></div>
-<div class="ht">
-<p class="hl hl1"><span>GAME DESIGNER</span></p>
-<h1 class="hl hl2"><span>MO HOSEONG</span></h1>
-<p class="hl hl3"><span>익숙하지만 새로운 플레이 패턴을 만듭니다</span></p>
-</div>
+<a class="hero-explore" href="#profile"><span>게임 디자이너 모호성에 대해 알아보기</span><small>아래로 스크롤</small><i class="explore-line" aria-hidden="true"></i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></a>
 </section>
 
 <section id="profile" class="pg ly crp {{rv1}}" data-ch="0" data-mo="line">
@@ -1131,7 +1151,13 @@ body{margin:0} a{color:#1B1A33} a:hover{color:#4A4FC4} button,a{font-family:inhe
 </div>
 </section>
 
-<section class="pg ly pvp {{rv4}}" data-ch="2" data-mo="rope">
+<section id="project-lingocity" class="pg ly lgp {{rv4}}" data-ch="2" data-mo="line">
+<div class="lt"><p class="ey"><b>03</b>프로젝트 - 현업</p><h2 class="kw">링고시티</h2><p class="ld">Unity와 C# 실무 경험</p><div class="mt"><span class="chip">웅진씽크빅</span><span class="chip">클라이언트 개발</span></div></div>
+<div class="rt lingo-work"><figure class="lingo-photo"><img src="/resume/hero/a-lingo.jpg" alt="링고시티 AI NPC와 영어로 대화하는 실제 화면" loading="lazy" decoding="async"></figure>
+<ul class="lingo-skills"><li>AI 기반 NPC 대화 콘텐츠 3종 클라이언트 개발</li><li>MVP 패턴을 통한 콘텐츠 3종 UI 재활용</li><li>RAG 시스템 기반 프롬프트 템플릿 설계</li><li>비동기 API 연동 및 전후 처리</li></ul></div>
+</section>
+
+<section id="project-curtaincall" class="pg ly pvp {{rv5}}" data-ch="2" data-mo="rope">
 <div class="lt"><p class="ey"><b>03</b>프로젝트</p><h2 class="kw">CURTAINCALL</h2>
 <div class="pvld"><p class="pvone">잔혹한 서커스에 붙잡힌 친구들과 힘을 합쳐 공연하고, 함께 탈출하는 협동 게임</p><dl class="pvfacts"><div><dt>기간</dt><dd>2026.09 ~ 개발 중</dd></div><div><dt>팀</dt><dd>팀 프로젝트, 기획자 4인</dd></div><div><dt>장르</dt><dd>프렌드 슬롭, 2~4인 협동, 공포 방탈출</dd></div><div><dt>플랫폼</dt><dd>PC (Windows), 출시 준비 중</dd></div></dl></div>
 <div class="pvi"><p class="pvn"><b>{{pvNum}}</b> / 06</p></div>
@@ -1139,16 +1165,16 @@ body{margin:0} a{color:#1B1A33} a:hover{color:#4A4FC4} button,a{font-family:inhe
 <a href="https://mohodu.github.io/curtaincall/" class="btn" target="_blank" rel="noopener">포트폴리오 보기</a>
 </div>
 <div class="rt"><div class="pvtx" role="region" aria-roledescription="영상 컷신" aria-label="CURTAINCALL 소개 컷신">
-<div class="pvx {{pvc0}}" aria-hidden="{{pvh0}}"><p class="pvk">01</p><h3 class="pvh"><span style="--i:0">잔혹한</span> <span style="--i:1">서커스에서</span> <span style="--i:2">살기</span> <span style="--i:3">위해</span> <span style="--i:4">공연하라</span></h3><div class="pvbox"><video class="av" data-sc="0" src="/resume/cc/pv-s3.mp4" poster="/resume/cc/pv-s3.jpg" muted loop playsinline preload="none"></video><button type="button" class="pvnav pv-l" onClick="{{pvPrev}}" aria-label="이전 장면"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="pvnav pv-r" onClick="{{pvNext}}" aria-label="다음 장면"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div><p class="pvd">피와 살점이 낭자한 공연을 단원과 함께 통과하라</p></div>
+<div class="pvx {{pvc0}}" aria-hidden="{{pvh0}}"><p class="pvk">01</p><h3 class="pvh"><span style="--i:0">잔혹한</span> <span style="--i:1">서커스에서</span> <span style="--i:2">살기</span> <span style="--i:3">위해</span> <span style="--i:4">공연하라</span></h3><div class="pvbox"><video class="av" data-sc="0" src="/resume/cc/live-089/show.mp4" poster="/resume/cc/live-089/show.jpg" muted loop playsinline preload="none"></video><button type="button" class="pvnav pv-l" onClick="{{pvPrev}}" aria-label="이전 장면"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="pvnav pv-r" onClick="{{pvNext}}" aria-label="다음 장면"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div><p class="pvd">피와 살점이 낭자한 공연을 단원과 함께 통과하라</p></div>
 <div class="pvx {{pvc1}}" aria-hidden="{{pvh1}}"><p class="pvk">02</p><h3 class="pvh"><span style="--i:0">동료와</span> <span style="--i:1">같이</span> <span style="--i:2">극복하라</span></h3><div class="pvbox"><video class="av" data-sc="1" src="/resume/cc/pv-rescue.mp4" poster="/resume/cc/pv-rescue.jpg" muted loop playsinline preload="none"></video><button type="button" class="pvnav pv-l" onClick="{{pvPrev}}" aria-label="이전 장면"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="pvnav pv-r" onClick="{{pvNext}}" aria-label="다음 장면"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div><p class="pvd">동료의 실수를 못 본 체하지 마세요<br class="wbr"> 서로가 있어야 공연을 성공할 수 있습니다</p></div>
-<div class="pvx {{pvc2}}" aria-hidden="{{pvh2}}"><p class="pvk">03</p><h3 class="pvh"><span style="--i:0">서커스의</span> <span style="--i:1">비밀을</span> <span style="--i:2">파헤치고</span> <span style="--i:3">탈출구를</span> <span style="--i:4">찾아라</span></h3><div class="pvbox"><video class="av" data-sc="2" src="/resume/cc/pv-s8.mp4" poster="/resume/cc/pv-s8.jpg" muted loop playsinline preload="none"></video><button type="button" class="pvnav pv-l" onClick="{{pvPrev}}" aria-label="이전 장면"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="pvnav pv-r" onClick="{{pvNext}}" aria-label="다음 장면"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div><p class="pvd">보상으로 다양한 도구를 구매하고 탈출할 수 있는 길을 찾으세요</p></div>
+<div class="pvx {{pvc2}}" aria-hidden="{{pvh2}}"><p class="pvk">03</p><h3 class="pvh"><span style="--i:0">서커스의</span> <span style="--i:1">비밀을</span> <span style="--i:2">파헤치고</span> <span style="--i:3">탈출구를</span> <span style="--i:4">찾아라</span></h3><div class="pvbox"><video class="av" data-sc="2" src="/resume/cc/live-089/explore.mp4" poster="/resume/cc/live-089/explore.jpg" muted loop playsinline preload="none"></video><button type="button" class="pvnav pv-l" onClick="{{pvPrev}}" aria-label="이전 장면"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="pvnav pv-r" onClick="{{pvNext}}" aria-label="다음 장면"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div><p class="pvd">보상으로 다양한 도구를 구매하고 탈출할 수 있는 길을 찾으세요</p></div>
 <div class="pvx {{pvc3}}" aria-hidden="{{pvh3}}"><p class="pvk">04</p><h3 class="pvh"><span style="--i:0">오늘</span> <span style="--i:1">탈출할지</span> <span style="--i:2">고민하라</span></h3><div class="pvbox"><video class="av" data-sc="3" src="/resume/cc/pv-s9.mp4" poster="/resume/cc/pv-s9.jpg" muted loop playsinline preload="none"></video><button type="button" class="pvnav pv-l" onClick="{{pvPrev}}" aria-label="이전 장면"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="pvnav pv-r" onClick="{{pvNext}}" aria-label="다음 장면"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div><p class="pvd">제한된 쉬는 시간 안에 탈출을 할지 다음 공연을 할지 고르세요<br class="wbr"> 만반의 준비를 했는지 생각하세요</p></div>
-<div class="pvx {{pvc4}}" aria-hidden="{{pvh4}}"><p class="pvk">05</p><h3 class="pvh"><span style="--i:0">미스터리한</span> <span style="--i:1">4일째</span> <span style="--i:2">낮</span></h3><div class="pvbox"><video class="av" data-sc="4" src="/resume/cc/pv-s10.mp4" poster="/resume/cc/pv-s10.jpg" muted loop playsinline preload="none"></video><button type="button" class="pvnav pv-l" onClick="{{pvPrev}}" aria-label="이전 장면"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="pvnav pv-r" onClick="{{pvNext}}" aria-label="다음 장면"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div><p class="pvd">시간은 많지 않습니다<br class="wbr"> 빠르게 결정하고 탈출을 감행하세요</p></div>
-<div class="pvx {{pvc5}}" aria-hidden="{{pvh5}}"><p class="pvk">06</p><h3 class="pvh"><span style="--i:0">당신은</span> <span style="--i:1">살육의</span> <span style="--i:2">서커스에서</span> <span style="--i:3">탈출할</span> <span style="--i:4">수</span> <span style="--i:5">있을까요?</span></h3><div class="pvbox"><video class="av" data-sc="5" src="/resume/cc/pv-s7.mp4" poster="/resume/cc/pv-s7.jpg" muted loop playsinline preload="none"></video><button type="button" class="pvnav pv-l" onClick="{{pvPrev}}" aria-label="이전 장면"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="pvnav pv-r" onClick="{{pvNext}}" aria-label="다음 장면"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div><p class="pvend"><b>CURTAINCALL</b><span>2~4인 온라인 협동, PC 출시 준비 중</span></p></div>
+<div class="pvx {{pvc4}}" aria-hidden="{{pvh4}}"><p class="pvk">05</p><h3 class="pvh"><span style="--i:0">미스터리한</span> <span style="--i:1">4일째</span> <span style="--i:2">낮</span></h3><div class="pvbox"><video class="av" data-sc="4" src="/resume/cc/live-089/escape.mp4" poster="/resume/cc/live-089/escape.jpg" muted loop playsinline preload="none"></video><button type="button" class="pvnav pv-l" onClick="{{pvPrev}}" aria-label="이전 장면"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="pvnav pv-r" onClick="{{pvNext}}" aria-label="다음 장면"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div><p class="pvd">시간은 많지 않습니다<br class="wbr"> 빠르게 결정하고 탈출을 감행하세요</p></div>
+<div class="pvx {{pvc5}}" aria-hidden="{{pvh5}}"><p class="pvk">06</p><h3 class="pvh"><span style="--i:0">당신은</span> <span style="--i:1">살육의</span> <span style="--i:2">서커스에서</span> <span style="--i:3">탈출할</span> <span style="--i:4">수</span> <span style="--i:5">있을까요?</span></h3><div class="pvbox"><video class="av" data-sc="5" src="/resume/cc/live-089/coop.mp4" poster="/resume/cc/live-089/coop.jpg" muted loop playsinline preload="none"></video><button type="button" class="pvnav pv-l" onClick="{{pvPrev}}" aria-label="이전 장면"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="pvnav pv-r" onClick="{{pvNext}}" aria-label="다음 장면"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div><p class="pvend"><b>CURTAINCALL</b><span>2~4인 온라인 협동, PC 출시 준비 중</span></p></div>
 </div></div>
 </section>
 
-<section id="process" class="pg ly kxp tbp {{rv5}}" data-ch="2" data-mo="rope" data-tk="kx">
+<section id="process" class="pg ly kxp tbp {{rv6}}" data-ch="2" data-mo="rope" data-tk="kx">
 <div class="lt"><p class="ey"><b>03</b>프로젝트</p><h2 class="kw">핵심 경험</h2>
 </div>
 <div class="rt">
@@ -1162,78 +1188,12 @@ body{margin:0} a{color:#1B1A33} a:hover{color:#4A4FC4} button,a{font-family:inhe
 <div class="kxsec"><h3 class="kxh">핵심 루프</h3><ol class="kxrow kxflow"><li class="kxf show"><p class="kxt">공연</p><p class="kxd">위험한 묘기로 관객의 호응을 모아 공동 자금을 법니다</p></li><li class="kxa" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></li><li class="kxf rest"><p class="kxt">쉬는 시간</p><p class="kxd">몸을 고치고 기물을 사며 탈출로를 찾습니다. 시간이 지나면 마네킹이 쫓아옵니다</p></li><li class="kxa" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></li><li class="kxf pick"><p class="kxt">선택</p><p class="kxd">지금 탈출할까, 한 번 더 공연할까</p></li><li class="kxa" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></li><li class="kxf exit"><p class="kxt">탈출</p><p class="kxd">찾은 탈출로를 열고 서커스를 빠져나갑니다</p></li></ol>
 <div class="kxback"><i aria-hidden="true"></i><span>4일차 아침 쉬는 시간까지 기회가 주어집니다</span></div></div>
 </div></div>
-<div class="vpn {{kxp1}}" role="tabpanel" id="kxp1" aria-labelledby="kxt1" aria-hidden="{{kxh1}}"><div class="kxsec"><h3 class="kxh">맡은 역할 <small>{{cardNum}} / 03</small></h3><div class="kxcar"><div class="trk kxtrk" ref="{{setTrk}}" tabindex="0" aria-label="맡은 역할, 좌우로 넘기기"><article class="kxcd" aria-label="시스템 기획 및 구현"><header><span class="kxno">01</span><h4>시스템 기획 및 구현</h4><p>핵심 경험을 잇는 흐름과 규칙을 설계하고, 주요 시스템을 직접 구현했습니다</p></header><p class="kxlab">핵심 역할</p><ul class="kxcore"><li><b>게임 흐름과 공간 연결</b><span>공연, 대기실, 탈출로를 하나의 일정과 규칙으로</span></li><li><b>협력, 부상과 구조</b><span>실수한 동료를 돕고 부상에서 구조해 함께 다시 도전</span><em>핵심 콘텐츠 01</em></li><li><b>보상과 공동 자금</b><span>관객 호응을 공동 자금으로, 회복과 기물로 연결</span><em>핵심 콘텐츠 01</em></li><li><b>제한 시간과 추격</b><span>쉬는 시간의 제한 시간과 마네킹 추격으로 압박</span><em>핵심 콘텐츠 02</em></li></ul><p class="kxetc"><span>그 밖에</span><i>상호작용 규칙과 HUD 정보 구조</i><i>연습 모드 등 공용 시스템 흐름 설계 후 인계</i><i>멀티플레이 세션 구현</i><i>균형 잡기 기본 조작 구현</i></p></article><article class="kxcd" aria-label="AI 개발 환경과 형상 관리"><header><span class="kxno">02</span><h4>AI 개발 환경과 형상 관리</h4><p>기획자 4인이 AI로 직접 개발할 수 있게 작업 구조와 규칙을 만들었습니다</p></header><p class="kxlab">핵심 역할</p><ul class="kxcore"><li><b>AI 개발 환경과 작업 규칙</b><span>AI 모델과 작업 구조를 정하고 작업 규칙을 설계</span></li><li><b>Git 운영과 코드 검토</b><span>브랜치와 커밋 규칙, PR 검토와 병합을 하나의 흐름으로 운영</span></li></ul><p class="kxetc"><span>그 밖에</span><i>버전 관리와 빌드</i></p></article><article class="kxcd" aria-label="캐릭터 제작 및 동작 구현"><header><span class="kxno">03</span><h4>캐릭터 제작 및 동작 구현</h4><p>플레이어와 대기실 추격자의 모델링, 애니메이션, 상태 처리를 맡았습니다</p></header><p class="kxlab">핵심 역할</p><ul class="kxcore"><li><b>플레이어 캐릭터</b><span>모델링, 애니메이션 제작과 상태 처리 구현</span></li><li><b>대기실 추격자</b><span>모델링, 애니메이션 제작과 상태 처리 구현</span></li></ul></article></div><button class="tb l" onClick="{{cardPrev}}" disabled="{{cardPrevDis}}" aria-label="이전 역할"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><button class="tb r" onClick="{{cardNext}}" disabled="{{cardNextDis}}" aria-label="다음 역할"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button></div></div></div>
-</div>
-</div>
-</section>
-<section class="pg ly tbp {{rv6}}" data-ch="2" data-mo="rope" data-tk="ca">
-<div class="lt"><p class="ey"><b>03</b>프로젝트</p><h2 class="kw">공연과 수습</h2><div class="emo"><span>목표 감정</span><p>"떨어져도 끝이 아니다, 친구가 끌어올려 줄 거야"</p></div>
-<div class="rlk"><span>맡은 역할</span><p><b>공연 내 협력 강화</b><b>부상과 구조</b><b>보상과 공동 자금</b></p></div>
-</div>
-<div class="rt">
-<div class="vtl" role="tablist" aria-label="공연과 수습" ref="{{setTbl_ca}}">
-<button type="button" class="vt {{cat0}}" role="tab" id="cat0" aria-selected="{{cas0}}" aria-controls="cap0" tabindex="{{cax0}}" onClick="{{caSel0}}"><span class="vch">행동-보상</span><b>실수해도 끝나지 않는 공연</b></button>
-<button type="button" class="vt {{cat1}}" role="tab" id="cat1" aria-selected="{{cas1}}" aria-controls="cap1" tabindex="{{cax1}}" onClick="{{caSel1}}"><span class="vch">규칙과 연결</span><b>재시도와 다음 콘텐츠로 잇는 규칙</b></button>
-</div>
-<div class="vps">
-<div class="vpn {{cap0}}" role="tabpanel" id="cap0" aria-labelledby="cat0" aria-hidden="{{cah0}}">
-<p class="vds">공연은 탈출 자금을 버는 곳입니다. 실수 한 번에 탈락하면 조작을 익힐 기회까지 잃기 때문에, 균형을 잃어도 매달려 도움을 청하고 동료가 끌어올리면 공연이 이어지게 짰습니다</p>
-<div class="cbx"><figure class="cbl"><svg class="cbs" viewBox="0 0 400 300" role="img" aria-label="공연과 수습의 행동과 보상 순환. 위험한 묘기, 균형을 잃음, 줄에 매달려 도움 요청, 동료가 끌어올림, 관객 호응과 공동 자금, 다시 묘기"><defs><marker id="cbm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#6A6985" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><path class="cbw" style="--d:0.15s" d="M236 40 Q286 48 311 85" fill="none" stroke="#6A6985" stroke-width="1.6" marker-end="url(#cbm)" pathLength="1"/><path class="cbw" style="--d:0.27s" d="M337 146 Q347 192 315 227" fill="none" stroke="#6A6985" stroke-width="1.6" marker-end="url(#cbm)" pathLength="1"/><path class="cbw" style="--d:0.39s" d="M253 266 Q200 285 147 266" fill="none" stroke="#6A6985" stroke-width="1.6" marker-end="url(#cbm)" pathLength="1"/><path class="cbw" style="--d:0.51s" d="M85 227 Q53 192 63 146" fill="none" stroke="#6A6985" stroke-width="1.6" marker-end="url(#cbm)" pathLength="1"/><path class="cbw" style="--d:0.63s" d="M89 85 Q114 48 164 40" fill="none" stroke="#6A6985" stroke-width="1.6" marker-end="url(#cbm)" pathLength="1"/><g class="cbn" style="--d:0.05s"><rect x="134" y="12" width="132" height="44" rx="10" fill="#FFFFFF" stroke="rgba(27,26,51,.22)"/><circle cx="149" cy="28" r="8" fill="#1B1A33"/><text x="149" y="31.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">1</text><text x="163" y="32" font-size="11.2" font-weight="700" fill="#1B1A33">위험한 묘기</text><rect x="163" y="39" width="33" height="14" rx="7" fill="#B3263A" opacity=".12"/><text x="169" y="49" font-size="9.6" font-weight="700" fill="#B3263A">긴장</text></g><g class="cbn" style="--d:0.15s"><rect x="264" y="90" width="132" height="44" rx="10" fill="#FFFFFF" stroke="rgba(27,26,51,.22)"/><circle cx="279" cy="106" r="8" fill="#1B1A33"/><text x="279" y="109.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">2</text><text x="293" y="110" font-size="11.2" font-weight="700" fill="#1B1A33">균형을 잃는다</text><rect x="293" y="117" width="33" height="14" rx="7" fill="#C2611F" opacity=".12"/><text x="299" y="127" font-size="9.6" font-weight="700" fill="#C2611F">당황</text></g><g class="cbn" style="--d:0.25s"><rect x="226" y="230" width="132" height="44" rx="10" fill="#FFFFFF" stroke="rgba(27,26,51,.22)"/><circle cx="241" cy="246" r="8" fill="#1B1A33"/><text x="241" y="249.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">3</text><text x="255" y="250" font-size="11.2" font-weight="700" fill="#1B1A33">매달려 도움 요청</text><rect x="255" y="257" width="33" height="14" rx="7" fill="#C2611F" opacity=".12"/><text x="261" y="267" font-size="9.6" font-weight="700" fill="#C2611F">웃음</text></g><g class="cbn" style="--d:0.35s"><rect x="42" y="230" width="132" height="44" rx="10" fill="#FFFFFF" stroke="rgba(27,26,51,.22)"/><circle cx="57" cy="246" r="8" fill="#1B1A33"/><text x="57" y="249.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">4</text><text x="71" y="250" font-size="11.2" font-weight="700" fill="#1B1A33">동료가 끌어올림</text><rect x="71" y="257" width="33" height="14" rx="7" fill="#2F7F5F" opacity=".12"/><text x="77" y="267" font-size="9.6" font-weight="700" fill="#2F7F5F">안도</text></g><g class="cbn" style="--d:0.45s"><rect x="4" y="90" width="132" height="44" rx="10" fill="#FFFFFF" stroke="rgba(27,26,51,.22)"/><circle cx="19" cy="106" r="8" fill="#1B1A33"/><text x="19" y="109.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">5</text><text x="33" y="110" font-size="11.2" font-weight="700" fill="#1B1A33">호응과 공동 자금</text><rect x="33" y="117" width="33" height="14" rx="7" fill="#4A4FC4" opacity=".12"/><text x="39" y="127" font-size="9.6" font-weight="700" fill="#4A4FC4">보상</text></g><g class="cbn" style="--d:.7s"><rect x="128" y="124" width="144" height="52" rx="10" fill="#F4F4F9" stroke="rgba(27,26,51,.22)" stroke-dasharray="4 3"/><text x="200" y="145" text-anchor="middle" font-size="10.6" font-weight="700" fill="#1B1A33">지면에 떨어지면</text><text x="200" y="162" text-anchor="middle" font-size="9.6" fill="#5B5A77">팔다리 2개 부상, 공연 계속</text></g></svg></figure><figure class="cbv"><div class="cbvw"><video class="av" src="/resume/cc/play-show.mp4" poster="/resume/cc/play-show.jpg" muted loop playsinline preload="none" data-ch="[[0, &quot;외줄 공연&quot;], [3.0, &quot;균형을 잃고 줄에 매달림&quot;], [8.5, &quot;동료가 끌어올림&quot;], [12.2, &quot;함께 다시 공연&quot;]]" aria-label="외줄 공연, 균형을 잃고 매달림, 동료가 끌어올림, 함께 다시 공연으로 이어지는 플레이 영상"></video><span class="cbc">외줄 공연</span></div><figcaption>실제 플레이 장면을 순서대로 이어 붙였습니다</figcaption></figure></div>
-</div>
-<div class="vpn {{cap1}}" role="tabpanel" id="cap1" aria-labelledby="cat1" aria-hidden="{{cah1}}">
-<p class="vds">실수 뒤에도 남은 기회가 보이게 하고, 번 자금이 몸 회복과 기물로 이어지게 해 다음 공연과 탈출까지 긴장을 이어 갔습니다</p>
-<ol class="rul"><li><div class="ruc rub"><span>배경</span><p>외줄에서 균형을 잃는다</p></div><i aria-hidden="true"></i><div class="ruc rus"><span>선택</span><p>줄에 매달려 도움을 청하고, 동료가 와서 끌어올린다</p></div><i aria-hidden="true"></i><div class="ruc rur"><span>결과</span><p>탈락하지 않고 그 공연을 이어 간다</p></div><div class="rut"><span class="rug ure">재시도</span></div></li><li><div class="ruc rub"><span>배경</span><p>지면에 떨어지면 추락사 대신 팔다리 2개를 잃는다</p></div><i aria-hidden="true"></i><div class="ruc rus"><span>선택</span><p>잃은 몸으로 공연을 이어 가거나, 쉬는 시간에 몸을 고친다</p></div><i aria-hidden="true"></i><div class="ruc rur"><span>결과</span><p>잃은 부위 수로 남은 기회가 보이고, 회복은 대기실 정비로 이어진다</p></div><div class="rut"><span class="rug ure">재시도</span><span class="rug uco">연결</span></div></li><li><div class="ruc rub"><span>배경</span><p>공연이 끝나면 관객 호응을 공동 자금으로 정산한다</p></div><i aria-hidden="true"></i><div class="ruc rus"><span>선택</span><p>공동 자금을 신체 복구에 쓸지, 기물 구입에 쓸지 고른다</p></div><i aria-hidden="true"></i><div class="ruc rur"><span>결과</span><p>다음 공연과 탈출 준비로 이어진다</p></div><div class="rut"><span class="rug uco">연결</span></div></li></ol>
-</div>
+<div class="vpn {{kxp1}}" role="tabpanel" id="kxp1" aria-labelledby="kxt1" aria-hidden="{{kxh1}}"><div class="kxsec"><h3 class="kxh">맡은 역할 <small>{{cardNum}} / 03</small></h3><div class="kxcar"><div class="trk kxtrk" ref="{{setTrk}}" tabindex="0" aria-label="맡은 역할, 좌우로 넘기기"><article class="kxcd" aria-label="시스템 기획 및 구현"><header><span class="kxno">01</span><h4>시스템 기획 및 구현</h4><p>핵심 경험을 잇는 흐름과 규칙을 설계하고, 주요 시스템을 직접 구현했습니다</p></header><p class="kxlab">핵심 역할</p><ul class="kxcore"><li><b>게임 흐름과 공간 연결</b><span>공연, 대기실, 탈출로를 하나의 일정과 규칙으로</span></li><li><b>협력, 부상과 구조</b><span>실수한 동료를 돕고 부상에서 구조해 함께 다시 도전</span></li><li><b>보상과 공동 자금</b><span>관객 호응을 공동 자금으로, 회복과 기물로 연결</span></li><li><b>제한 시간과 추격</b><span>쉬는 시간의 제한 시간과 마네킹 추격으로 압박</span></li></ul><p class="kxetc"><span>그 밖에</span><i>상호작용 규칙과 HUD 정보 구조</i><i>연습 모드 등 공용 시스템 흐름 설계 후 인계</i><i>멀티플레이 세션 구현</i><i>균형 잡기 기본 조작 구현</i></p></article><article class="kxcd" aria-label="AI 개발 환경과 형상 관리"><header><span class="kxno">02</span><h4>AI 개발 환경과 형상 관리</h4><p>기획자 4인이 AI로 직접 개발할 수 있게 작업 구조와 규칙을 만들었습니다</p></header><p class="kxlab">핵심 역할</p><ul class="kxcore"><li><b>AI 개발 환경과 작업 규칙</b><span>AI 모델과 작업 구조를 정하고 작업 규칙을 설계</span></li><li><b>Git 운영과 코드 검토</b><span>브랜치와 커밋 규칙, PR 검토와 병합을 하나의 흐름으로 운영</span></li></ul><p class="kxetc"><span>그 밖에</span><i>버전 관리와 빌드</i></p></article><article class="kxcd" aria-label="캐릭터 제작 및 동작 구현"><header><span class="kxno">03</span><h4>캐릭터 제작 및 동작 구현</h4><p>플레이어와 대기실 추격자의 모델링, 애니메이션, 상태 처리를 맡았습니다</p></header><p class="kxlab">핵심 역할</p><ul class="kxcore"><li><b>플레이어 캐릭터</b><span>모델링, 애니메이션 제작과 상태 처리 구현</span></li><li><b>대기실 추격자</b><span>모델링, 애니메이션 제작과 상태 처리 구현</span></li></ul></article></div><button class="tb l" onClick="{{cardPrev}}" disabled="{{cardPrevDis}}" aria-label="이전 역할"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><button class="tb r" onClick="{{cardNext}}" disabled="{{cardNextDis}}" aria-label="다음 역할"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button></div></div></div>
 </div>
 </div>
 </section>
 
-<section class="pg ly tbp {{rv7}}" data-ch="2" data-mo="rope" data-tk="cb">
-<div class="lt"><p class="ey"><b>03</b>프로젝트</p><h2 class="kw">쉬는 시간과 탈출</h2><div class="emo"><span>목표 감정</span><p>"조금만 더 둘러볼까? 시간이 없는데 돌아갈까?"</p></div>
-<div class="rlk"><span>맡은 역할</span><p><b>제한 시간과 추격</b><b>게임 흐름과 공간 연결</b><b>상호작용과 HUD 정보</b></p></div>
-</div>
-<div class="rt">
-<div class="vtl" role="tablist" aria-label="쉬는 시간과 탈출" ref="{{setTbl_cb}}">
-<button type="button" class="vt {{cbt0}}" role="tab" id="cbt0" aria-selected="{{cbs0}}" aria-controls="cbp0" tabindex="{{cbx0}}" onClick="{{cbSel0}}"><span class="vch">행동-보상</span><b>시간에 쫓기는 무대 뒤 탐색</b></button>
-<button type="button" class="vt {{cbt1}}" role="tab" id="cbt1" aria-selected="{{cbs1}}" aria-controls="cbp1" tabindex="{{cbx1}}" onClick="{{cbSel1}}"><span class="vch">규칙과 연결</span><b>재시도와 다음 콘텐츠로 잇는 규칙</b></button>
-</div>
-<div class="vps">
-<div class="vpn {{cbp0}}" role="tabpanel" id="cbp0" aria-labelledby="cbt0" aria-hidden="{{cbh0}}">
-<p class="vds">쉬는 시간은 탈출로를 찾는 시간입니다. 테스트에서 탐색 중 위험을 만나지 않았다는 팀이 많아, 제한 시간이 지나면 마네킹이 깨어나 쫓아오게 해 조금 더 찾을지 돌아갈지 고민하게 짰습니다</p>
-<div class="cbx"><figure class="cbl"><svg class="cbs" viewBox="0 0 400 300" role="img" aria-label="쉬는 시간과 탈출의 행동과 보상 순환. 정비와 기물 구매, 무대 뒤 탐색, 마네킹 추격, 단서와 기믹 발견, 탈출할지 한 번 더 공연할지 선택"><defs><marker id="cbm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#6A6985" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><path class="cbw" style="--d:0.15s" d="M236 40 Q286 48 311 85" fill="none" stroke="#6A6985" stroke-width="1.6" marker-end="url(#cbm)" pathLength="1"/><path class="cbw" style="--d:0.27s" d="M337 146 Q347 192 315 227" fill="none" stroke="#6A6985" stroke-width="1.6" marker-end="url(#cbm)" pathLength="1"/><path class="cbw" style="--d:0.39s" d="M253 266 Q200 285 147 266" fill="none" stroke="#6A6985" stroke-width="1.6" marker-end="url(#cbm)" pathLength="1"/><path class="cbw" style="--d:0.51s" d="M85 227 Q53 192 63 146" fill="none" stroke="#6A6985" stroke-width="1.6" marker-end="url(#cbm)" pathLength="1"/><path class="cbw" style="--d:0.63s" d="M89 85 Q114 48 164 40" fill="none" stroke="#6A6985" stroke-width="1.6" marker-end="url(#cbm)" pathLength="1"/><g class="cbn" style="--d:0.05s"><rect x="134" y="12" width="132" height="44" rx="10" fill="#FFFFFF" stroke="rgba(27,26,51,.22)"/><circle cx="149" cy="28" r="8" fill="#1B1A33"/><text x="149" y="31.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">1</text><text x="163" y="32" font-size="11.2" font-weight="700" fill="#1B1A33">정비와 기물 구매</text><rect x="163" y="39" width="33" height="14" rx="7" fill="#2F7F5F" opacity=".12"/><text x="169" y="49" font-size="9.6" font-weight="700" fill="#2F7F5F">준비</text></g><g class="cbn" style="--d:0.15s"><rect x="264" y="90" width="132" height="44" rx="10" fill="#FFFFFF" stroke="rgba(27,26,51,.22)"/><circle cx="279" cy="106" r="8" fill="#1B1A33"/><text x="279" y="109.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">2</text><text x="293" y="110" font-size="11.2" font-weight="700" fill="#1B1A33">무대 뒤 탐색</text><rect x="293" y="117" width="33" height="14" rx="7" fill="#4A4FC4" opacity=".12"/><text x="299" y="127" font-size="9.6" font-weight="700" fill="#4A4FC4">기대</text></g><g class="cbn" style="--d:0.25s"><rect x="226" y="230" width="132" height="44" rx="10" fill="#FFFFFF" stroke="rgba(27,26,51,.22)"/><circle cx="241" cy="246" r="8" fill="#1B1A33"/><text x="241" y="249.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">3</text><text x="255" y="250" font-size="11.2" font-weight="700" fill="#1B1A33">시간 끝, 마네킹 추격</text><rect x="255" y="257" width="33" height="14" rx="7" fill="#B3263A" opacity=".12"/><text x="261" y="267" font-size="9.6" font-weight="700" fill="#B3263A">공포</text></g><g class="cbn" style="--d:0.35s"><rect x="42" y="230" width="132" height="44" rx="10" fill="#FFFFFF" stroke="rgba(27,26,51,.22)"/><circle cx="57" cy="246" r="8" fill="#1B1A33"/><text x="57" y="249.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">4</text><text x="71" y="250" font-size="11.2" font-weight="700" fill="#1B1A33">단서와 기믹 발견</text><rect x="71" y="257" width="33" height="14" rx="7" fill="#4A4FC4" opacity=".12"/><text x="77" y="267" font-size="9.6" font-weight="700" fill="#4A4FC4">보상</text></g><g class="cbn" style="--d:0.45s"><rect x="4" y="90" width="132" height="44" rx="10" fill="#FFFFFF" stroke="rgba(27,26,51,.22)"/><circle cx="19" cy="106" r="8" fill="#1B1A33"/><text x="19" y="109.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">5</text><text x="33" y="110" font-size="11.2" font-weight="700" fill="#1B1A33">탈출? 한 번 더?</text><rect x="33" y="117" width="76" height="14" rx="7" fill="#8A3FA0" opacity=".12"/><text x="39" y="127" font-size="9.6" font-weight="700" fill="#8A3FA0">욕심과 공포</text></g><g class="cbn" style="--d:.7s"><rect x="128" y="124" width="144" height="52" rx="10" fill="#F4F4F9" stroke="rgba(27,26,51,.22)" stroke-dasharray="4 3"/><text x="200" y="145" text-anchor="middle" font-size="10.6" font-weight="700" fill="#1B1A33">탈출을 고르면</text><text x="200" y="162" text-anchor="middle" font-size="9.6" fill="#5B5A77">배운 외줄, 트램펄린으로 탈출</text></g></svg></figure><figure class="cbv"><div class="cbvw"><video class="av" src="/resume/cc/play-rest.mp4" poster="/resume/cc/play-rest.jpg" muted loop playsinline preload="none" data-ch="[[0, &quot;무대 뒤 탐색&quot;], [4.0, &quot;제한 시간이 끝남&quot;], [7.2, &quot;마네킹이 깨어나 추격&quot;], [10.6, &quot;탈출로로&quot;]]" aria-label="무대 뒤 탐색, 제한 시간 종료, 마네킹 추격, 탈출로로 이어지는 플레이 영상"></video><span class="cbc">무대 뒤 탐색</span></div><figcaption>실제 플레이 장면을 순서대로 이어 붙였습니다</figcaption></figure></div>
-</div>
-<div class="vpn {{cbp1}}" role="tabpanel" id="cbp1" aria-labelledby="cbt1" aria-hidden="{{cbh1}}">
-<p class="vds">탈출 기회를 쉬는 시간과 정비 시간마다 두고, 공연에서 배운 행동을 탐색과 탈출에서 다시 쓰게 해 압박과 목표가 매 일차 반복되게 했습니다</p>
-<ol class="rul"><li><div class="ruc rub"><span>배경</span><p>쉬는 시간의 제한 시간은 어디에 있든 멈추지 않는다</p></div><i aria-hidden="true"></i><div class="ruc rus"><span>선택</span><p>조금 더 탐색할지, 돌아갈지 고른다</p></div><i aria-hidden="true"></i><div class="ruc rur"><span>결과</span><p>시간이 지나면 전시 마네킹이 깨어나 순찰하고, 3분 뒤 가장 가까운 단원을 쫓는다</p></div><div class="rut"><span class="rug ure">재시도</span></div></li><li><div class="ruc rub"><span>배경</span><p>대기실에서 대포와 트램펄린을 찾는다</p></div><i aria-hidden="true"></i><div class="ruc rus"><span>선택</span><p>리허설에서 사용법을 배우고, 연습실에서 자유롭게 연습한다</p></div><i aria-hidden="true"></i><div class="ruc rur"><span>결과</span><p>인간 대포 공연이 열린다</p></div><div class="rut"><span class="rug uco">연결</span></div></li><li><div class="ruc rub"><span>배경</span><p>쉬는 시간과 정비 시간마다 탈출 기회가 온다(모두 7번)</p></div><i aria-hidden="true"></i><div class="ruc rus"><span>선택</span><p>지금 탈출할지, 한 번 더 공연해 더 벌지 고른다</p></div><i aria-hidden="true"></i><div class="ruc rur"><span>결과</span><p>탈출로에서는 공연에서 배운 외줄과 트램펄린을 다시 쓴다</p></div><div class="rut"><span class="rug uco">연결</span></div></li></ol>
-</div>
-</div>
-</div>
-</section>
-
-<section class="pg ly oip {{rv8}}" data-ch="2" data-mo="wire">
-<!--octoplug-intro--><div class="lt"><p class="ey"><b>03</b>프로젝트</p><h2 class="kw">Octoplug</h2>
-<div class="pvld"><p class="pvone">한정된 전력 안에서 주민에게 필요한 제품을 골라 연결하는 퍼즐</p><dl class="pvfacts"><div><dt>기간</dt><dd>2026.09</dd></div><div><dt>팀</dt><dd>개인 프로젝트</dd></div><div><dt>장르</dt><dd>로그라이트 퍼즐, 시뮬레이션</dd></div><div><dt>플랫폼</dt><dd>PC 웹 브라우저, itch.io 공개</dd></div><div class="oiemo"><dt>의도한 감정</dt><dd>"내가 만든 연결이 원활히 작동하는 모습을 보며 느끼는 성취감"</dd></div></dl></div>
-<div class="pvi"><p class="pvn"><b>{{oiNum}}</b> / 06</p></div>
-<div class="pvbar {{oiRun}}"><button type="button" class="pvg {{oib0}}" style="--d:8.5s" onClick="{{oig0}}" aria-label="1번째 장면 콘센트가 조금만 더 가까웠다면"><i></i></button><button type="button" class="pvg {{oib1}}" style="--d:10s" onClick="{{oig1}}" aria-label="2번째 장면 누구의 요구를 먼저 해결할까?"><i></i></button><button type="button" class="pvg {{oib2}}" style="--d:9s" onClick="{{oig2}}" aria-label="3번째 장면 전선이 짧다면, 멀티탭을 옮겨볼까요?"><i></i></button><button type="button" class="pvg {{oib3}}" style="--d:9.5s" onClick="{{oig3}}" aria-label="4번째 장면 주민의 요구 충족"><i></i></button><button type="button" class="pvg {{oib4}}" style="--d:9s" onClick="{{oig4}}" aria-label="5번째 장면 집이 조금 더 커진다면?"><i></i></button><button type="button" class="pvg {{oib5}}" style="--d:10s" onClick="{{oig5}}" aria-label="6번째 장면 더 커진 집, 또 다른 선택"><i></i></button></div>
-<div class="oibtns"><a href="https://mohodu.github.io/octoplug/" class="btn" target="_blank" rel="noopener">포트폴리오 보기</a><a href="https://imvagueness.itch.io/octoplug" class="btn oiplay" target="_blank" rel="noopener">itch.io에서 플레이</a></div>
-</div>
-<div class="rt"><div class="pvtx" role="region" aria-roledescription="영상 컷신" aria-label="Octoplug 소개 컷신">
-<div class="pvx {{oic0}}" aria-hidden="{{oih0}}"><p class="pvk">01</p><h3 class="pvh"><span style="--i:0">콘센트가</span> <span style="--i:1">조금만</span> <span style="--i:2">더</span> <span style="--i:3">가까웠다면</span></h3><div class="pvbox"><video class="av" data-oi="0" src="/resume/octoplug/intro-media/play.mp4" poster="/resume/octoplug/intro-media/play.jpg" muted loop playsinline preload="none"></video><button type="button" class="pvnav pv-l" onClick="{{oiPrevGo}}" aria-label="이전 장면"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="pvnav pv-r" onClick="{{oiNextGo}}" aria-label="다음 장면"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div><p class="pvd">책상 아래, 아무리 전선을 당겨도 콘센트에 닿지 않았던 경험이 있나요? Octoplug는 이런 일상 속 작은 불편함에서 출발했습니다.</p></div>
-<div class="pvx {{oic1}}" aria-hidden="{{oih1}}"><p class="pvk">02</p><h3 class="pvh"><span style="--i:0">누구의</span> <span style="--i:1">요구를</span> <span style="--i:2">먼저</span> <span style="--i:3">해결할까?</span></h3><div class="pvbox"><video class="av" data-oi="1" src="/resume/octoplug/intro-media/demand.mp4" poster="/resume/octoplug/intro-media/demand.jpg" muted loop playsinline preload="none"></video><button type="button" class="pvnav pv-l" onClick="{{oiPrevGo}}" aria-label="이전 장면"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="pvnav pv-r" onClick="{{oiNextGo}}" aria-label="다음 장면"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div><p class="pvd">더위를 식히고 싶은 주민과 게임을 즐기고 싶은 주민. 기다려 줄 수 있는 시간은 서로 다릅니다. 누구의 요구를 먼저 해결하시겠어요?</p></div>
-<div class="pvx {{oic2}}" aria-hidden="{{oih2}}"><p class="pvk">03</p><h3 class="pvh"><span style="--i:0">전선이</span> <span style="--i:1">짧다면,</span> <span style="--i:2">멀티탭을</span> <span style="--i:3">옮겨볼까요?</span></h3><div class="pvbox"><video class="av" data-oi="2" src="/resume/octoplug/intro-media/connect.mp4" poster="/resume/octoplug/intro-media/connect.jpg" muted loop playsinline preload="none"></video><button type="button" class="pvnav pv-l" onClick="{{oiPrevGo}}" aria-label="이전 장면"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="pvnav pv-r" onClick="{{oiNextGo}}" aria-label="다음 장면"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div><p class="pvd">선풍기를 먼저 연결하고 싶지만 전선이 짧습니다. 멀티탭의 위치를 바꿔 전기가 흐를 길을 만들어 보세요.</p></div>
-<div class="pvx {{oic3}}" aria-hidden="{{oih3}}"><p class="pvk">04</p><h3 class="pvh"><span style="--i:0">주민의</span> <span style="--i:1">요구</span> <span style="--i:2">충족</span></h3><div class="pvbox"><video class="av" data-oi="3" src="/resume/octoplug/intro-media/powered.mp4" poster="/resume/octoplug/intro-media/powered.jpg" muted loop playsinline preload="none"></video><button type="button" class="pvnav pv-l" onClick="{{oiPrevGo}}" aria-label="이전 장면"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="pvnav pv-r" onClick="{{oiNextGo}}" aria-label="다음 장면"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div><p class="pvd">주민의 요구에 따라 제품을 연결하면 한 사람씩 제품을 사용하고 만족도가 올라갑니다</p></div>
-<div class="pvx {{oic4}}" aria-hidden="{{oih4}}"><p class="pvk">05</p><h3 class="pvh"><span style="--i:0">집이</span> <span style="--i:1">조금</span> <span style="--i:2">더</span> <span style="--i:3">커진다면?</span></h3><div class="pvbox"><video class="av" data-oi="4" src="/resume/octoplug/intro-media/reward.mp4" poster="/resume/octoplug/intro-media/reward.jpg" muted loop playsinline preload="none"></video><button type="button" class="pvnav pv-l" onClick="{{oiPrevGo}}" aria-label="이전 장면"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="pvnav pv-r" onClick="{{oiNextGo}}" aria-label="다음 장면"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div><p class="pvd">주민들의 요구를 해결하며 집을 성장시킵니다. 새로운 공간이 열리면 더 많은 가전제품을 관리할 수 있습니다.</p></div>
-<div class="pvx {{oic5}}" aria-hidden="{{oih5}}"><p class="pvk">06</p><h3 class="pvh"><span style="--i:0">더</span> <span style="--i:1">커진</span> <span style="--i:2">집,</span> <span style="--i:3">또</span> <span style="--i:4">다른</span> <span style="--i:5">선택</span></h3><div class="pvbox"><img src="/resume/octoplug/intro-media/house.jpg" alt="방마다 제품과 콘센트를 전선으로 연결한 플레이 화면" draggable="false"><button type="button" class="pvnav pv-l" onClick="{{oiPrevGo}}" aria-label="이전 장면"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="pvnav pv-r" onClick="{{oiNextGo}}" aria-label="다음 장면"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div><p class="pvd">새로운 방과 가전제품, 그리고 다시 찾아온 주민의 요구. 한정된 전력과 전선으로 점점 복잡해지는 집을 나만의 방식으로 설계해 보세요.</p><p class="pvend"><b>Octoplug</b><span>PC 웹 브라우저, itch.io 공개</span></p></div>
-</div></div>
-<!--/octoplug-intro-->
-</section>
-
-<section class="pg ly csp {{rv9}}" data-ch="2" data-mo="wire">
-<div class="lt"><p class="ey"><b>03</b>프로젝트</p><div class="cch"><span class="abct k2 on">규칙 설계</span><span class="cst">02 기대 감정 정의</span><span class="cst">03 패턴 및 시스템화</span></div><h2 class="kw ckw">연결할 이유를<br class="wbr"> 주민의 요구로 만들었습니다</h2><p class="ld">연결이 작동하는 성취감을 기준으로, 무엇을 먼저 연결할지 고르는 규칙을 더했습니다</p></div>
-<div class="rt"><ol class="cfl"><li class="cf p"><span class="cft">문제</span><b>연결할 이유가 약했습니다</b><p>초기 구상은 모든 제품을 효율적으로 연결하는 게임이라, 연결을 끝내야 하는 목적과 보상이 선명하지 않았습니다</p></li><li class="cf d"><span class="cft">설계</span><b>한정된 전력에 주민의 요구를 겹쳤습니다</b><p>주민 카드에 필요한 제품과 인내심을 표시하고, 집과 멀티탭의 허용 전력 안에서만 연결하게 했습니다</p></li><li class="cf r"><span class="cft">결과</span><b>연결 하나가 집의 성장으로</b><p>요구를 해결해 얻은 만족도가 보상과 집의 확장으로 이어지고, 방이 늘수록 배선 판단도 바뀝니다</p></li></ol><div class="cvz ba"><div class="bai"><span class="pill">Before</span><b>초기 구상의 목표</b><p>모든 제품의 연결 자체가 목표</p></div><div class="bai on"><span class="pill">After</span><b>바꾼 목표</b><p>주민의 요구를 해결하는 연결</p></div><img class="baimg" src="/resume/hero/f-oct-1.jpg" alt="주민 카드에 필요한 제품과 인내심이 표시된 장면"></div></div>
-</section>
-
-<section class="pg ly dlp {{rv10}}" data-ch="2" data-mo="ball">
+<section id="project-dolleye" class="pg ly dlp {{rv7}}" data-ch="2" data-mo="ball">
 <!--dolleye-intro--><div class="lt"><p class="ey"><b>03</b>프로젝트</p><h2 class="kw">DollEye Pinball</h2>
 <div class="pvld"><p class="pvone">유리눈을 원하는 방향으로 튕겨, 한 번이라도 더 콤보를 잇는 핀볼 로그라이트</p><dl class="pvfacts"><div><dt>기간</dt><dd>2026.07~08</dd></div><div><dt>팀</dt><dd>3인 팀 프로젝트</dd></div><div><dt>장르</dt><dd>다크 판타지 핀볼 로그라이트</dd></div><div><dt>플랫폼</dt><dd>PC 웹 브라우저, GitHub Pages 공개</dd></div><div class="dlemo"><dt>의도한 감정</dt><dd>"방금은 세 번 튕겼는데, 이번엔 네 번도 되겠어."</dd></div></dl></div>
 <div class="pvi"><p class="pvn"><b>{{dlNum}}</b> / 06</p></div>
@@ -1251,80 +1211,54 @@ body{margin:0} a{color:#1B1A33} a:hover{color:#4A4FC4} button,a{font-family:inhe
 <!--/dolleye-intro-->
 </section>
 
-<section class="pg ly csp {{rv11}}" data-ch="2" data-mo="ball">
-<div class="lt"><p class="ey"><b>03</b>프로젝트</p><div class="cch"><span class="abct k3 on">AI 활용</span><span class="cst">05 AI 및 팀 협업</span><span class="cst">06 검증과 테스트</span></div><h2 class="kw ckw">검증할 수 있는 크기로<br class="wbr"> 나눠 AI에게 맡겼습니다</h2><p class="ld">3인 팀에 개발 인력이 부족해, 개발 리드로서 AI가 구현을 맡을 작업 환경을 만들었습니다</p></div>
-<div class="rt"><ol class="cfl"><li class="cf p"><span class="cft">문제</span><b>어디서 틀렸는지 찾기 어려웠습니다</b><p>첫 웨이브 목업에 필요한 기획을 한 번에 넘기자 플리퍼가 반대로 움직이고 범퍼가 의도와 다르게 만들어졌습니다</p></li><li class="cf d"><span class="cft">설계</span><b>객체마다 나누고 확인을 나눴습니다</b><p>공, 플리퍼, 범퍼를 따로 만들어 확인한 뒤 연결하고, 규칙은 AI가 검사하고 조작감은 사람이 직접 쳐 보며 판단했습니다</p></li><li class="cf r"><span class="cft">결과</span><b>문제를 객체 안에서 찾았습니다</b><p>문제가 생기면 해당 객체의 테스트 씬에서 먼저 재현해 원인의 범위를 좁혔습니다</p></li></ol><div class="cvz obj"><div class="obr"><span class="ob"><b>공</b><small>브랜치와 테스트 씬</small></span><span class="ob"><b>플리퍼</b><small>브랜치와 테스트 씬</small></span><span class="ob"><b>범퍼</b><small>브랜치와 테스트 씬</small></span></div><span class="obm">연결은 한 담당자, 한 브랜치에서</span><div class="obc"><span class="ai"><b>AI</b>규칙 자동 검사, 코드 오류와 변경 범위</span><span class="hu"><b>사람</b>조작감, 기획서의 기대 경험과 일치</span></div></div></div>
-</section>
+<section id="project-octoplug" class="pg ly oip {{rv8}}" data-ch="2" data-mo="wire">
+<!--octoplug-intro--><div class="lt"><p class="ey"><b>03</b>프로젝트</p><h2 class="kw">Octoplug</h2>
+<div class="pvld"><p class="pvone">한정된 전력 안에서 주민에게 필요한 제품을 골라 연결하는 퍼즐</p><dl class="pvfacts"><div><dt>기간</dt><dd>2026.09</dd></div><div><dt>팀</dt><dd>개인 프로젝트</dd></div><div><dt>장르</dt><dd>로그라이트 퍼즐, 시뮬레이션</dd></div><div><dt>플랫폼</dt><dd>PC 웹 브라우저, itch.io 공개</dd></div><div class="oiemo"><dt>의도한 감정</dt><dd>"내가 만든 연결이 원활히 작동하는 모습을 보며 느끼는 성취감"</dd></div></dl></div>
+<div class="pvi"><p class="pvn"><b>{{oiNum}}</b> / 06</p></div>
+<div class="pvbar {{oiRun}}"><button type="button" class="pvg {{oib0}}" style="--d:8.5s" onClick="{{oig0}}" aria-label="1번째 장면 콘센트가 조금만 더 가까웠다면"><i></i></button><button type="button" class="pvg {{oib1}}" style="--d:10s" onClick="{{oig1}}" aria-label="2번째 장면 누구의 요구를 먼저 해결할까?"><i></i></button><button type="button" class="pvg {{oib2}}" style="--d:9s" onClick="{{oig2}}" aria-label="3번째 장면 전선이 짧다면, 멀티탭을 옮겨볼까요?"><i></i></button><button type="button" class="pvg {{oib3}}" style="--d:9.5s" onClick="{{oig3}}" aria-label="4번째 장면 주민의 요구 충족"><i></i></button><button type="button" class="pvg {{oib4}}" style="--d:9s" onClick="{{oig4}}" aria-label="5번째 장면 집이 조금 더 커진다면?"><i></i></button><button type="button" class="pvg {{oib5}}" style="--d:10s" onClick="{{oig5}}" aria-label="6번째 장면 더 커진 집, 또 다른 선택"><i></i></button></div>
 
-<section class="pg ly {{rv12}}" data-ch="2" data-mo="kimbap">
-<div class="lt"><p class="ey"><b>03</b>프로젝트</p><h2 class="kw">Rolling Kimbaps</h2><p class="ld">달리면서 재료를 골라 주문받은 김밥을 완성하는 런 게임</p>
-<div class="emo"><span>의도한 감정</span><p>"필요한 재료를 고를 기회와 여유"</p></div>
-<div class="mt"><span class="chip">2025.05~07</span><span class="chip">개인</span><span class="chip">게임 기획, Unity 개발</span></div></div>
-<div class="rt pin"><figure class="sh"><div class="shw"><video class="pvid" src="/resume/hero/v-rk.mp4" poster="/resume/hero/p-rk.jpg" muted loop playsinline preload="metadata" aria-label="재료를 고르며 달리는 Rolling Kimbaps 플레이 장면"></video></div></figure><ol class="flw"><li class=""><b><i>1</i>주문 받기</b><span>만들어야 할 김밥이 정해집니다</span></li><li class=""><b><i>2</i>달리며 고르기</b><span>장애물을 피하며 필요한 재료를 모읍니다</span></li><li class=""><b><i>3</i>김밥 완성</b><span>모은 재료로 주문을 완성합니다</span></li></ol></div>
-</section>
-
-<section class="pg ly csp {{rv13}}" data-ch="2" data-mo="kimbap">
-<div class="lt"><p class="ey"><b>03</b>프로젝트</p><div class="cch"><span class="abct k2 on">규칙 설계</span><span class="abct k2 on">Unity 개발</span><span class="cst">03 패턴 및 시스템화</span><span class="cst">07 문제 구조화 및 개선</span></div><h2 class="kw ckw">고를 수 있는 배치로<br class="wbr"> 재료 규칙을 바꿨습니다</h2><p class="ld">조합을 기대하려면 조합할 기회부터 있어야 한다고 보고, 주문과 보유 재료, 직전 배치로 다음 재료의 공급 기준을 정했습니다</p></div>
-<div class="rt"><ol class="cfl"><li class="cf p"><span class="cft">문제</span><b>원치 않는 재료까지 얻었습니다</b><p>점프 궤적에 재료가 겹치면 피하려던 재료도 함께 먹게 됐습니다</p></li><li class="cf d"><span class="cft">설계</span><b>간격과 한 열의 개수를 정했습니다</b><p>특정 점프를 예측하는 대신 이동 속도에 따라 간격을 조절하고, 한 열에는 재료를 최대 한 개만 놓았습니다</p></li><li class="cf r"><span class="cft">결과</span><b>런당 약 8회에서 2회로</b><p>원치 않는 다중 획득이 개선 전후 각 10회 테스트에서 런당 평균 약 8회에서 2회로 줄었습니다</p></li></ol><div class="cvz mbar"><p class="mbt">원치 않는 다중 획득<small>런당 평균, 개선 전후 각 10회 테스트</small></p><div class="mrow big"><span>개선 전</span><i style="--v:1"></i><em>약 8회</em></div><div class="mrow big on"><span>개선 후</span><i style="--v:.25"></i><em>약 2회</em></div></div></div>
-</section>
-
-<section class="pg ly {{rv14}}" data-ch="2" data-mo="namer">
-<div class="lt"><p class="ey"><b>03</b>프로젝트</p><h2 class="kw">NAMER</h2><p class="ld">카드로 사물에 성질을 부여해 길을 만드는 퍼즐</p>
-<div class="emo"><span>의도한 감정</span><p>"성질의 조합으로 다음 결과를 예상하는 재미"</p></div>
-<div class="mt"><span class="chip">2023.01~03</span><span class="chip">6인 팀</span><span class="chip">상호작용 규칙 기획, 개발, PM</span></div></div>
-<div class="rt pin"><figure class="sh"><div class="shw"><video class="pvid" src="/resume/hero/v-namer.mp4" poster="/resume/hero/p-namer.jpg" muted loop playsinline preload="metadata" aria-label="카드로 사물에 성질을 부여하는 NAMER 플레이 장면"></video></div></figure><ol class="flw"><li class=""><b><i>1</i>성질 부여</b><span>카드로 사물에 성질을 붙입니다</span></li><li class=""><b><i>2</i>상호작용</b><span>성질이 만나 결과가 생깁니다</span></li><li class=""><b><i>3</i>길 만들기</b><span>결과를 이어 길을 엽니다</span></li></ol></div>
-</section>
-
-<section id="value-2" class="pg ly csp {{rv15}}" data-ch="2" data-mo="namer">
-<div class="lt"><p class="ey"><b>03</b>프로젝트</p><div class="cch"><span class="abct k2 on">규칙 설계</span><span class="cst">03 패턴 및 시스템화</span></div><h2 class="kw ckw">부딪히는 성질에<br class="wbr"> 처리 기준을 정했습니다</h2><p class="ld">자유로운 조합에서도 플레이어가 다음 결과를 예상할 수 있어야 했습니다</p></div>
-<div class="rt"><ol class="cfl"><li class="cf p"><span class="cft">문제</span><b>결과가 서로 충돌했습니다</b><p>여러 성질이 함께 작용하면 소화와 발화처럼 충돌하는 결과가 생겼습니다</p></li><li class="cf d"><span class="cft">설계</span><b>우선순위와 조합 제한을 정의했습니다</b><p>가능한 상호작용과 충돌 시 처리 순서를 정리해 구현 규칙과 레벨 제작 도구에 연결했습니다</p></li><li class="cf r"><span class="cft">결과</span><b>규칙이 다음 퍼즐의 단서로</b><p>같은 조건에서 다음 결과를 예상할 수 있어, 배운 규칙이 새 조합으로 이어집니다</p></li></ol><div class="cvz rul"><span class="rp">성질 A</span><span class="rx">+</span><span class="rp">성질 B</span><span class="rx">→</span><span class="rq">처리 우선순위</span><span class="rx">→</span><span class="rp on">예상할 수 있는 결과</span><p>예: 소화와 발화처럼 서로 부딪히는 성질도 먼저 적용되는 기준이 있어 같은 조건에서 같은 결과가 납니다</p></div></div>
-</section>
-
-<section class="pg ly {{rv16}}" data-ch="3" data-mo="line">
-<div class="lt"><p class="ey"><b>04</b>포트폴리오 및 결과물</p><h2 class="kw">프로젝트 포트폴리오</h2><p class="ld">프로젝트마다 기획 의도와 설계, 결과를 자세히 정리한 페이지입니다</p></div>
-<div class="rt"><ul class="lkl"><li><a class="lk" href="https://mohodu.github.io/curtaincall/" target="_blank" rel="noopener"><span><b>CURTAINCALL</b><small>친구의 실수를 함께 수습하며 탈출하는 협동 서커스 게임</small></span><i>기획자 4인, 2026.09~</i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a></li><li><a class="lk" href="https://mohodu.github.io/octoplug/" target="_blank" rel="noopener"><span><b>Octoplug</b><small>한정된 전력 안에서 주민에게 필요한 제품을 연결하는 퍼즐</small></span><i>개인, 2026.09</i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a></li><li><a class="lk" href="https://mohodu.github.io/dolleye/" target="_blank" rel="noopener"><span><b>DollEye Pinball</b><small>유리눈을 튕겨 저주를 깨는 핀볼 로그라이트</small></span><i>3인 팀, 2026.07~08</i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a></li></ul></div>
-</section>
-
-<section id="summary" class="pg ly {{rv17}}" data-ch="3" data-mo="line">
-<div class="lt"><p class="ey"><b>04</b>포트폴리오 및 결과물</p><h2 class="kw">게임 분석 및 기획서</h2><p class="ld">분석 글은 블로그에, 기획서는 이 사이트에 정리했습니다</p></div>
-<div class="rt output-groups"><section aria-labelledby="planning-list"><h3 class="output-heading" id="planning-list">기획서</h3><ul class="lkl"><li><a class="lk" href="https://mohodu.github.io/overdrive/" target="_blank" rel="noopener"><span><b>필연의 인과율</b><small>나 혼자만 레벨업 ARISE OVERDRIVE, 이보라 신규 전용 무기 기획서</small></span><i>2026.11</i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a></li></ul></section><section aria-labelledby="analysis-list"><h3 class="output-heading" id="analysis-list">분석서</h3><ul class="lkl"><li><a class="lk" href="https://blog.naver.com/kl2598" target="_blank" rel="noopener"><span><b>게임 분석 블로그</b><small>장르 문법과 상용 게임의 시스템 구조를 분석한 글 모음</small></span><i>2026.08~현재</i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a></li><li><a class="lk" href="https://blog.naver.com/kl2598/224459682211" target="_blank" rel="noopener"><span><b>Big Walk 분석</b><small>UI, 플레이 유도</small></span><i>2026.10</i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a></li><li><a class="lk" href="https://blog.naver.com/kl2598/224436679466" target="_blank" rel="noopener"><span><b>How to Fish 분석</b><small>프렌드슬롭, 차별점 분석</small></span><i>2026.10</i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a></li><li><a class="lk" href="https://blog.naver.com/kl2598/224408770580" target="_blank" rel="noopener"><span><b>신데리아 분석</b><small>보상, 빌드 변화</small></span><i>2026.09</i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a></li><li><a class="lk" href="https://blog.naver.com/kl2598/224396266342" target="_blank" rel="noopener"><span><b>쿠키런 크럼블 분석</b><small>종합 분석, 화면 이동과 반복 조작, 화면 구성</small></span><i>2026.08</i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a></li></ul></section></div>
-</section>
-<section id="cover-1-1" class="pg ly clp {{rv18}}" data-ch="4" data-mo="line"><div class="lt"><p class="ey"><b>05</b>자기소개서</p><h2 class="kw">게임 기획을 하게 된 계기</h2></div><div class="rt cl"><p class="cllead">설명 없이도 시스템을 익히고 즐기는 경험을 만들고 싶어 게임을 시작했습니다</p>
-<div class="clcards k3">
-<div class="clcard"><span class="ptag">계기</span><b>포탈 2의 첫 포탈</b><p>포탈 너머에 선 제 캐릭터를 보고 두 포탈이 연결된다는 걸 스스로 알았습니다. 이런 경험을 만들고 싶어 Unity 개발을 시작했습니다.</p></div>
-<div class="clcard"><span class="ptag">전환</span><b>링고시티에서 바꾼 대화 흐름</b><p>AI 영어 자유대화에서 한 번 틀린 아이가 연이어 틀리는 것을 로그로 찾았습니다. NPC 반응 뒤 원래 질문을 다시 들려주자고 제안해 반영됐고, 아이들은 대화가 쉽고 재미있어졌다고 했습니다.</p></div>
-<div class="clcard slot"><span class="ptag">목표</span><b>구상한 재미를 직접 확인하는 기획자</b><p class="company-slot">플레이어가 기대하는 경험에 새로운 재미를 자연스럽게 더하는 게임을 만들고 싶습니다. AI와 함께 기획과 개발을 오가며, 구상한 재미를 직접 구현하고 플레이로 확인하는 기획자가 되겠습니다.</p></div>
 </div>
-<div class="diagram"><b>링고시티 자유대화 흐름의 변화</b><div class="flow"><span>NPC 질문</span><em>→</em><span>오답</span><em>→</em><span>NPC 반응</span><em>→</em><span class="new">원래 질문 다시 듣기</span><em>→</em><span>다시 답하기</span></div></div></div></section><section id="cover-2-1" class="pg ly clp {{rv19}}" data-ch="4" data-mo="line"><div class="lt"><p class="ey"><b>05</b>자기소개서</p><h2 class="kw">협업하며 가장 어려웠던 경험과 극복 과정</h2></div><div class="rt cl"><p class="cllead">의견이 갈리면 각 제안을 직접 플레이해 보고, 의도한 재미가 더 잘 사는 쪽을 함께 고릅니다</p>
+<div class="rt"><div class="pvtx" role="region" aria-roledescription="영상 컷신" aria-label="Octoplug 소개 컷신">
+<div class="pvx {{oic0}}" aria-hidden="{{oih0}}"><p class="pvk">01</p><h3 class="pvh"><span style="--i:0">콘센트가</span> <span style="--i:1">조금만</span> <span style="--i:2">더</span> <span style="--i:3">가까웠다면</span></h3><div class="pvbox"><video class="av" data-oi="0" src="/resume/octoplug/intro-media/play.mp4" poster="/resume/octoplug/intro-media/play.jpg" muted loop playsinline preload="none"></video><button type="button" class="pvnav pv-l" onClick="{{oiPrevGo}}" aria-label="이전 장면"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="pvnav pv-r" onClick="{{oiNextGo}}" aria-label="다음 장면"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div><p class="pvd">책상 아래, 아무리 전선을 당겨도 콘센트에 닿지 않았던 경험이 있나요? Octoplug는 이런 일상 속 작은 불편함에서 출발했습니다.</p></div>
+<div class="pvx {{oic1}}" aria-hidden="{{oih1}}"><p class="pvk">02</p><h3 class="pvh"><span style="--i:0">누구의</span> <span style="--i:1">요구를</span> <span style="--i:2">먼저</span> <span style="--i:3">해결할까?</span></h3><div class="pvbox"><video class="av" data-oi="1" src="/resume/octoplug/intro-media/demand.mp4" poster="/resume/octoplug/intro-media/demand.jpg" muted loop playsinline preload="none"></video><button type="button" class="pvnav pv-l" onClick="{{oiPrevGo}}" aria-label="이전 장면"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="pvnav pv-r" onClick="{{oiNextGo}}" aria-label="다음 장면"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div><p class="pvd">더위를 식히고 싶은 주민과 게임을 즐기고 싶은 주민. 기다려 줄 수 있는 시간은 서로 다릅니다. 누구의 요구를 먼저 해결하시겠어요?</p></div>
+<div class="pvx {{oic2}}" aria-hidden="{{oih2}}"><p class="pvk">03</p><h3 class="pvh"><span style="--i:0">전선이</span> <span style="--i:1">짧다면,</span> <span style="--i:2">멀티탭을</span> <span style="--i:3">옮겨볼까요?</span></h3><div class="pvbox"><video class="av" data-oi="2" src="/resume/octoplug/intro-media/connect.mp4" poster="/resume/octoplug/intro-media/connect.jpg" muted loop playsinline preload="none"></video><button type="button" class="pvnav pv-l" onClick="{{oiPrevGo}}" aria-label="이전 장면"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="pvnav pv-r" onClick="{{oiNextGo}}" aria-label="다음 장면"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div><p class="pvd">선풍기를 먼저 연결하고 싶지만 전선이 짧습니다. 멀티탭의 위치를 바꿔 전기가 흐를 길을 만들어 보세요.</p></div>
+<div class="pvx {{oic3}}" aria-hidden="{{oih3}}"><p class="pvk">04</p><h3 class="pvh"><span style="--i:0">주민의</span> <span style="--i:1">요구</span> <span style="--i:2">충족</span></h3><div class="pvbox"><video class="av" data-oi="3" src="/resume/octoplug/intro-media/powered.mp4" poster="/resume/octoplug/intro-media/powered.jpg" muted loop playsinline preload="none"></video><button type="button" class="pvnav pv-l" onClick="{{oiPrevGo}}" aria-label="이전 장면"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="pvnav pv-r" onClick="{{oiNextGo}}" aria-label="다음 장면"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div><p class="pvd">주민의 요구에 따라 제품을 연결하면 한 사람씩 제품을 사용하고 만족도가 올라갑니다</p></div>
+<div class="pvx {{oic4}}" aria-hidden="{{oih4}}"><p class="pvk">05</p><h3 class="pvh"><span style="--i:0">집이</span> <span style="--i:1">조금</span> <span style="--i:2">더</span> <span style="--i:3">커진다면?</span></h3><div class="pvbox"><video class="av" data-oi="4" src="/resume/octoplug/intro-media/reward.mp4" poster="/resume/octoplug/intro-media/reward.jpg" muted loop playsinline preload="none"></video><button type="button" class="pvnav pv-l" onClick="{{oiPrevGo}}" aria-label="이전 장면"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="pvnav pv-r" onClick="{{oiNextGo}}" aria-label="다음 장면"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div><p class="pvd">주민들의 요구를 해결하며 집을 성장시킵니다. 새로운 공간이 열리면 더 많은 가전제품을 관리할 수 있습니다.</p></div>
+<div class="pvx {{oic5}}" aria-hidden="{{oih5}}"><p class="pvk">06</p><h3 class="pvh"><span style="--i:0">더</span> <span style="--i:1">커진</span> <span style="--i:2">집,</span> <span style="--i:3">또</span> <span style="--i:4">다른</span> <span style="--i:5">선택</span></h3><div class="pvbox"><img src="/resume/octoplug/intro-media/house.jpg" alt="방마다 제품과 콘센트를 전선으로 연결한 플레이 화면" draggable="false"><button type="button" class="pvnav pv-l" onClick="{{oiPrevGo}}" aria-label="이전 장면"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="pvnav pv-r" onClick="{{oiNextGo}}" aria-label="다음 장면"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div><p class="pvd">새로운 방과 가전제품, 그리고 다시 찾아온 주민의 요구. 한정된 전력과 전선으로 점점 복잡해지는 집을 나만의 방식으로 설계해 보세요.</p><p class="pvend"><b>Octoplug</b><span>PC 웹 브라우저, itch.io 공개</span></p></div>
+</div></div>
+<!--/octoplug-intro-->
+</section>
+
+<section id="summary" class="pg ly results-page {{rv9}}" data-ch="3" data-mo="line">
+<div class="lt"><p class="ey"><b>04</b>포트폴리오 및 결과물</p><h2 class="kw">포트폴리오 및 결과물</h2></div>
+<div class="rt"><ul class="lkl"><li><a class="lk" href="https://mohodu.github.io/curtaincall/" target="_blank" rel="noopener"><span><b>CURTAINCALL</b><small>친구의 실수를 함께 수습하며 탈출하는 협동 서커스 게임</small></span><i>기획자 4인, 2026.09~</i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a></li><li><a class="lk" href="https://mohodu.github.io/dolleye/" target="_blank" rel="noopener"><span><b>DollEye Pinball</b><small>유리눈을 튕겨 저주를 깨는 핀볼 로그라이트</small></span><i>3인 팀, 2026.07~08</i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a></li><li><a class="lk" href="https://mohodu.github.io/overdrive/" target="_blank" rel="noopener"><span><b>필연의 인과율</b><small>나 혼자만 레벨업 ARISE OVERDRIVE, 이보라 신규 전용 무기 기획서</small></span><i>2026.11</i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a></li><li><a class="lk" href="https://blog.naver.com/kl2598" target="_blank" rel="noopener"><span><b>게임 분석 블로그</b><small>장르 문법과 상용 게임의 시스템 구조를 분석한 글 모음</small></span><i>2026.08~현재</i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a></li></ul></div>
+</section>
+
+<section id="cover-1-1" class="pg ly clp {{rv10}}" data-ch="4" data-mo="line"><div class="lt"><p class="ey"><b>05</b>자기소개서</p><h2 class="kw">게임 기획을 하게 된 계기</h2></div><div class="rt cl"><p class="cllead">플레이어가 스스로 이해하고 즐기는 경험을 만들고 싶습니다</p>
 <div class="clcards k3">
-<div class="clcard"><span class="ptag">상황</span><b>연쇄 반응의 순서 기준</b><p>개발자 6명이 만든 퍼즐 게임 'Namer'의 팀장이었습니다. 사물의 성질이 연쇄로 작용하는 게임이라, 플레이어가 다음 변화를 예상할 수 있는 순서 기준이 필요했습니다.</p></div>
-<div class="clcard"><span class="ptag">시도</span><b>모든 성질에 우선순위</b><p>두 사물이 만나면 네 성질에 서로 다른 숫자가 붙어, 어느 숫자로 첫 반응을 예상할지 헷갈렸습니다.</p></div>
-<div class="clcard"><span class="ptag">해결</span><b>주변을 바꾸는 성질 기준</b><p>성질을 주변을 바꾸는 성질과 자신이 바뀌는 성질로 나누고, 연쇄를 일으키는 쪽부터 순서를 정하자고 제안했습니다. 두 방식을 함께 플레이해 비교한 뒤 팀이 이 기준을 택했습니다.</p></div>
-</div>
-<div class="diagram"><b>두 방식을 직접 플레이해 비교</b><div class="flow"><span>각자의 제안</span><em>→</em><span>팀원과 직접 플레이</span><em>→</em><span>플레이어에게 주려던 재미로 비교</span><em>→</em><span class="new">팀의 기준으로 채택</span></div></div></div></section><section id="cover-3-1" class="pg ly clp {{rv20}}" data-ch="4" data-mo="line"><div class="lt"><p class="ey"><b>05</b>자기소개서</p><h2 class="kw">인상 깊었던 게임 분석</h2></div><div class="rt cl"><p class="cllead">'Big Walk'를 작품성, 상업성, 기술성, 재미로 평가했습니다</p>
-<div class="clcards k4">
-<div class="clcard"><span class="ptag">작품성</span><b>안내 없이 스스로 정하는 길</b><p>숲과 대비되는 단색 구조물이 눈에 띄어 어디로 갈지 스스로 정할 수 있었습니다. 호주 국립공원에서 녹음한 소리가 친구들과 산책하는 기분을 더했습니다.</p></div>
-<div class="clcard"><span class="ptag">상업성</span><b>영상 하나가 일행의 구매로</b><p>도구를 빼앗아 던지는 장난은 짧은 영상으로도 재미가 전해지고, 2~12명이 함께할 수 있습니다. 출시 25% 할인으로 각자 사는 부담을 낮춰 6일 만에 100만 장을 넘겼습니다.</p></div>
-<div class="clcard"><span class="ptag">기술성</span><b>거리에 따라 달라지는 대화</b><p>멀어질수록 목소리가 작아지고 채팅도 읽기 어려워지며, 방음 유리 너머로는 닿지 않습니다. 무전기와 손짓을 고르며 같은 공간에 있다는 감각이 선명해졌습니다.</p></div>
-<div class="clcard"><span class="ptag">재미</span><b>나눠 든 도구로 생기는 협동</b><p>한 번에 하나만 들 수 있어, 쌍안경을 든 친구에게 토템을 든 제가 길을 묻는 식으로 서로 부탁하고 도울 일이 생겼습니다.</p></div>
-</div></div></section><section id="cover-4-1" class="pg ly clp {{rv21}}" data-ch="4" data-mo="line"><div class="lt"><p class="ey"><b>05</b>자기소개서</p><h2 class="kw">게임 개발에서 기획으로, 준비해 온 노력과 성과</h2></div><div class="rt cl"><p class="cllead">개발에서는 바꾸기 쉬운 구조를, 기획에서는 플레이어가 재미를 스스로 발견하는 단서를 고민해 왔습니다</p>
+<div class="clcard"><span class="ptag">계기</span><b>포탈 2에서 설명 없이 규칙을 발견했습니다</b><p>포탈 너머의 제 캐릭터를 보고 공간의 연결을 이해했습니다. 이런 경험을 만들고 싶어 Unity 개발을 시작했습니다.</p></div>
+<div class="clcard"><span class="ptag">전환</span><b>대화 흐름을 바꾸며 기획의 보람을 느꼈습니다</b><p>링고시티에서 오답 뒤 질문을 다시 들려주자고 제안했습니다. 아이들은 대화가 쉽고 재미있어졌다고 했습니다.</p></div>
+<div class="clcard slot"><span class="ptag">목표</span><b>구상한 재미를 직접 구현하고 확인합니다</b><p class="company-slot">익숙한 경험에 새로운 재미를 더하고 싶습니다. 기획과 개발을 오가며 플레이로 확인하겠습니다.</p></div>
+</div></div></section><section id="cover-2-1" class="pg ly clp {{rv11}}" data-ch="4" data-mo="line"><div class="lt"><p class="ey"><b>05</b>자기소개서</p><h2 class="kw">협업하며 의견 차이를 해결한 방법</h2></div><div class="rt cl"><p class="cllead">의견이 갈릴 때는 함께 플레이하고, 의도한 재미를 기준으로 결정합니다</p>
 <div class="clcards k3">
-<div class="clcard"><span class="ptag">개발</span><b>조합할 수 있게 나눈 대화 흐름</b><p>링고시티 자유대화가 세 종류로 늘자 리팩터링 기간을 요청해 진입, 대화, 채점, 결과를 따로 조합하게 바꿨습니다. 남은 개발 시간이 줄고 프로토타입을 먼저 제안할 수 있었습니다.</p></div>
-<div class="clcard"><span class="ptag">분석</span><b>차별점보다 재미를 먼저</b><p>스터디에서 최신 게임을 꾸준히 분석하며, 새로운 장치보다 그 장치가 플레이어에게 주는 재미를 먼저 살피게 됐습니다.</p></div>
-<div class="clcard"><span class="ptag">기획</span><b>CURTAINCALL 리허설 흐름</b><p>공연 중 무엇을 할지 모르겠다는 반응에, 무대를 가리는 안내창 대신 리허설을 거쳐 공연에 들어가는 흐름을 제안했습니다. 다음 테스트에서 리허설에서만 20분 넘게 연습한 팀도 있었습니다.</p></div>
-</div>
-<div class="diagram"><b>준비해 온 과정</b><div class="flow"><span>유니티 개발자 과정<br>2022</span><em>→</em><span>링고시티 Unity 개발<br>2023~2025</span><em>→</em><span>게임 기획 과정과 분석 스터디<br>2026</span><em>→</em><span class="new">CURTAINCALL 시스템 기획<br>2026.09~</span></div></div></div></section><section id="cover-5-1" class="pg ly clp {{rv22}}" data-ch="4" data-mo="line"><div class="lt"><p class="ey"><b>05</b>자기소개서</p><h2 class="kw">가장 자신 있는 역량과 더 넓혀 갈 방향</h2></div><div class="rt cl"><p class="cllead">문제를 원인별로 나눠 하나씩 확인하는 구조화가 가장 자신 있는 역량입니다</p>
+<div class="clcard"><span class="ptag">문제</span><b>연쇄 반응의 순서를 두고 의견이 갈렸습니다</b><p>6인 퍼즐 게임 NAMER의 팀장으로, 플레이어가 다음 반응을 예상할 수 있는 처리 기준을 논의했습니다.</p></div>
+<div class="clcard"><span class="ptag">비교</span><b>두 가지 처리 방식을 직접 플레이했습니다</b><p>모든 성질에 순위를 매긴 안과, 주변을 바꾸는 성질부터 순서를 정한 안을 비교했습니다.</p></div>
+<div class="clcard"><span class="ptag">결정</span><b>다음 반응을 예측하기 쉬운 기준을 택했습니다</b><p>팀은 연쇄를 일으키는 성질을 기준으로 채택했습니다. 각자의 선호보다 게임이 주려던 재미로 합의했습니다.</p></div>
+</div></div></section><section id="cover-3-1" class="pg ly clp {{rv12}}" data-ch="4" data-mo="line"><div class="lt"><p class="ey"><b>05</b>자기소개서</p><h2 class="kw">개발에서 기획으로 넓혀 온 경험</h2></div><div class="rt cl"><p class="cllead">바꾸기 쉬운 개발 구조에서, 재미를 발견하게 하는 기획으로 나아갔습니다</p>
+<div class="clcards k3">
+<div class="clcard"><span class="ptag">개발</span><b>대화 3종이 같은 UI와 흐름을 재사용하게 했습니다</b><p>링고시티의 진입, 대화, 채점, 결과를 나눴습니다. 후속 개발 시간을 줄이고 프로토타입을 먼저 제안했습니다.</p></div>
+<div class="clcard"><span class="ptag">분석</span><b>새로운 장치보다 플레이어의 재미를 먼저 봅니다</b><p>게임 분석 스터디에서 차별점 자체보다 그 장치가 만드는 경험을 살폈습니다.</p></div>
+<div class="clcard"><span class="ptag">기획</span><b>설명창 대신 직접 익히는 리허설을 제안했습니다</b><p>CURTAINCALL에서 공연 전 연습 흐름을 제안했습니다. 다음 테스트에는 20분 넘게 리허설을 즐긴 팀도 있었습니다.</p></div>
+</div></div></section><section id="cover-4-1" class="pg ly clp {{rv13}}" data-ch="4" data-mo="line"><div class="lt"><p class="ey"><b>05</b>자기소개서</p><h2 class="kw">자신 있는 역량과 넓혀 갈 방향</h2></div><div class="rt cl"><p class="cllead">문제를 원인별로 나누고, 하나씩 확인합니다</p>
 <div class="clcards k2">
-<div class="clcard"><span class="ptag">강점</span><b>피하기 어렵다는 반응을 두 질문으로</b><p>'Rolling Kimbaps'에서 '피할 대상이 보이는가'를 확인해 UI가 가리는 영역을 줄이고, '점프로 피할 수 있는가'를 살펴 재료를 한 열에 하나씩 놓았습니다. 원치 않는 재료 동시 획득이 한 판 평균 약 8회에서 2회로 줄었습니다.</p></div>
-<div class="clcard"><span class="ptag">방향</span><b>여러 AI 모델을 잇는 방식</b><p>CURTAINCALL에서 기획자가 의도와 완료 기준을 정하고, AI가 구현과 코드 검사를, 팀원이 플레이로 수정 방향을 판단하는 흐름을 설계했습니다. 앞으로 모델마다 잘하는 일을 나누고, 사람이 확정한 내용을 다음 모델에 넘겨 기획 의도가 이어지게 하겠습니다.</p></div>
-</div>
-<div class="diagram"><b>설계한 흐름과 더 시도해 볼 방식</b><div class="flow"><span>기획자<br>의도와 완료 기준</span><em>→</em><span>AI<br>구현과 코드 검사</span><em>→</em><span>팀원<br>플레이로 수정 방향 판단</span></div><div class="flow"><span>모델 A의 결과</span><em>→</em><span class="new">사람이 확정할 내용</span><em>→</em><span>모델 B에 전달할 기획 의도</span></div></div></div></section><section id="cover-6-1" class="pg ly clp {{rv23}}" data-ch="4" data-mo="line"><div class="lt"><p class="ey"><b>05</b>자기소개서</p><h2 class="kw">AI로 작업하는 환경과 방식</h2></div><div class="rt cl"><p class="cllead">AI가 필요한 문서만 읽게 하고, 누가 이어받아도 남은 일부터 시작하게 합니다</p>
+<div class="clcard"><span class="ptag">강점</span><b>피하기 어려운 이유를 시야와 배치로 나눴습니다</b><p>Rolling Kimbaps의 UI 가림과 재료 배치를 고쳤습니다. 원치 않는 동시 획득이 한 판 평균 약 8회에서 2회로 줄었습니다.</p></div>
+<div class="clcard"><span class="ptag">확장</span><b>여러 AI 모델 사이에도 기획 의도를 이어 갑니다</b><p>CURTAINCALL에서 사람과 AI의 검증 역할을 나눴습니다. 이제는 모델별 강점과 사람이 확정할 내용을 구분해 협업을 넓히려 합니다.</p></div>
+</div></div></section><section id="cover-5-1" class="pg ly clp {{rv14}}" data-ch="4" data-mo="line"><div class="lt"><p class="ey"><b>05</b>자기소개서</p><h2 class="kw">AI로 작업하는 환경과 방식</h2></div><div class="rt cl"><p class="cllead">필요한 기록을 바로 찾고, 담당자가 바뀌어도 남은 일부터 이어 갑니다</p>
 <div class="clcards k3">
-<div class="clcard"><span class="ptag">읽는 순서</span><b>AGENTS.md와 요청별 표</b><p>AI가 처음 읽는 AGENTS.md에 필수 명령과 확인 순서를 적고, 요청별로 참고할 폴더와 절차를 표로 잇습니다. 문서 머리말에 언제 읽을지 적어 필요한 문서만 읽게 합니다.</p></div>
-<div class="clcard"><span class="ptag">지식 정리</span><b>네 갈래로 나눈 기록</b><p>새 지식은 협업 규칙, 엔진 사용법, 프로젝트 결정, 개별 작업 폴더에 나눠 저장합니다. 토큰과 시간을 아끼고 다른 기능의 규칙을 잘못 적용하는 일을 줄입니다.</p></div>
-<div class="clcard"><span class="ptag">이어받기</span><b>남은 일부터 확인</b><p>작업마다 담당자, 구현할 내용, 관련 기획, 결과와 남은 일을 같은 양식으로 남깁니다. 반복 절차는 스킬로 등록해 "제출해줘" 한마디로 병합을 요청합니다.</p></div>
-</div>
-<div class="diagram"><b>담당자나 PC가 바뀌었을 때</b><div class="flow"><span>하던 작업 이어서 하자</span><em>→</em><span>표에서 작업 기록 찾기</span><em>→</em><span>남은 일부터 확인</span><em>→</em><span class="new">제출해줘로 병합 요청</span></div></div></div></section>
+<div class="clcard"><span class="ptag">읽기</span><b>요청마다 읽을 문서와 순서를 정합니다</b><p>첫 안내 문서에 명령과 확인 순서를 적고, 작업별 참고 폴더를 표로 연결합니다.</p></div>
+<div class="clcard"><span class="ptag">정리</span><b>공통 규칙과 개별 작업 기록을 분리합니다</b><p>협업 규칙, 엔진 사용법, 프로젝트 결정, 개별 작업을 나눠 필요한 기록만 읽게 합니다.</p></div>
+<div class="clcard"><span class="ptag">인계</span><b>결과와 남은 일을 같은 양식으로 남깁니다</b><p>담당자와 PC가 바뀌어도 작업을 이어받게 합니다. 반복 절차는 짧은 명령으로 실행하게 묶습니다.</p></div>
+</div></div></section><!--resume-body-end-->
 </div>
 <div class="shint {{hintCls}}" aria-hidden="true"><span class="ms"><i></i></span><b></b></div>
 </main>
@@ -1598,176 +1532,20 @@ class Component extends DCLogic {
     const go = (v, ok) => { if (ok && v._in && !this.state.paused && !reduce) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause(); };
     if (this.trks.h) this.trks.h.querySelectorAll('video').forEach((v) => go(v, true));
     if (this.sc) this.sc.querySelectorAll('video.pvid').forEach((v) => go(v, true));
-    if (this.H && this.H.reel) go(this.H.reel, this.hPw);
+    if (this.hero) this.hero.querySelectorAll('video').forEach(v => go(v, !document.hidden));
   }
-  // 하이라이트 영상의 장면이 바뀌면 왼쪽 위 게임 이름을 바꾼다(초 단위 시작 시각)
-  reelLabel() {
-    const v = this.H.reel, lab = this.H.lab; if (!v || !lab) return;
-    const L = [[0, 'CURTAINCALL'], [8.35, 'Octoplug'], [11.05, 'DollEye Pinball'], [16.45, 'Rolling Kimbaps'], [19.15, 'NAMER']];
-    let n = L[0][1]; L.forEach((x) => { if (v.currentTime >= x[0]) n = x[1]; });
-    if (lab.textContent !== n) { lab.textContent = n; lab.classList.remove('hlab-in'); void lab.offsetWidth; lab.classList.add('hlab-in'); }
-  }
-  // 첫 화면 연출. 물체마다 자기 시계를 갖는다. 올린 물체의 시계만 멈춰 그 자리에 서고, 움직임 멈춤 중이거나 다른 쪽을 보는 동안은 모든 시계가 멈춘다
+  // 표지의 세 영상은 보이는 동안에만 무음으로 재생한다.
   heroBind(el) {
     this.hero = el;
-    const q = (s) => el.querySelector(s), qa = (s) => Array.prototype.slice.call(el.querySelectorAll(s));
-    this.H = { svg: qa('.h-svg'), rope: q('.h-rope'), cab: qa('.h-cab'), plug: q('.h-plug'), out: q('.h-out'), w: qa('.h-w'), kim: q('.h-kim'), eye: q('.h-eye'), ring: q('.h-ring'), pr: q('.h-pr'), rose: q('.h-rose'), boss: q('.h-boss'), reel: q('.hvid'), lab: q('.hlabt'), pop: q('.h-pop'), l: [q('.hl1 span'), q('.hl2 span'), q('.hl3 span')] };
-    this.hT = 0; this.hC = { w0: 0, w1: 0, w2: 0, w3: 0, eye: 0, kim: 0, pr: 0, boss: 0, plug: 0 }; this.hHov = null;
-    this.hLast = null; this.hKey = null; this.hDone = false; this.hPw = false; this.hRev = [-1, -1, -1];
-    // 포트폴리오가 있는 프로젝트의 물체만 팝업과 링크를 단다
-    const P = {
-      cc: { n: 'CURTAINCALL', k: '팀', d: '2026.09~', t: ['협동', '공포', '방탈출', '프렌드슬롭', 'AI협업'] },
-      oct: { n: 'Octoplug', k: '개인', d: '2026.09', t: ['로그라이트퍼즐', '시뮬레이션', '정보표현', 'AI협업'] },
-      doll: { n: 'DollEye Pinball', k: '팀', d: '2026.07~08', t: ['핀볼', '로그라이트', '다크판타지', '물리규칙', 'AI협업'] }
-    };
-    const keyOf = (a) => a.classList.contains('h-w') ? 'w' + H.w.indexOf(a) : a.classList.contains('h-eye') ? 'eye' : a.classList.contains('h-boss') ? 'boss' : 'plug';
-    const H = this.H;
-    qa('.h-lk').forEach((a) => {
-      const k = keyOf(a), p = P[a.getAttribute('data-p')];
-      const on = () => {
-        this.hHov = k;
-        H.pop.innerHTML = '<b>' + p.n + '</b><span class="pm"><i>' + p.k + '</i>' + p.d + '</span><span class="pt">' + p.t.map((x) => '<em>#' + x + '</em>').join('') + '</span><span class="pg2">포트폴리오 보기<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>';
-        const hr = el.getBoundingClientRect(), ar = a.getBoundingClientRect();
-        H.pop.classList.add('on');
-        const pw = H.pop.offsetWidth, ph = H.pop.offsetHeight;
-        const x = Math.max(12, Math.min(hr.width - pw - 12, ar.left - hr.left + ar.width / 2 - pw / 2));
-        let y = ar.top - hr.top - ph - 12; let below = false;
-        if (y < 64) { y = ar.bottom - hr.top + 12; below = true; }
-        H.pop.style.transform = 'translate(' + x.toFixed(0) + 'px,' + y.toFixed(0) + 'px)';
-        H.pop.classList.toggle('bl', below);
-      };
-      const off = () => { if (this.hHov === k) this.hHov = null; H.pop.classList.remove('on'); };
-      a.addEventListener('pointerenter', on); a.addEventListener('focus', on);
-      a.addEventListener('pointerleave', off); a.addEventListener('blur', off);
-    });
-    if (H.reel) { this.prepVideo(H.reel); H.reel.addEventListener('timeupdate', () => this.reelLabel()); }
-    const re = () => { this.hMeasure(); if (this.hStatic) this.hDraw(); };
-    if (window.ResizeObserver) { this.hro = new ResizeObserver(re); this.hro.observe(el); }
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(re);
-    this.hMeasure();
-    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) { this.hStatic = true; this.hT = 7.5; Object.keys(this.hC).forEach((k) => { this.hC[k] = 7.5; }); this.hDraw(); return; }
-    this.hTick = (now) => {
-      this.hRaf = requestAnimationFrame(this.hTick);
-      const dt = this.hLast == null ? 0 : Math.min(0.05, (now - this.hLast) / 1000); this.hLast = now;
-      if (this.state.paused) return;
-      if (this.sc && this.sc.scrollTop > this.hero.offsetHeight * 0.95) return;
-      this.hT += dt; Object.keys(this.hC).forEach((k) => { if (k !== this.hHov) this.hC[k] += dt; });
-      this.hDraw();
-    };
-    this.hRaf = requestAnimationFrame(this.hTick);
+    el.querySelectorAll('video').forEach(v => this.prepVideo(v));
+    el.querySelectorAll('a[href*="#"]').forEach(a => a.addEventListener('click', e => {
+      e.preventDefault(); this.goAnchor('#' + a.getAttribute('href').split('#')[1]);
+    }));
   }
-  hMeasure() {
-    const el = this.hero, H = this.H; if (!el || !H) return;
-    const W = el.clientWidth, Ht = el.clientHeight; if (!W || !Ht) return;
-    const s = Math.max(0.6, Math.min(1.15, Ht / 730, W / 1200 + 0.25));
-    el.style.setProperty('--hs', s.toFixed(3));
-    const r = el.getBoundingClientRect();
-    const L = H.l.map((n) => { const b = n.getBoundingClientRect(); return { x: b.left - r.left, r: b.right - r.left, t: b.top - r.top, b: b.bottom - r.top, w: b.width, h: b.height }; });
-    const fy = Ht - 24 * s;
-    const sag = Math.min(Ht * 0.022, 18);
-    // 외줄은 영상 액자 바로 위에 건다. 줄의 가장 낮은 가운데가 액자 위 끝보다 조금 위에 오게
-    const fr = el.querySelector('.hreel'); const frT = fr ? fr.getBoundingClientRect().top - r.top : Ht * 0.17;
-    const ry = Math.max(40, frT - sag - 8 * s);
-    this.G = { W, H: Ht, s, L, fy, ry, sag };
-    H.svg.forEach((v) => v.setAttribute('viewBox', '0 0 ' + W + ' ' + Ht));
-    H.rope.setAttribute('d', 'M-20 ' + ry.toFixed(1) + ' Q' + (W / 2).toFixed(1) + ' ' + (ry + 2 * sag).toFixed(1) + ' ' + (W + 20) + ' ' + ry.toFixed(1));
-    H.rope.setAttribute('stroke-width', (4 * s).toFixed(2));
-    this.ropeLen = H.rope.getTotalLength ? H.rope.getTotalLength() : W + 40;
-    H.rope.style.strokeDasharray = this.ropeLen.toFixed(1);
-    H.cab[0].setAttribute('stroke-width', (7 * s).toFixed(2)); H.cab[1].setAttribute('stroke-width', (2.6 * s).toFixed(2)); H.cab[1].setAttribute('stroke-dasharray', '7 7');
-    this.G.tapX = W - 100 * s;
-    H.out.style.transform = 'translate(' + this.G.tapX.toFixed(1) + 'px,' + fy.toFixed(1) + 'px) translateY(-50%)';
-  }
-  hDraw() {
-    const G = this.G, H = this.H, C = this.hC; if (!G || !H) return;
-    const t = this.hT, W = G.W, s = G.s, L = G.L, fy = G.fy, ry = G.ry, sag = G.sag;
-    const cl = (v, a, b) => Math.max(a, Math.min(b, v));
-    const u = (x) => cl((x + 20) / (W + 40), 0, 1);
-    const ropeY = (x) => ry + 4 * sag * u(x) * (1 - u(x));
-    const put = (el, x, y, rest) => { el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) ' + rest; };
-    const reveal = [-1, -1, -1];
-    // 외줄이 왼쪽부터 그어진다
-    const rp = cl(t / 0.8, 0, 1);
-    H.rope.style.strokeDashoffset = (this.ropeLen * Math.pow(1 - rp, 3)).toFixed(1);
-    // Octoplug 플러그가 바닥 전선을 끌고 오른쪽 멀티탭까지 가서 첫 구멍에 꽂힌다. 꽂히면 전선에 전기가 흐르고 영상 카드가 켜진다
-    const tp = C.plug, pp = cl((tp - 0.1) / 2.1, 0, 1), pe = pp < 0.5 ? 2 * pp * pp : 1 - Math.pow(-2 * pp + 2, 2) / 2;
-    const plugW = 18 * s, endX = G.tapX + 18 * s + plugW / 2, tipX = -8 + (endX + 8) * pe;
-    put(H.plug, tipX, fy, 'translate(-100%,-50%)');
-    const tail = (tipX - plugW * 0.92).toFixed(1);
-    H.cab.forEach((p) => p.setAttribute('d', 'M-30 ' + fy.toFixed(1) + ' H' + tail));
-    if (pp >= 1 && !this.hPw) { this.hPw = true; this.setState({ hpw: true }, () => this.syncVideos()); }
-    // CURTAINCALL 단원 넷이 시차를 두고 외줄을 건넌다. 줄의 기울기에 맞춰 몸을 기울이고 양팔로 균형을 잡는다
-    const vw = 56 * s, pad = 60 * s, loop = W + 2 * pad + 260 * s;
-    [0.3, 1.5, 4.7, 5.8].forEach((st, i) => {
-      const el = H.w[i]; if (!el) return; const tw = C['w' + i];
-      const x = tw < st ? -pad : -pad + (((tw - st) * vw) % loop);
-      const slope = 4 * sag * (1 - 2 * u(x)) / (W + 40);
-      const rot = Math.atan(slope) * 57.3 + Math.sin(tw * 1.7 + i * 1.3) * 5;
-      put(el, x, ropeY(x) + 3 * s, 'translate(-50%,-100%) rotate(' + rot.toFixed(2) + 'deg)');
-    });
-    // DollEye Pinball 눈 구슬: 위아래 벽에 부딪혀 튕기며 지나간다. 처음 한 번은 이름을 비스듬히 가로질러 위 두 줄을 닦고 천장을 친다
-    const te = C.eye, er = 14 * s, lo = er + 2, hi = fy - er - 6, span = hi - lo, per = 11;
-    let ex = -60, ey = -60;
-    if (te >= 0.35) {
-      const k = Math.floor((te - 0.35) / per), tau = te - 0.35 - k * per;
-      let y0, vx, vy;
-      if (k === 0) { y0 = L[1].t + L[1].h * 0.35; vx = 1000 * s; const xh = Math.max(L[0].r, L[1].r) + 90 * s; vy = -(y0 - lo) / ((xh + 30) / vx); }
-      else { const P = [[0.62, -0.42], [0.3, 0.55], [0.8, -0.72], [0.48, 0.36]][k % 4]; y0 = lo + span * P[0]; vx = 860 * s; vy = P[1] * vx; }
-      const x = -30 + vx * tau;
-      if (x < W + 40) {
-        const raw = y0 + vy * tau - lo, m = ((raw % (2 * span)) + 2 * span) % (2 * span);
-        ex = x; ey = lo + (m <= span ? m : 2 * span - m);
-        const key = k * 1000 + Math.floor(raw / span);
-        if (this.hKey !== null && key !== this.hKey && Math.floor(this.hKey / 1000) === k && !this.hStatic) {
-          const wy = Math.abs(ey - lo) < Math.abs(ey - hi) ? lo - er : hi + er;
-          H.ring.style.transform = 'translate(' + ex.toFixed(1) + 'px,' + wy.toFixed(1) + 'px)';
-          H.ring.classList.remove('go'); void H.ring.offsetWidth; H.ring.classList.add('go');
-        }
-        this.hKey = key;
-        if (k === 0) { reveal[0] = ex - L[0].x; reveal[1] = ex - L[1].x; }
-      }
-    }
-    put(H.eye, ex, ey, 'translate(-50%,-50%) rotate(' + (Math.sin(te * 3) * 18).toFixed(1) + 'deg)');
-    // Rolling Kimbaps 김밥: 가치관 문장을 따라 통통 튀며 굴러가 문장을 드러내고, 문장 끝을 지나면 작아지며 스르륵 사라진다. 이후에는 가끔 바닥을 따라 굴러 지나간다
-    const tk0 = C.kim, kR = 22 * s; let kx = -120, ky = 0, kr = 0, ko = 1, ksc = 1;
-    const k0 = 1.05, kv = 520 * s, kx0 = -60 * s, kEnd = L[2].r + 50 * s, fade = 0.6;
-    const kArrive = k0 + (kEnd - kx0) / kv;
-    if (tk0 >= k0 && tk0 < kArrive + fade) {
-      const tk = tk0 - k0; kx = kx0 + kv * tk;
-      const base = L[2].b - L[2].h * 0.12, amp = 18 * s * Math.exp(-tk * 0.7) + 5 * s;
-      ky = base - kR - Math.abs(Math.sin(Math.PI * tk / 0.34)) * amp; kr = (kx - kx0) / kR * 57.3;
-      if (tk0 > kArrive) { const f = (tk0 - kArrive) / fade; ko = 1 - f; ksc = 1 - 0.45 * f; ky -= f * 10 * s; }
-      reveal[2] = kx - L[2].x;
-    } else if (tk0 >= 10) {
-      const tk = (tk0 - 10) % 17, x = -60 + 250 * s * tk;
-      if (x < W + 80) { kx = x; ky = fy - 5 * s - kR - Math.abs(Math.sin(Math.PI * tk / 0.5)) * 12 * s; kr = (x + 60) / kR * 57.3; }
-    }
-    if (tk0 >= kArrive) reveal[2] = 1e5;
-    H.kim.style.opacity = ko.toFixed(2);
-    put(H.kim, kx, ky, 'translate(-50%,-50%) rotate(' + kr.toFixed(1) + 'deg) scale(' + ksc.toFixed(3) + ')');
-    // DollEye Pinball 보스 곰돌이: 바닥 전선 위를 천천히 뒤뚱거리며 걷는다. NAMER 어린왕자가 곰돌이 앞에서 함께 걷는다(같은 시계라 곰돌이를 올리면 함께 멈춘다)
-    const tb = C.boss, b0 = 2.5, bv = 30 * s, bl = W + 300 * s;
-    const bx = tb < b0 ? -200 : -100 * s + (((tb - b0) * bv) % bl);
-    put(H.boss, bx, fy - 3 * s - Math.abs(Math.sin(tb * 3.4)) * 2 * s, 'translate(-50%,-100%) rotate(' + (Math.sin(tb * 3.4) * 4).toFixed(2) + 'deg)');
-    const px = bx + 66 * s, walking = tb >= b0 && this.hHov !== 'boss';
-    if (H.pr.classList.contains('mv') !== walking) H.pr.classList.toggle('mv', walking);
-    put(H.pr, px, fy - 3 * s - (walking ? Math.abs(Math.sin(tb * 6.8)) * 2 * s : 0), 'translate(-50%,-100%)');
-    // NAMER 장미: 멀티탭 왼쪽 바닥에 서서 살랑거린다. 어린왕자와 곰돌이가 그 앞을 지나간다
-    if (H.rose) put(H.rose, G.tapX - 64 * s, fy - 2 * s, 'translate(-50%,-100%)');
-    // 문구는 김 서린 유리를 닦듯 드러난다. 지나간 자리는 선명하고, 아직 닦이지 않은 자리는 흐릿하게 비친다
-    if (!this.hDone) {
-      let all = true;
-      H.l.forEach((n, i) => {
-        this.hRev[i] = Math.max(this.hRev[i], reveal[i]);
-        const w = L[i].w, X = this.hStatic ? 1e5 : this.hRev[i];
-        let m = 'none';
-        if (X < w + 40) { all = false; m = 'linear-gradient(90deg,#000 ' + (X - 46 * s).toFixed(1) + 'px,rgba(0,0,0,.5) ' + (X - 14 * s).toFixed(1) + 'px,rgba(0,0,0,.07) ' + (X + 6 * s).toFixed(1) + 'px)'; }
-        n.style.webkitMaskImage = m; n.style.maskImage = m;
-      });
-      if (all) { this.hDone = true; this.setState({ hdone: true }); }
-    }
-    if (this.hStatic && !this.hPw) { this.hPw = true; this.setState({ hpw: true }); }
+  goAnchor(hash) {
+    if (!this.sc || !hash) return;
+    const i = Array.prototype.findIndex.call(this.sc.children, s => '#' + s.id === hash);
+    if (i >= 0) this.goSec(i);
   }
   // 한동안 넘기지 않으면 아래 가운데에 마우스 휠 표시를 반투명하게 띄운다. 넘기거나 누르면 바로 사라진다
   poke() {
@@ -1776,6 +1554,7 @@ class Component extends DCLogic {
     this.idleT = setTimeout(() => this.setState({ idle: true }), 3500);
   }
   componentDidMount() {
+    if (location.hash) setTimeout(() => this.goAnchor(location.hash), 600);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { this.layoutAbout(); this.fitPages(); });
     this.reH = () => this.measure(); window.addEventListener('resize', this.reH);
     this.poke(); this.pokeH = () => this.poke(); window.addEventListener('pointerdown', this.pokeH); window.addEventListener('touchstart', this.pokeH, { passive: true });
@@ -2100,7 +1879,7 @@ class Component extends DCLogic {
       ...Object.fromEntries(Array.from({ length: 7 }, (_, k) => ['wc' + k, this.state.workI === k ? 'on' : ''])),
       setHtrk: (el) => { if (el && el !== this.trks.h) this.bindHtrk(el); },
       bandCls: (this.state.top ? 'off' : '') + (five ? ' n5' : ''), ...bandGeo,
-      hintCls: (this.state.idle && !this.state.last ? 'on' : '') + (this.state.top ? ' top' : '') + (this.sc && this.sc.children[this.state.rvSec] && this.sc.children[this.state.rvSec].classList.contains('pvp') ? ' dk' : ''),
+      hintCls: (this.state.idle && !this.state.last && !this.state.top ? 'on' : '') + (this.state.top ? ' top' : '') + (this.sc && this.sc.children[this.state.rvSec] && this.sc.children[this.state.rvSec].classList.contains('pvp') ? ' dk' : ''),
       heroCls: (this.state.hpw ? 'pw' : '') + (this.state.hdone ? ' hdone' : ''),
       anEnd: this.state.end_a ? 'end' : '', vdEnd: this.state.end_h ? 'end' : '',
       anPrev: () => this.cardGo('a', this.state.anI - 1), anNext: () => this.cardGo('a', this.state.anI + 1), anPrevDis: this.state.anI === 0, cardPrev: () => this.cardGo('c', this.state.cardI - 1), cardNext: () => this.cardGo('c', this.state.cardI + 1), cardPrevDis: this.state.cardI === 0, cardNextDis: this.state.cardI === 2, anNextDis: !!this.state.end_a,

@@ -1,9 +1,10 @@
 {
   "resume": {
-    "version": "A19",
-    "pages": 58,
+    "version": "A20",
+    "pages": 18,
     "document": "resume/",
-    "layout": "interactive"
+    "layout": "interactive",
+    "pdfMode": "curated"
   },
   "curtaincall": {
     "version": "v16",
@@ -41,9 +42,10 @@
     "document": "overdrive/index.html?print=1"
   },
   "resume/short": {
-    "version": "A19",
-    "pages": 52,
+    "version": "A20",
+    "pages": 13,
     "document": "resume/short/",
-    "layout": "interactive"
+    "layout": "interactive",
+    "pdfMode": "curated"
   }
 }
