@@ -1,7 +1,7 @@
 {
   "resume": {
-    "version": "A22",
-    "pages": 17,
+    "version": "A23",
+    "pages": 11,
     "document": "resume/",
     "layout": "interactive",
     "pdfMode": "curated"
@@ -41,9 +41,16 @@
     "pages": 24,
     "document": "overdrive/index.html?print=1"
   },
+  "resume/letter": {
+    "version": "A23",
+    "pages": 16,
+    "document": "resume/letter/",
+    "layout": "interactive",
+    "pdfMode": "curated"
+  },
   "resume/short": {
-    "version": "A22",
-    "pages": 12,
+    "version": "A23",
+    "pages": 11,
     "document": "resume/short/",
     "layout": "interactive",
     "pdfMode": "curated"
